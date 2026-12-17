@@ -1,6 +1,6 @@
 # Выбор каузального графа как обратная задача
 
-[Как запустить](#как-запустить-эксперимент) · [Все опыты](docs/Q1_GUIDE.md#запуск) · [Блокнот](notebooks/q1_experiment.ipynb) · [Статья](paper/q1_paper_ru.pdf) · [Paper in English](paper/q1_paper_en.pdf) · [Отчёт](docs/Q1_EXPERIMENT.md)
+[Как запустить](#как-запустить-эксперимент) · [Все опыты](docs/Q1_GUIDE.md#запуск) · [Блокнот](notebooks/q1_experiment.ipynb) · [Статья](paper/q1_paper_ru.pdf) · [Paper in English](paper/q1_paper_en.pdf) · [Слайды](slides/q1_presentation.pdf) · [Отчёт](docs/Q1_EXPERIMENT.md)
 
 ## Постановка задачи
 

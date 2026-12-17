@@ -1,0 +1,499 @@
+% Презентация вычислительного эксперимента (выбор каузального графа).
+% Сборка: tectonic -X compile q1_presentation.tex; шрифты — q1_fonts.tex,
+% рисунки — results/q1/figures, results/q1/physics и slides/figures
+% (последние строят slides/q1_problem_figures.py и q1_deck_figures.py).
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage{fontspec}
+\input{q1_fonts.tex}
+\usepackage{polyglossia}
+\setmainlanguage{russian}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\graphicspath{{../results/q1/figures/}}
+
+\definecolor{mred}{RGB}{200,16,46}
+\definecolor{mgray}{RGB}{236,236,236}
+\usefonttheme[onlymath]{serif}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{frametitle}{fg=mred,bg=mgray}
+\setbeamercolor{title}{fg=mred,bg=mgray}
+\setbeamercolor{structure}{fg=mred!80!black}
+\setbeamerfont{frametitle}{size=\large}
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3ex,dp=1.4ex,leftskip=0.6em]{frametitle}%
+    \usebeamerfont{frametitle}\insertframetitle
+  \end{beamercolorbox}}
+\setbeamertemplate{footline}{%
+  \hfill\usebeamerfont{footline}\scriptsize\insertframenumber\,/\,\inserttotalframenumber\hspace{1em}\vspace{0.8ex}}
+\setbeamertemplate{itemize items}[circle]
+\setbeamersize{text margin left=1.2em,text margin right=1.2em}
+\newcommand{\True}{G^{\circ}}
+\newcommand{\Pa}{\mathrm{Pa}}
+\newcommand{\bth}{\boldsymbol{\theta}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\bD}{D}
+\newcommand{\RSS}{\mathrm{RSS}}
+% Граф из двух узлов: #1 и #2 — что нарисовать у узла 1 и у узла 2,
+% #3 — вид ребра.
+\tikzset{
+  nd/.style={circle,draw=black!70,inner sep=0pt,minimum size=1.35em,font=\footnotesize},
+  edge/.style={-{Stealth[length=5pt]},line width=0.9pt},
+  hit/.style={-{Stealth[length=5pt]},line width=0.9pt,mred}}
+\newcommand{\pairgraph}[3]{%
+  \begin{tikzpicture}[baseline=(a.base)]
+    \path[use as bounding box] (-0.72,-0.26) rectangle (2.25,0.26);
+    \node[nd] (a) at (0,0) {1};
+    \node[nd] (b) at (1.5,0) {2};
+    \draw[#3] (a) -- (b);
+    #1#2
+  \end{tikzpicture}}
+\newcommand{\hitleft}{\draw[hit] (-0.68,0) node[left,inner sep=1pt] {} -- (a);}
+\newcommand{\hitright}{\draw[hit] (2.18,0) -- (b);}
+
+\title{Выбор каузального графа как обратная задача:\\ семплирование Метрополиса — Хастингса и генетический алгоритм}
+\subtitle{Вычислительный эксперимент}
+\author{Карпеев Глеб}
+\date{2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \vspace*{-0.4em}
+  \begin{beamercolorbox}[wd=\textwidth,sep=0.9em,center]{title}
+    {\large\inserttitle}\par\vspace{0.4em}
+    {\color{black}\small\insertsubtitle}
+  \end{beamercolorbox}
+  \vspace{2.2em}
+  \centering
+  \insertauthor\par\vspace{2.2em}
+  \insertdate
+\end{frame}
+
+\begin{frame}{Как по движению восстановить уравнение и связи между телами?}
+  \centering
+  \includegraphics[height=0.66\textheight]{../results/q1/physics/mechanisms.png}
+
+  \small
+  Прямая задача: граф связей $G$ и уравнения известны, рассчитываем движение.\\
+  Обратная задача: по выборке $\bD$ ищем граф $G$.
+\end{frame}
+
+\begin{frame}{Модель: величина складывается из вкладов родителей и шума}
+  \begin{columns}[c]
+    \begin{column}{0.60\textwidth}
+      \[
+        x_i=\sum_{j\in\Pa_G(i)} w_{ij}\,x_j+\varepsilon_i,\qquad \varepsilon_i\sim\cN(b_i,\sigma_i^2)
+      \]
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \centering
+      \begin{tikzpicture}
+        \node[nd] (a) at (0,0.65) {1};
+        \node[nd] (b) at (0,-0.65) {2};
+        \node[nd] (c) at (1.9,0) {3};
+        \draw[edge] (a) -- node[above,font=\footnotesize] {$w_{31}$} (c);
+        \draw[edge] (b) -- node[below,font=\footnotesize] {$w_{32}$} (c);
+      \end{tikzpicture}
+
+      \small $x_3=w_{31}x_1+w_{32}x_2+\varepsilon_3$
+    \end{column}
+  \end{columns}
+  \bigskip
+
+  {\small
+  \begin{tabular}{@{}l@{\quad}l@{}}
+    $x_i$ & измеряемая величина, узел графа: смещение, сила, ток; всего $n$ узлов \\
+    $\Pa_G(i)$ & родители узла $i$: узлы, из которых в него идут рёбра \\
+    $w_{ij}$ & вклад родителя $j$ в узел $i$, параметр ребра $j\to i$ \\
+    $\varepsilon_i$ & независимый шум узла со средним $b_i$ и дисперсией $\sigma_i^2$ \\
+    $\bD$ & выборка из $m$ наблюдений (строк), $\bD\in\mathbb{R}^{m\times n}$ \\
+    $\True$ & порождающий граф без циклов, по нему получены данные \\
+  \end{tabular}}
+\end{frame}
+
+\begin{frame}{Режимы: без интервенции и с интервенцией}
+  Режим — часть выборки с одной и той же интервенцией.\\
+  Пример: два узла, $1\to2$, вклад ребра равен 1.
+  \medskip
+
+  {\small
+  \renewcommand{\arraystretch}{1.45}
+  \begin{tabular}{@{}c@{\quad}l@{\quad}c@{\quad}l@{\quad}c@{}}
+    \toprule
+    Режим $r$ & Что сделали & Граф & Уравнения & Строк \\
+    \midrule
+    0 & ничего не меняли & \pairgraph{}{}{edge}
+      & $x_1=\varepsilon_1,\quad x_2=x_1+\varepsilon_2$ & 300 \\
+    1 & добавили шум в узел 1 & \pairgraph{\hitleft}{}{edge}
+      & $x_1=\varepsilon_1{\color{mred}{}+\xi},\quad x_2=x_1+\varepsilon_2$ & 300 \\
+    2 & добавили шум в узел 2 & \pairgraph{}{\hitright}{edge}
+      & $x_1=\varepsilon_1,\quad x_2=x_1+\varepsilon_2{\color{mred}{}+\xi}$ & 300 \\
+    \bottomrule
+  \end{tabular}}
+  \medskip
+
+  {\small
+  \begin{tabular}{@{}l@{\quad}l@{}}
+    \textcolor{mred}{$\xi$} & независимая случайная добавка, её вносит экспериментатор \\
+    $r$ & номер режима, он известен для каждой строки $\bD$ \\
+    $k_r$ & место интервенции: узел, уравнение которого изменили; здесь $k_1=1$, $k_2=2$ \\
+  \end{tabular}
+  \medskip
+
+  Место интервенции может быть неизвестно: режимы различаем, но не знаем, какой узел изменили.}
+\end{frame}
+
+\begin{frame}{Критерий выбора графа}
+  \vspace{0.2em}
+
+  {\small Складываем по узлам $J(G)=\sum_{i=1}^{n}J_i(S)$, где $S=\Pa_G(i)$ — родители узла $i$.}
+  \[
+    J_i(S)=\underbrace{L_i(S)}_{\text{невязка}}+
+    \underbrace{\tfrac12\ln M_i\,|S|}_{\text{цена рёбер}}+
+    \underbrace{\lambda_3\,\tfrac12\ln M_i\sum_{j\in S}u_{j\to i\mid S}}_{\text{штраф за неустойчивость}}
+  \]
+  \vspace{-0.6em}
+
+  \small
+  \begin{tabular}{@{}l@{\quad}l@{}}
+    $L_i(S)$ & ошибка, с которой родители $S$ предсказывают узел $i$ \\
+    $|S|$ & число родителей; без цены было бы выгодно добавлять лишние рёбра \\
+    $M_i$ & число строк в регрессии узла $i$, $\tfrac12\ln M_i$ — базовая цена одного ребра \\
+    $u_{j\to i\mid S}$ & насколько меняется коэффициент при $x_j$ между режимами, от 0 до 1 \\
+    $\lambda_3$ & вес штрафа: 0 — штрафа нет, 1 — неустойчивое ребро стоит до двух раз дороже \\
+  \end{tabular}
+  \medskip
+
+  Интервенции можно учесть двумя способами, по отдельности или вместе.
+  \smallskip
+
+  \begin{tabular}{@{}l@{\quad}l@{\quad}l@{}}
+    \toprule
+    Способ & Что делаем & Если ребро обратное \\
+    \midrule
+    1. Невязка & подбираем один коэффициент на все режимы & он не подходит, растёт $L_i$ \\
+    2. Штраф & оцениваем свой коэффициент в каждом режиме & они разные, растёт $u$ \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Способ 1: один коэффициент на все режимы}
+  \small
+  Верному ребру $1\to2$ один коэффициент подходит во всех режимах.
+  Обратному нужны разные: $1/2$, $2/3$ и $1/3$, поэтому его невязка больше.
+  \medskip
+
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}l@{\ \ }l@{\ \ }c@{\ \ }c@{}}
+    \toprule
+    Невязка узла $i$ & Какие режимы $\cR_i$ берём & Место $k_r$ & Разница \\
+    \midrule
+    По режиму без интервенции & только этот режим & не нужно & 0 \\
+    Опорная & все, кроме интервенций в узел $i$ & нужно & 128 \\
+    Дисперсия по режимам & все с добавленным шумом & не нужно & 31 \\
+    \bottomrule
+  \end{tabular}
+  \renewcommand{\arraystretch}{1}
+  \medskip
+
+  Разница: невязка графа $2\to1$ минус невязка графа $1\to2$ (суммы по двум узлам).
+  \[
+    \begin{aligned}
+       \text{Дисперсия одна:}\quad L_i(S)&=\min_{\bth}\ \frac{M_i}{2}\ln\Bigl(\frac{1}{M_i}
+       \sum_{r\in\cR_i}\RSS_r(\bth)\Bigr)\\
+       \text{В каждом режиме своя:}\quad L_i(S)&=\min_{\bth}\ \sum_{r\in\cR_i}
+       \frac{m_r}{2}\ln\frac{\RSS_r(\bth)}{m_r}
+    \end{aligned}
+  \]
+  \begin{tabular}{@{}l@{\quad}l@{}}
+    $\bth$ & коэффициенты и свободный член, общие для всех взятых режимов \\
+    $\RSS_r(\bth)$ & сумма квадратов остатков в режиме $r$, $m_r$ — число его строк, $M_i=\sum_{r\in\cR_i} m_r$ \\
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Способ 2: штраф за различие коэффициентов между режимами}
+  \centering
+  \includegraphics[width=0.76\textwidth]{figures/distances.pdf}
+
+  \small
+  \raggedright
+  Строки режима $r$ делим на 10 частей, в каждой оцениваем коэффициент. $F^r$ — распределение этих оценок.
+  \[
+    u=\min\!\left(1,\ \frac{\mathrm W_1(F^0,F^r)}{\mathrm W_1(F^0,\delta_0)}\right):
+    \quad 0.07\ \text{для верного ребра},\quad
+    {\color{mred}0.31\ \text{для обратного}}
+  \]
+  $\mathrm W_1$ — расстояние Вассерштейна. Знаменатель — средний модуль коэффициента в режиме без интервенции.
+  В опытах вместо 10 частей берём 100 бутстреп-выборок и усредняем $u$ по режимам.
+\end{frame}
+
+\begin{frame}{От критерия к вероятности графа}
+  \[
+    \begin{gathered}
+      \pi(G)\propto\exp(-J(G))\,p(G),\qquad p(G)\propto \exp(-\gamma |G|),\qquad \gamma=(c-1)\,\overline{\tfrac12\ln M_i}\\[0.4ex]
+      \mathcal L(G)=J(G)-\ln p(G)
+    \end{gathered}
+  \]
+  \small
+  \begin{tabular}{@{}l@{\quad}l@{}}
+    $\pi(G)$ & вероятность графа по выборке $D$ \\
+    $p(G)$ & априорная вероятность, $|G|$ — число рёбер \\
+    \rule{0pt}{3.1ex}$\overline{\tfrac12\ln M_i}$ & базовая цена ребра, средняя по узлам \\
+    $c$ & множитель цены рёбер: $c=1$ — базовая цена, $c=2$ — двойная \\
+    $\mathcal L(G)$ & потери (лосс), их минимум — оценка максимума апостериорной вероятности \\
+  \end{tabular}
+  \bigskip
+
+  Ответ — распределение, потому что несколько графов могут объяснять данные почти одинаково.
+  \bigskip
+
+  \begin{tabular}{@{}l@{\quad}l@{}}
+    \toprule
+    Два способа сделать рёбра дороже & Какие рёбра дорожают \\
+    \midrule
+    \textcolor{mred}{Штраф, $\lambda_3=1$} & только неустойчивые \\
+    Двойная цена рёбер, $c=2$ & все одинаково \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+\begin{frame}{Семплер как генетический алгоритм}
+  \vspace{0pt}
+  {\small
+  \begin{tabular}{@{}l@{\qquad}l@{}}
+    \toprule
+    генетический алгоритм & Метрополис — Хастингс \\
+    \midrule
+    особь & состояние цепи: граф $G$ \\
+    популяция & несколько цепей \\
+    мутация & предложение $G'$: добавить, удалить, перевернуть ребро \\
+    скрещивание & две цепи обмениваются наборами родителей части узлов \\
+    отбор: оставить лучших & принять $G'$ с вероятностью $\min\Bigl(1,\ \dfrac{\pi(G')\,Q(G\mid G')}{\pi(G)\,Q(G'\mid G)}\Bigr)$ \\[0.6em]
+    результат: лучшая особь & распределение по графам и граф с наименьшими потерями \\
+    \bottomrule
+  \end{tabular}
+  \medskip
+
+  $Q(G'\mid G)$ — вероятность предложить граф $G'$ из графа $G$.
+  \medskip
+
+  Потери складываются по узлам, поэтому обмен родителями не меняет сумму потерь пары:
+  \[
+    \mathcal L(G_1')+\mathcal L(G_2')=\mathcal L(G_1)+\mathcal L(G_2).
+  \]
+  Пару потомков без циклов принимаем всегда, новые регрессии не нужны.}
+\end{frame}
+
+\begin{frame}{Что означает ребро в каждом из четырёх семейств}
+  \centering
+  \includegraphics[height=0.83\textheight]{graph_examples}
+\end{frame}
+
+\begin{frame}{Что даёт штраф за неустойчивость}
+  \small
+  200 моделей по 5 узлов, шум по очереди в каждом узле, места неизвестны.
+  В таблицах — сколько графов из 200 восстановлено верно.
+  \bigskip
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.39\textwidth}
+      \begin{tabular}{@{}l@{\quad}r@{}}
+        \multicolumn{2}{@{}l}{Невязка по режиму} \\
+        \multicolumn{2}{@{}l}{без интервенции, $c=1$} \\
+        \toprule
+        Как измеряем неустойчивость & \\
+        \midrule
+        без штрафа, $\lambda_3=0$ & 27 \\
+        К–С, решение критерия & 128 \\
+        К–С, статистика & 146 \\
+        Кульбак — Лейблер & 149 \\
+        \textcolor{mred}{расстояние Вассерштейна} & \textcolor{mred}{168} \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.59\textwidth}
+      \begin{tabular}{@{}l@{\ \ }c@{\ \ }c@{\ \ }c@{}}
+        \\
+        \multicolumn{4}{@{}l}{Штраф — расстояние Вассерштейна} \\
+        \toprule
+        Невязка & без & \textcolor{mred}{штраф} & двойная \\
+                & штрафа & & цена рёбер \\
+                & $\lambda_3=0$ & \textcolor{mred}{$\lambda_3=1$} & $c=2$, $\lambda_3=0$ \\
+        \midrule
+        По режиму без & 27 & \textcolor{mred}{168} & 31 \\
+        \quad интервенции & & & \\
+        Опорная & 29 & \textcolor{mred}{176} & 32 \\
+        Дисперсия по режимам & 182 & \textcolor{mred}{198} & 199 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \bigskip
+
+  К–С — Колмогоров — Смирнов. Когда место неизвестно, опорная невязка берёт все строки.
+  \medskip
+
+  Если невязка не видит интервенций, о них сообщает только штраф.
+  Если у каждого режима своя дисперсия, достаточно двойной цены рёбер.
+\end{frame}
+
+\begin{frame}{Вес штрафа $\lambda_3$ и вид расстояния}
+  \small
+  200 моделей, 5 узлов. В каждый узел по очереди добавляем шум.
+  Невязка по режиму без интервенции, $c=1$. Считаем верно восстановленные графы.
+  \medskip
+
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.63\textwidth}
+      \begin{tabular}{@{}l@{\quad}r@{}}
+        \toprule
+        Штраф при $\lambda_3=1$ & Из 200 \\
+        \midrule
+        \textcolor{mred}{Вассерштейн, среднее по режимам} & \textcolor{mred}{168} \\
+        Вассерштейн, максимум по режимам & 172 \\
+        Кульбак — Лейблер & 149 \\
+        К–С, статистика & 146 \\
+        К–С, решение критерия & 128 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.37\textwidth}
+      \begin{tabular}{@{}c@{\qquad}r@{}}
+        \toprule
+        Вес $\lambda_3$ & Из 200 \\
+        \midrule
+        0 & 27 \\
+        0.5 & 159 \\
+        \textcolor{mred}{1} & \textcolor{mred}{168} \\
+        2 & 170 \\
+        4 & 171 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+  \end{columns}
+  \medskip
+
+  Слева — пять из семи штрафов. Для К–С берём статистику либо решение
+  критерия на уровне 0.05. Справа меняем только вес штрафа Вассерштейна, среднего по режимам.
+\end{frame}
+
+\begin{frame}{Сравнение с алгоритмами из литературы}
+  \centering
+  \includegraphics[height=0.68\textheight]{figures/deck_baselines}
+
+  {\small 10 узлов, по одной шумовой интервенции в каждый. Дисперсия по режимам ($c=2$, $\lambda_3=0$)
+  без знания мест интервенций даёт 0.970 верных графов, GIES с известными местами — 0.820.}
+\end{frame}
+
+\begin{frame}{Одна цепь: последовательность графов и уравнение}
+  \begin{columns}[c]
+    \begin{column}{0.58\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{chain_trace}
+    \end{column}
+    \begin{column}{0.40\textwidth}
+      {\small
+      Волна с затуханием: смещение $u$, скорость $v$; 1024 графа.
+      \medskip
+
+      Ребро: чёрное — верное, оранжевое — лишнее, пунктир — недостающее.
+      \medskip
+
+      Цена рёбер $c=2$, штрафа нет.
+      \medskip
+
+      На шаге 41 цепь в порождающем графе, $\pi=0.934$. Его уравнения:
+      \[
+        \begin{aligned}
+          u_t&=0.999\,v,\\
+          v_t&=-0.522\,v+1.434\,u_{xx}.
+        \end{aligned}
+      \]
+      Порождающие уравнения:
+      \[
+        \begin{aligned}
+          u_t&=1.000\,v,\\
+          v_t&=-0.520\,v+1.450\,u_{xx}.
+        \end{aligned}
+      \]}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Семплер против генетического алгоритма при равном бюджете}
+  \begin{columns}[c]
+    \begin{column}{0.60\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{figures/deck_highlight}
+    \end{column}
+    \begin{column}{0.38\textwidth}
+      {\small
+      10 узлов, бюджет 8192 графа.
+      В таблице правый случай: шум только в одном узле.
+      \medskip
+
+      {\footnotesize
+      \begin{tabular}{@{}l@{\ }c@{\ \ }c@{\ }c@{\ }c@{}}
+        & 8 цепей & 4 цепи & ГА 1 & ГА 2 \\
+        \midrule
+        минимум & 0.80 & 0.72 & 0.43 & 0.40 \\
+        масса & 0.924 & 0.950 & 0.062 & 0.009 \\
+        различие & 18.05 & 14.17 & 3.98 & 3.98 \\
+      \end{tabular}}
+      \medskip
+
+      {\footnotesize Минимум: доля выборок, где найден граф с наименьшими потерями.\\
+      Масса: сумма $\pi(G)$ по вычисленным графам.\\
+      Различие: в рёбрах между графами популяции, в конце запуска.
+      \medskip
+
+      Время: цепи 4–29~с, ГА 0.7–3.3~с.}}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Световой туннель: что меняется при интервенции?}
+  \centering
+  \includegraphics[height=0.65\textheight]{../results/q1/physics/tunnel.png}
+
+  \small
+  Интервенция — изменение одной настройки. На рисунке 20 измерений без интервенции.\\
+  Красный сделали ярче: медиана тока выросла с 73 до 84.\\
+  Сократили экспозицию ИК~1: его медиана упала с 9837 до 2367, ток остался 73.\par
+  {\scriptsize Causal Chambers, Gamella, Peters и Bühlmann (2025), CC BY 4.0.}
+\end{frame}
+
+\begin{frame}{Какие связи удаётся восстановить в световом туннеле?}
+  \centering
+  \includegraphics[height=0.70\textheight]{figures/deck_chambers_graph}
+
+  {\small На 200 подвыборках при $c=2$ и $\lambda_3=0$ доля верных графов равна 0.935, у GIES — 0.680.
+  При $c=1$ и $\lambda_3=1$ она равна 0.970. После подбора цены рёбер на той же выборке
+  критерий даёт 0.985, GnIES — 0.955.}
+\end{frame}
+
+\begin{frame}{Итог}
+  \small
+  \renewcommand{\arraystretch}{1.35}
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.36\textwidth}@{\quad}>{\raggedright\arraybackslash}p{0.58\textwidth}@{}}
+    \toprule
+    Направление ребра & выявляют режимы с добавленным шумом: коэффициент верного ребра в них один \\
+    Место интервенции & при добавленном шуме знать не нужно: 10 узлов, 0.970 верных графов против 0.820 у GIES, который место знает \\
+    Штраф за неустойчивость & 168 графов из 200 вместо 27, когда невязка не видит интервенций \\
+    Поиск & при шуме в одном узле из 10 цепи находят граф с наименьшими потерями в 80 и 72 случаях из 100, генетические алгоритмы — в 43 и 40 \\
+    \midrule
+    Граница: замена уравнения & если значение узла задают извне и место неизвестно, верны 83 графа из 200 \\
+    Граница: цена рёбер & в туннеле при $c=2$ доля верных графов 0.935, а на 12\,500 строках — 0.060 \\
+    \bottomrule
+  \end{tabular}
+\end{frame}
+
+
+
+\end{document}
