@@ -1,0 +1,4138 @@
+{
+ "fingerprint": "58f186154602c7ba37dbb70705e748dd4a41a1170147c6bfbc1310b8be39c4cc",
+ "archive_sha256": "cbef758574bdd595204f85f1b1804e25e299beb84ee4bdbc88c2d92228494ed9",
+ "shapes": {
+  "condition": [
+   2000
+  ],
+  "index": [
+   2000
+  ],
+  "true_mask": [
+   2000,
+   20
+  ],
+  "failed": [
+   2000,
+   23
+  ],
+  "skipped": [
+   2000,
+   23
+  ],
+  "digest": [
+   2000
+  ],
+  "among": [
+   2000,
+   23
+  ],
+  "minimisers": [
+   2000,
+   23
+  ],
+  "p_truth": [
+   2000,
+   23
+  ],
+  "log_p_truth": [
+   2000,
+   23
+  ],
+  "edges": [
+   2000,
+   23
+  ],
+  "hamming": [
+   2000,
+   23
+  ],
+  "edge_marginals": [
+   2000,
+   23,
+   20
+  ]
+ },
+ "configuration": {
+  "seed": 20261210,
+  "family": "random",
+  "datasets": 200,
+  "conditions": [
+   {
+    "name": "base",
+    "factor": "base",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": false
+   },
+   {
+    "name": "rows 100/33",
+    "factor": "rows",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 100,
+    "interventional": 33,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": false
+   },
+   {
+    "name": "rows 1000/333",
+    "factor": "rows",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 1000,
+    "interventional": 333,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": false
+   },
+   {
+    "name": "2 random targets",
+    "factor": "targets",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": 2,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": false
+   },
+   {
+    "name": "1 random target",
+    "factor": "targets",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": 1,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": false
+   },
+   {
+    "name": "\u03b1=0.5",
+    "factor": "alpha",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 0.5,
+    "kind": "noise",
+    "hidden": false
+   },
+   {
+    "name": "\u03b1=2",
+    "factor": "alpha",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 2.0,
+    "kind": "noise",
+    "hidden": false
+   },
+   {
+    "name": "do",
+    "factor": "kind",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "do",
+    "hidden": false
+   },
+   {
+    "name": "noise, hidden targets",
+    "factor": "hidden",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": true
+   },
+   {
+    "name": "do, hidden targets",
+    "factor": "hidden",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "do",
+    "hidden": true
+   }
+  ],
+  "criteria": [
+   {
+    "name": "observational",
+    "options": {
+     "noise": "profile",
+     "data": "observational",
+     "center": true,
+     "stability_weight": 0.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "observational + W \u03bb=0.5",
+    "options": {
+     "noise": "profile",
+     "data": "observational",
+     "center": true,
+     "stability_weight": 0.5,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "observational + W \u03bb=1",
+    "options": {
+     "noise": "profile",
+     "data": "observational",
+     "center": true,
+     "stability_weight": 1.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "observational + W \u03bb=2",
+    "options": {
+     "noise": "profile",
+     "data": "observational",
+     "center": true,
+     "stability_weight": 2.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "observational + W \u03bb=4",
+    "options": {
+     "noise": "profile",
+     "data": "observational",
+     "center": true,
+     "stability_weight": 4.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "observational + W max \u03bb=1",
+    "options": {
+     "noise": "profile",
+     "data": "observational",
+     "center": true,
+     "stability_weight": 1.0,
+     "distance": "wasserstein",
+     "aggregate": "max",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "observational + KS \u03bb=1",
+    "options": {
+     "noise": "profile",
+     "data": "observational",
+     "center": true,
+     "stability_weight": 1.0,
+     "distance": "ks",
+     "aggregate": "mean",
+     "resampling": "minibatch",
+     "resamples": 10,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "observational + KS test \u03bb=1",
+    "options": {
+     "noise": "profile",
+     "data": "observational",
+     "center": true,
+     "stability_weight": 1.0,
+     "distance": "ks_test",
+     "aggregate": "mean",
+     "resampling": "minibatch",
+     "resamples": 10,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "observational + studentised KS \u03bb=1",
+    "options": {
+     "noise": "profile",
+     "data": "observational",
+     "center": true,
+     "stability_weight": 1.0,
+     "distance": "studentised_ks",
+     "aggregate": "mean",
+     "resampling": "minibatch",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": 10,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "observational + studentised KS test \u03bb=1",
+    "options": {
+     "noise": "profile",
+     "data": "observational",
+     "center": true,
+     "stability_weight": 1.0,
+     "distance": "studentised_ks_test",
+     "aggregate": "mean",
+     "resampling": "minibatch",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": 10,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "observational + KL \u03bb=1",
+    "options": {
+     "noise": "profile",
+     "data": "observational",
+     "center": true,
+     "stability_weight": 1.0,
+     "distance": "kl",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "observational + \u03b3=ln(m)/2",
+    "options": {
+     "noise": "profile",
+     "data": "observational",
+     "center": true,
+     "stability_weight": 0.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "edge price",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "observational + \u03b3 fitted",
+    "options": {
+     "noise": "profile",
+     "data": "observational",
+     "center": true,
+     "stability_weight": 0.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "fitted",
+    "fitted_to": "observational + W \u03bb=1",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "pooled",
+    "options": {
+     "noise": "profile",
+     "data": "pooled",
+     "center": true,
+     "stability_weight": 0.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "pooled + W \u03bb=1",
+    "options": {
+     "noise": "profile",
+     "data": "pooled",
+     "center": true,
+     "stability_weight": 1.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "pooled + \u03b3=ln(m)/2",
+    "options": {
+     "noise": "profile",
+     "data": "pooled",
+     "center": true,
+     "stability_weight": 0.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "edge price",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "pooled + \u03b3 fitted",
+    "options": {
+     "noise": "profile",
+     "data": "pooled",
+     "center": true,
+     "stability_weight": 0.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "fitted",
+    "fitted_to": "pooled + W \u03bb=1",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "regime",
+    "options": {
+     "noise": "regime",
+     "data": "pooled",
+     "center": true,
+     "stability_weight": 0.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "regime + W \u03bb=1",
+    "options": {
+     "noise": "regime",
+     "data": "pooled",
+     "center": true,
+     "stability_weight": 1.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "regime + \u03b3=ln(m)/2",
+    "options": {
+     "noise": "regime",
+     "data": "pooled",
+     "center": true,
+     "stability_weight": 0.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "edge price",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "regime + \u03b3 fitted",
+    "options": {
+     "noise": "regime",
+     "data": "pooled",
+     "center": true,
+     "stability_weight": 0.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "fitted",
+    "fitted_to": "regime + W \u03bb=1",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "regime, own shift",
+    "options": {
+     "noise": "regime",
+     "data": "pooled",
+     "center": true,
+     "stability_weight": 0.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "own"
+   },
+   {
+    "name": "regime, own shift + \u03b3=ln(m)/2",
+    "options": {
+     "noise": "regime",
+     "data": "pooled",
+     "center": true,
+     "stability_weight": 0.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "edge price",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "own"
+   }
+  ]
+ },
+ "versions": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "sources": {
+  "dagselect/data.py": "400ff1f3d24200162bd6a2c58b05f5b6a08ddedf4a34dfe555aae946d180e0ac",
+  "dagselect/experiment.py": "6b514e3e67c64b43f570d3b2dd6abd0161d39a5457b72e44b00d71a09b0a68a5",
+  "dagselect/experiment_metrics.py": "c6ec898b4454a8f4516afb897fad48084cc46cdf8014eff2fe73149e6a3ad469",
+  "dagselect/graphs.py": "473f07da08e8056f37f6600b939d5732d44347b01ba4613192f5238f76a4e263",
+  "dagselect/scm.py": "4575f77cd3eb0095939809ce5931443b49be46c5daf3662575d81b9d53a2c098",
+  "graphmh/sampler.py": "e5ba08b970ca7d998c8a143351319f124de2a7083a132244afecb3ea3ada56f1",
+  "dagselect/experiment_criteria.py": "e970ea3f4c79ab289e3b36d526f76c5801eb5d4f4155e8d66c0acb7e368a10c5",
+  "dagselect/scoring.py": "7eb700f3823bbcd09b9cf7d9e71ecd4bcd996822a4c0763e1866f910d3cd9173",
+  "dagselect/stability.py": "48bcf63814b8cc7b0319dd6488e1f5d74a41f3fd3f8f7e0965e9c0240afa9d18"
+ },
+ "failures": [],
+ "refusals": [
+  {
+   "task": [
+    1,
+    0
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    0
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    1
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    1
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    2
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    2
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    3
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    3
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    4
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    4
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    5
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    5
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    6
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    6
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    7
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    7
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    8
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    8
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    9
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    9
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    10
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    10
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    11
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    11
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    12
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    12
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    13
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    13
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    14
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    14
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    15
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    15
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    16
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    16
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    17
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    17
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    18
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    18
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    19
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    19
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    20
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    20
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    21
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    21
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    22
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    22
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    23
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    23
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    24
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    24
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    25
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    25
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    26
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    26
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    27
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    27
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    28
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    28
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    29
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    29
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    30
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    30
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    31
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    31
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    32
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    32
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    33
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    33
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    34
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    34
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    35
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    35
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    36
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    36
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    37
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    37
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    38
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    38
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    39
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    39
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    40
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    40
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    41
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    41
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    42
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    42
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    43
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    43
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    44
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    44
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    45
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    45
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    46
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    46
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    47
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    47
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    48
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    48
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    49
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    49
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    50
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    50
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    51
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    51
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    52
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    52
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    53
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    53
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    54
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    54
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    55
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    55
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    56
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    56
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    57
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    57
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    58
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    58
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    59
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    59
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    60
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    60
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    61
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    61
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    62
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    62
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    63
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    63
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    64
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    64
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    65
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    65
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    66
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    66
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    67
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    67
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    68
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    68
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    69
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    69
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    70
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    70
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    71
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    71
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    72
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    72
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    73
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    73
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    74
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    74
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    75
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    75
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    76
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    76
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    77
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    77
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    78
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    78
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    79
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    79
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    80
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    80
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    81
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    81
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    82
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    82
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    83
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    83
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    84
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    84
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    85
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    85
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    86
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    86
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    87
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    87
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    88
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    88
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    89
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    89
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    90
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    90
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    91
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    91
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    92
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    92
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    93
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    93
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    94
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    94
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    95
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    95
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    96
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    96
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    97
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    97
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    98
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    98
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    99
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    99
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    100
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    100
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    101
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    101
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    102
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    102
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    103
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    103
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    104
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    104
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    105
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    105
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    106
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    106
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    107
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    107
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    108
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    108
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    109
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    109
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    110
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    110
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    111
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    111
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    112
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    112
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    113
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    113
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    114
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    114
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    115
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    115
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    116
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    116
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    117
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    117
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    118
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    118
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    119
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    119
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    120
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    120
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    121
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    121
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    122
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    122
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    123
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    123
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    124
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    124
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    125
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    125
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    126
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    126
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    127
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    127
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    128
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    128
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    129
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    129
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    130
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    130
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    131
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    131
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    132
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    132
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    133
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    133
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    134
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    134
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    135
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    135
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    136
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    136
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    137
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    137
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    138
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    138
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    139
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    139
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    140
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    140
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    141
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    141
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    142
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    142
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    143
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    143
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    144
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    144
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    145
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    145
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    146
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    146
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    147
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    147
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    148
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    148
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    149
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    149
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    150
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    150
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    151
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    151
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    152
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    152
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    153
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    153
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    154
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    154
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    155
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    155
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    156
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    156
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    157
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    157
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    158
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    158
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    159
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    159
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    160
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    160
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    161
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    161
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    162
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    162
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    163
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    163
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    164
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    164
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    165
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    165
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    166
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    166
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    167
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    167
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    168
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    168
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    169
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    169
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    170
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    170
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    171
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    171
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    172
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    172
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    173
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    173
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    174
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    174
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    175
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    175
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    176
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    176
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    177
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    177
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    178
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    178
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    179
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    179
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    180
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    180
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    181
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    181
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    182
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    182
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    183
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    183
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    184
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    184
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    185
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    185
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    186
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    186
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    187
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    187
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    188
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    188
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    189
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    189
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    190
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    190
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    191
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    191
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    192
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    192
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    193
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    193
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    194
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    194
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    195
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    195
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    196
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    196
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    197
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    197
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    198
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    198
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    199
+   ],
+   "variant": "observational + KS \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  },
+  {
+   "task": [
+    1,
+    199
+   ],
+   "variant": "observational + KS test \u03bb=1",
+   "cause": "10 batches of 33 rows leave no more rows than the 5 coefficients of the largest local model"
+  }
+ ],
+ "fitted": [
+  {
+   "weight": 2.426537247619602,
+   "target_edges": 3.535,
+   "achieved_edges": 3.535,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "observational + \u03b3 fitted",
+   "condition": "base"
+  },
+  {
+   "weight": 1.5700194956273705,
+   "target_edges": 3.48,
+   "achieved_edges": 3.48,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "observational + \u03b3 fitted",
+   "condition": "rows 100/33"
+  },
+  {
+   "weight": 0.5586717366689526,
+   "target_edges": 3.605,
+   "achieved_edges": 3.605,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "observational + \u03b3 fitted",
+   "condition": "rows 1000/333"
+  },
+  {
+   "weight": 2.6128561095767493,
+   "target_edges": 3.53,
+   "achieved_edges": 3.53,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "observational + \u03b3 fitted",
+   "condition": "2 random targets"
+  },
+  {
+   "weight": 1.929151490988204,
+   "target_edges": 3.545,
+   "achieved_edges": 3.545,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "observational + \u03b3 fitted",
+   "condition": "1 random target"
+  },
+  {
+   "weight": 2.1053686893526873,
+   "target_edges": 3.54,
+   "achieved_edges": 3.54,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "observational + \u03b3 fitted",
+   "condition": "\u03b1=0.5"
+  },
+  {
+   "weight": 2.426537247619602,
+   "target_edges": 3.535,
+   "achieved_edges": 3.535,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "observational + \u03b3 fitted",
+   "condition": "\u03b1=2"
+  },
+  {
+   "weight": 1.9203802727325865,
+   "target_edges": 3.55,
+   "achieved_edges": 3.55,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "observational + \u03b3 fitted",
+   "condition": "do"
+  },
+  {
+   "weight": 2.426537247619602,
+   "target_edges": 3.535,
+   "achieved_edges": 3.535,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "observational + \u03b3 fitted",
+   "condition": "noise, hidden targets"
+  },
+  {
+   "weight": 1.8151883432123412,
+   "target_edges": 3.555,
+   "achieved_edges": 3.555,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "observational + \u03b3 fitted",
+   "condition": "do, hidden targets"
+  },
+  {
+   "weight": 1.6876355582744615,
+   "target_edges": 3.65,
+   "achieved_edges": 3.65,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "pooled + \u03b3 fitted",
+   "condition": "base"
+  },
+  {
+   "weight": 1.5587401685827813,
+   "target_edges": 3.68,
+   "achieved_edges": 3.68,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "pooled + \u03b3 fitted",
+   "condition": "rows 100/33"
+  },
+  {
+   "weight": 2.205464692543444,
+   "target_edges": 3.645,
+   "achieved_edges": 3.645,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "pooled + \u03b3 fitted",
+   "condition": "rows 1000/333"
+  },
+  {
+   "weight": 2.6269873702972673,
+   "target_edges": 3.63,
+   "achieved_edges": 3.63,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "pooled + \u03b3 fitted",
+   "condition": "2 random targets"
+  },
+  {
+   "weight": 1.3784265750108582,
+   "target_edges": 3.645,
+   "achieved_edges": 3.645,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "pooled + \u03b3 fitted",
+   "condition": "1 random target"
+  },
+  {
+   "weight": 1.4916896862359579,
+   "target_edges": 3.66,
+   "achieved_edges": 3.66,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "pooled + \u03b3 fitted",
+   "condition": "\u03b1=0.5"
+  },
+  {
+   "weight": 2.162922889431327,
+   "target_edges": 3.645,
+   "achieved_edges": 3.645,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "pooled + \u03b3 fitted",
+   "condition": "\u03b1=2"
+  },
+  {
+   "weight": 1.5692642939396442,
+   "target_edges": 3.66,
+   "achieved_edges": 3.66,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "pooled + \u03b3 fitted",
+   "condition": "do"
+  },
+  {
+   "weight": 1.7906671983288902,
+   "target_edges": 3.575,
+   "achieved_edges": 3.575,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "pooled + \u03b3 fitted",
+   "condition": "noise, hidden targets"
+  },
+  {
+   "weight": 1.4971735548965088,
+   "target_edges": 3.575,
+   "achieved_edges": 3.575,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "pooled + \u03b3 fitted",
+   "condition": "do, hidden targets"
+  },
+  {
+   "weight": 2.477326045895306,
+   "target_edges": 3.65,
+   "achieved_edges": 3.65,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "regime + \u03b3 fitted",
+   "condition": "base"
+  },
+  {
+   "weight": 1.8315934211068359,
+   "target_edges": 3.675,
+   "achieved_edges": 3.675,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "regime + \u03b3 fitted",
+   "condition": "rows 100/33"
+  },
+  {
+   "weight": 1.3280278755356676,
+   "target_edges": 3.645,
+   "achieved_edges": 3.645,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "regime + \u03b3 fitted",
+   "condition": "rows 1000/333"
+  },
+  {
+   "weight": 1.1366915030313862,
+   "target_edges": 3.62,
+   "achieved_edges": 3.62,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "regime + \u03b3 fitted",
+   "condition": "2 random targets"
+  },
+  {
+   "weight": 1.3320505715800146,
+   "target_edges": 3.64,
+   "achieved_edges": 3.64,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "regime + \u03b3 fitted",
+   "condition": "1 random target"
+  },
+  {
+   "weight": 1.097486337129851,
+   "target_edges": 3.655,
+   "achieved_edges": 3.655,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "regime + \u03b3 fitted",
+   "condition": "\u03b1=0.5"
+  },
+  {
+   "weight": 1.9859482779344262,
+   "target_edges": 3.65,
+   "achieved_edges": 3.65,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "regime + \u03b3 fitted",
+   "condition": "\u03b1=2"
+  },
+  {
+   "weight": 1.4833942242916578,
+   "target_edges": 3.655,
+   "achieved_edges": 3.655,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "regime + \u03b3 fitted",
+   "condition": "do"
+  },
+  {
+   "weight": 2.477326045895306,
+   "target_edges": 3.65,
+   "achieved_edges": 3.65,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "regime + \u03b3 fitted",
+   "condition": "noise, hidden targets"
+  },
+  {
+   "weight": 1.5328310932400058,
+   "target_edges": 3.67,
+   "achieved_edges": 3.67,
+   "datasets": 200,
+   "fitted_on": 200,
+   "criterion": "regime + \u03b3 fitted",
+   "condition": "do, hidden targets"
+  }
+ ],
+ "workers": 6,
+ "wall_seconds": 373.2328884580056,
+ "finished": "2026-12-12 10:27:09"
+}

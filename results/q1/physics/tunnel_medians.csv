@@ -1,0 +1,4 @@
+experiment,rows,red_min,red_max,t_ir_1,current_median,ir_1_median,ir_2_median
+uniform_reference,10000,0.0,85.0,3.0,73.0,9837.0,1464.5
+uniform_red_mid,1000,86.0,170.0,3.0,84.0,22456.0,3300.5
+uniform_t_ir_1_mid,1000,0.0,85.0,1.0,73.0,2367.0,1455.5

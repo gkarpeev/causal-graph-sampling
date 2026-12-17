@@ -1,0 +1,85 @@
+% Table of notation, English. One source for the appendix of the paper and for the
+% separate file q1_notation_en.tex. Third column: where the symbol is introduced
+% (section or proposition of the paper; [bt]: inside a fragment of the base text).
+\newcommand{\ntgroup}[1]{\addlinespace[3pt]\multicolumn{3}{@{}l}{\textit{#1}}\\*\addlinespace[1pt]}
+\providecommand{\ntsize}{\small}
+\begingroup\ntsize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.20\linewidth}>{\raggedright\arraybackslash}p{0.645\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}@{}}
+\toprule
+Symbol & Meaning & Introduced \\
+\midrule
+\endhead
+\ntgroup{Data and model}
+$n$ & number of variables; the nodes of a graph are $1,\dots,n$ & \S2 [bt] \\
+$m$ & number of observations (rows of $\bD$), $m=\sum_{r=0}^{R}m_r$ & \S2 [bt] \\
+$X$ & the observed random variable; as the data argument of a likelihood it stands for $\bD$ & \S2 [bt] \\
+$\bx\in\mathbb{R}^n$, $x_i$ & one observation of $X$; its component $i$ (variable $i$, node $i$) & \S2 [bt] \\
+$i$, $j$ & indices of nodes; in $w_{ij}$ and in the edge $j\to i$ the node $j$ is a (candidate) parent of $i$ & \S2 \\
+$\hat{\bx}$ & reconstruction of $\bx$ by the model & \S2 [bt] \\
+$\bD$, $\bD_r$ & sample and its block of $m_r$ rows collected under one protocol & \S2 \\
+$\cR$, $r$, $R$ & regime labels $r\in\cR=\{0,\dots,R\}$, with 0 for no intervention & \S2 \\
+$m_r$ & number of rows of regime $r$ & \S2 \\
+$k_r$, $K_r$ & intervention target (node) and set of known intervention targets in regime $r$ & \S2 \\
+$\xi$, $\tau^2$ & noise added to the equation of $k_r$ by a noise intervention; its variance & \S2 \\
+$\bW$, $w_{ij}$ & $n\times n$ matrix of parameters; its element, the coefficient of $x_j$ in the equation of $x_i$ (parameter of the edge $j\to i$) & \S2 [bt] \\
+$\mathbf{b}$, $b_i$ & noise mean vector and its component (regression intercept) & \S2 [bt] \\
+$\beps$, $\varepsilon_i$ & noise of the model; its component, independent over $i$ & \S2 [bt] \\
+$\bSig$, $\sigma_i^2$ & diagonal covariance of the noise; variance of $\varepsilon_i$ & \S2 [bt] \\
+$\bw=(\bW,\mathbf{b})$, $w_j$ & the parameters of the model, without the variances; an element of $\bW$ & \S2 [bt] \\
+$\cN(\cdot,\cdot)$ & normal distribution with the given mean and variance (covariance) & \S2 [bt] \\
+$f$, $\fG$ & the linear structural model; the model with the structure $G$ & \S2 [bt] \\
+\ntgroup{Graph}
+$G$, $G'$, $H$ & a directed acyclic graph; a proposed graph; a graph as a summation index & \S2 [bt], \S3, \S2 \\
+$\bG$ & adjacency matrix of $G$: a one in row $i$, column $j$ for the edge $j\to i$ & \S2 [bt] \\
+$\cG$ & set of acyclic graphs built of the admissible edges & \S2 \\
+$\True$ & reference graph from the equations or the apparatus design & \S2 \\
+$A_i$, $\Pa_G(i)$ & allowed parents of $i$ and those selected in $G$, $\Pa_G(i)\subseteq A_i$ & \S2 \\
+$S$, $|S|$ & candidate parent set $S\subseteq A_i$ and its size & \S2 \\
+$d$, $e$ & number of admissible edges, ordered pairs of nodes; one of them, $e=1,\dots,d$ & \S2, \S3 [bt] \\
+$\ba\in\{0,1\}^d$, $a_e$, $a_e(G)$ & indicator vector of a graph; its component for the edge $e$; the same as a function of $G$ & \S2 \\
+$|G|$ & number of edges of $G$, $|G|=\sum_e a_e(G)$ & \S2 \\
+\ntgroup{Criterion and target distribution}
+$p(G)$ & prior distribution over graphs & \S2 [bt] \\
+$p(X\mid\fG)$, $p(X\mid\bw,\fG)$, $p(\bw\mid\fG)$ & marginal likelihood of the data; likelihood at given parameters; prior over the parameters & \S2 [bt] \\
+$p(G\mid X,\fG)$, $p(G\mid X)$ & posterior distribution over graphs, up to normalisation; its short form & \S2 [bt] \\
+$J(G)$, $J_i(S)$ & criterion of a graph; its term for node $i$ with the parent set $S$ & \S2 \\
+$L_i(S)$ & fit term in (6) or (7), weighted residual sum of squares in the weak form & \S2, \S4 \\
+$\cR_i$, $M_i$ & regimes used to fit node $i$ and their row count $M_i=\sum_{r\in\cR_i}m_r$ & \S2 \\
+$\by_r$, $\bX_r$ & responses $x_i$ and design matrix in regime $r$ & \S2 \\
+$\bth$, $\RSS_r(\bth)$ & regression coefficients and residual sum of squares $\|\by_r-\bX_r\bth\|^2$ & \S2 \\
+$\Phi(\bth)$ & the function minimised in the regime-variance term & \S2 \\
+$\bth_r$, $s_r$, $\hat{\bth}$ & the least-squares solution on regime $r$; its $\RSS_r(\bth_r)$; a stationary point of $\Phi$ & Prop.~2 \\
+$\hat L$, $\underline{L}$ & $\Phi(\hat{\bth})$; a lower bound of $\Phi$ & Prop.~2 \\
+$t$, $\Omega$ & norm $\|\bX_r(\bth-\bth_r)\|$ and convexity region of $\Phi$ in the proof & Prop.~2 \\
+$\gamma$, $c$ & surcharge per edge $\gamma=(c-1)\bar\kappa$ and mean price multiplier $c$ & \S2 \\
+$\mathcal I$ & nodes that admit parents, $\mathcal I=\{i:A_i\ne\varnothing\}$ & \S2 \\
+$\kappa_i$, $\bar\kappa$ & penalty per parent $\tfrac12\ln M_i$ and mean $|\mathcal I|^{-1}\sum_{i\in\mathcal I}\kappa_i$ & \S2 \\
+$\lambda_3$ & weight of the stability term & \S2 \\
+$T_{iS}$, $u_{j\to i\mid S}$ & regimes compared with regime 0 and instability of the estimate of $w_{ij}$ & \S2 \\
+$F^r_{ij\mid S}$ & bootstrap distribution of the estimate of $w_{ij}$ given $S$ in regime $r$ & \S2 \\
+$\Wass$, $\delta_0$, $\mathrm{KL}$ & Wasserstein-1 distance, point mass at zero, Kullback--Leibler divergence & \S2 \\
+$\beta$ & slope of the reverse regression in the two-node graph & Prop.~1 \\
+$\hat\sigma_i^2$, $R^2$ & variance fitted to the full library and uncentred coefficient of determination & \S4, \S5 \\
+$z(G)$, $z_*$ & loss without the normalising constant of $p$ and its minimum on the given set & \S4 \\
+$\loss$, $\loss(G)$ & loss of the base text; here $\loss(G)=J(G)-\ln p(G)$ & \S3 [bt], \S2 \\
+$\pi(G)$, $\tilde\pi(G)$ & target distribution $\pi(G)\propto\exp(-\loss(G))$; graph weight $\exp(-\loss(G))$ & \S2, \S3 \\
+\ntgroup{Sampler and estimates}
+$Q(G'\mid G)$, $N(G)$ & probability of proposing $G'$ from $G$ and set of neighbours of $G$ & \S3 \\
+$P$ & size of the population: number of vectors $\ba$ or of chains & \S3 [bt] \\
+$p$, $q$ & indices of two vectors or chains of the population; $p$ is also a probability, $p(\cdot)$ & \S3 [bt] \\
+$G_p$, $G_p'$ & state of chain $p$; the graph that a crossover proposes for it (the same with $q$) & \S3 \\
+$U$ & set of nodes whose parent sets two chains exchange & \S3 \\
+$V$, $B$ & set of distinct graphs for which a method has computed $\loss$; the budget, the largest $|V|$ allowed & \S3 \\
+$\pi(V)$ & covered mass, $\sum_{G\in V}\pi(G)$ & Prop.~4 \\
+$\hat\pi_V(G)$ & estimate of $\pi$ by weights on $V$ & \S3 \\
+$\pi_e$ & probability of edge $e$ under $\pi$ & \S2 \\
+$\hat\pi_e$, $\hat\pi_{V,e}$ & its estimates: frequency over the steps of the chains after burn-in; by weights on $V$ & \S3 \\
+\ntgroup{Only inside the fragment of the base text on the genetic algorithm (\S3)}
+$\ba_p$, $\ba_q$, $\ba_p'$, $\ba_q'$ & two vectors of the population; the same after the exchange of parts & \S3 [bt] \\
+$a_{p,1},\dots,a_{p,n}$ & components of $\ba_p$, likewise of $\ba_q$, as printed in the fragment; a vector has $d$ of them & \S3 [bt] \\
+$v$ & position at which two vectors are split & \S3 [bt] \\
+$Q$ (a number) & number of inverted positions; the letter is also the proposal $Q(G'\mid G)$ & \S3 [bt] \\
+$r_1,\dots,r_Q$ & inverted positions; the letter $r$ is also the index of a regime & \S3 [bt] \\
+\bottomrule
+\end{longtable}
+\endgroup

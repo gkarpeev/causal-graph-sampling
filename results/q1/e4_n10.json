@@ -1,0 +1,209 @@
+{
+ "fingerprint": "013df8f742721dd87d6186f25e5ed1ffdfb0e286ffa0ece5b3350d227531f695",
+ "archive_sha256": "a29191b1c7d0616b6aaf974ca1dabd4badb72cf2cd93d304bc37921ec33ff6de",
+ "shapes": {
+  "condition": [
+   400
+  ],
+  "index": [
+   400
+  ],
+  "digest": [
+   400
+  ],
+  "true_mask": [
+   400,
+   90
+  ],
+  "failed": [
+   400,
+   43
+  ],
+  "skipped": [
+   400,
+   43
+  ],
+  "first": [
+   400,
+   43,
+   90
+  ],
+  "edge_probabilities": [
+   400,
+   43,
+   90
+  ],
+  "minimisers": [
+   400,
+   43
+  ],
+  "listed": [
+   400,
+   43
+  ],
+  "among": [
+   400,
+   43
+  ],
+  "edges": [
+   400,
+   43
+  ],
+  "hamming": [
+   400,
+   43
+  ],
+  "skeleton_precision": [
+   400,
+   43
+  ],
+  "skeleton_recall": [
+   400,
+   43
+  ],
+  "orientation_precision": [
+   400,
+   43
+  ],
+  "orientation_recall": [
+   400,
+   43
+  ],
+  "minimum": [
+   400,
+   43
+  ],
+  "truth_loss": [
+   400,
+   43
+  ],
+  "gamma": [
+   400,
+   43
+  ],
+  "local_evaluations": [
+   400,
+   43
+  ],
+  "parameter_error": [
+   400,
+   43
+  ],
+  "condition_number": [
+   400,
+   43
+  ],
+  "log_relative": [
+   400,
+   43
+  ],
+  "truth_probability": [
+   400,
+   43
+  ],
+  "log_truth_probability": [
+   400,
+   43
+  ]
+ },
+ "configuration": {
+  "seed": 20261211,
+  "conditions": [
+   {
+    "name": "10 nodes",
+    "factor": "nodes",
+    "nodes": 10,
+    "edge_probability": 0.3333333333333333,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": false
+   },
+   {
+    "name": "10 nodes, do",
+    "factor": "nodes",
+    "nodes": 10,
+    "edge_probability": 0.3333333333333333,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "do",
+    "hidden": false
+   },
+   {
+    "name": "10 nodes, hidden targets",
+    "factor": "nodes",
+    "nodes": 10,
+    "edge_probability": 0.3333333333333333,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": true
+   },
+   {
+    "name": "10 nodes, do, hidden targets",
+    "factor": "nodes",
+    "nodes": 10,
+    "edge_probability": 0.3333333333333333,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "do",
+    "hidden": true
+   }
+  ],
+  "datasets": 100,
+  "family": "random",
+  "scores": [
+   "observational",
+   "pooled",
+   "regime"
+  ],
+  "multipliers": [
+   0.25,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   4.0,
+   5.0,
+   7.0
+  ],
+  "stability": true,
+  "priced_only": [
+   "regime, own shift"
+  ]
+ },
+ "versions": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "sources": {
+  "dagselect/data.py": "400ff1f3d24200162bd6a2c58b05f5b6a08ddedf4a34dfe555aae946d180e0ac",
+  "dagselect/experiment.py": "6b514e3e67c64b43f570d3b2dd6abd0161d39a5457b72e44b00d71a09b0a68a5",
+  "dagselect/experiment_metrics.py": "c6ec898b4454a8f4516afb897fad48084cc46cdf8014eff2fe73149e6a3ad469",
+  "dagselect/graphs.py": "473f07da08e8056f37f6600b939d5732d44347b01ba4613192f5238f76a4e263",
+  "dagselect/scm.py": "4575f77cd3eb0095939809ce5931443b49be46c5daf3662575d81b9d53a2c098",
+  "graphmh/sampler.py": "e5ba08b970ca7d998c8a143351319f124de2a7083a132244afecb3ea3ada56f1",
+  "dagselect/exact.py": "66efe9ef9a4a1e286d76fa81c669a42ed4437d93cc1e29ad9a9332c6a59264fd",
+  "dagselect/exact_posterior.py": "4b71dd6b23d152e1a4afd08267437d25bedea0a7228355630f21e08f5dd27829",
+  "dagselect/experiment_criteria.py": "e970ea3f4c79ab289e3b36d526f76c5801eb5d4f4155e8d66c0acb7e368a10c5",
+  "dagselect/experiment_exact.py": "e11d637043375895d2d9a7185d736b7ae891b5b3f98dd2960abb48d611bb8a4b",
+  "dagselect/experiment_prices.py": "8eb0232148e3641e56f4f523a803b772172399428f1a8d1e74c88a9219b8e6f9",
+  "dagselect/scoring.py": "7eb700f3823bbcd09b9cf7d9e71ecd4bcd996822a4c0763e1866f910d3cd9173",
+  "dagselect/stability.py": "48bcf63814b8cc7b0319dd6488e1f5d74a41f3fd3f8f7e0965e9c0240afa9d18"
+ },
+ "failures": [],
+ "refusals": [],
+ "workers": 6,
+ "wall_seconds": 3665.973511624994,
+ "finished": "2026-12-12 11:41:34"
+}

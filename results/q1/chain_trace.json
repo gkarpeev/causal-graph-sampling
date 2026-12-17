@@ -1,0 +1,524 @@
+{
+ "fingerprint": "2539ef9b7b74fbcd5e2f9c1439c68e7b2ba0e01a0124fd3b416fd8b2488f7b54",
+ "archive_sha256": "18d9654e7ec39f86167486041f7fe38b5c2d0d9d3c7b75f32bf3fb1e9d43a26b",
+ "shapes": {
+  "model": [],
+  "row": [],
+  "base": [],
+  "level": [],
+  "rows_digest": [],
+  "nodes": [
+   8
+  ],
+  "edges": [
+   10,
+   2
+  ],
+  "truth": [
+   10
+  ],
+  "graphs": [
+   1024,
+   10
+  ],
+  "graph_losses": [
+   1024
+  ],
+  "minimum": [],
+  "minimisers": [
+   1,
+   10
+  ],
+  "states": [
+   4,
+   321,
+   10
+  ],
+  "losses": [
+   4,
+   321
+  ],
+  "accepted": [
+   4,
+   320
+  ],
+  "best": [
+   10
+  ],
+  "weights": [
+   10
+  ],
+  "truth_weights": [
+   10
+  ],
+  "best_weights": [
+   10
+  ]
+ },
+ "configuration": {
+  "row": 1680,
+  "rows_digest": "f2b61dd9b7a66d1c",
+  "collection": "results/lab4/collection.npz",
+  "collection_sha256": "5fff2127fb1f7349a35b2c081359cd5b9939b381c74c74a47061fb4ecd873513",
+  "seed": 20261213,
+  "steps": 320,
+  "criterion": {
+   "name": "doubled edge price",
+   "weight": 0.0,
+   "extra": 1.0
+  },
+  "methods": [
+   {
+    "name": "MH uniform",
+    "kind": "mh",
+    "members": 4,
+    "proposal": "uniform",
+    "temperature": 1.0,
+    "crossover": 0.0,
+    "inversions": 1,
+    "candidates": 20,
+    "rates": 1.0,
+    "effects": false,
+    "distinct": true,
+    "elitist": true,
+    "repair": false,
+    "round_steps": 16
+   }
+  ],
+  "start_probability": 0.5
+ },
+ "versions": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "sources": {
+  "dagselect/data.py": "400ff1f3d24200162bd6a2c58b05f5b6a08ddedf4a34dfe555aae946d180e0ac",
+  "dagselect/experiment.py": "6b514e3e67c64b43f570d3b2dd6abd0161d39a5457b72e44b00d71a09b0a68a5",
+  "dagselect/experiment_metrics.py": "c6ec898b4454a8f4516afb897fad48084cc46cdf8014eff2fe73149e6a3ad469",
+  "dagselect/graphs.py": "473f07da08e8056f37f6600b939d5732d44347b01ba4613192f5238f76a4e263",
+  "dagselect/scm.py": "4575f77cd3eb0095939809ce5931443b49be46c5daf3662575d81b9d53a2c098",
+  "graphmh/sampler.py": "e5ba08b970ca7d998c8a143351319f124de2a7083a132244afecb3ea3ada56f1",
+  "dagselect/effects.py": "aec15f714585e12cabb377669c0259cb5efbb584f65be5fa7d19367e180a4f2d",
+  "dagselect/experiment_criteria.py": "e970ea3f4c79ab289e3b36d526f76c5801eb5d4f4155e8d66c0acb7e368a10c5",
+  "dagselect/experiment_equations.py": "2b9f89ee7ed9ea54a2e8a50a9d03c236534fcd1d089fbb25287c6380755c2c1c",
+  "dagselect/experiment_proposals.py": "300176f8c79980f96d658a39185d9a2340ab8be5c87d79c03c10b53f6dbc2bd9",
+  "dagselect/experiment_search.py": "ca9690aba6f35bb6ae87e6440ba9d82c9e9684fc9464d26ad8375a0342d2fb27",
+  "dagselect/moves.py": "165371a076a4768e0641db1da2a71cad7beb5519fcfcbd3d01b27834c373cad7",
+  "dagselect/scoring.py": "7eb700f3823bbcd09b9cf7d9e71ecd4bcd996822a4c0763e1866f910d3cd9173",
+  "dagselect/search.py": "8fcab4dbc7cf31b4f172667f8048bf5db5e01876df8bfff0e533fdb772d9de30",
+  "dagselect/selection.py": "f95772c6b4aa634f853e4ca04f2757bdf97bc8f170f98d8fe5af2e6743dcff8e",
+  "dagselect/stability.py": "48bcf63814b8cc7b0319dd6488e1f5d74a41f3fd3f8f7e0965e9c0240afa9d18",
+  "emlab/intervention.py": "06976cbae367ff055186d2ff2ee70531d4123b39bfa467db45f93f98029d9bda",
+  "emlab/lab2_config.py": "4b38ba0a6b3cc9296740231a319dba2a6a72ecf65f13ff2bfe40336fea29205e",
+  "emlab/lab2_experiment.py": "64cfc5a155f38e75812a9a301ff6ea0b8420ef4a42e2b8cdf06c2fced26fc6fc",
+  "emlab/lab3_config.py": "8a3c64b4e4fcd43c29e62de6debe3ed034b7b1294886924d2c370ebcd195771e",
+  "emlab/lab3_scoring.py": "72e3c751530904484126ca57e2daafdc99d80ca5ed4db4f9fb874a2719d2fc1b",
+  "eqgraph/collection.py": "82045c3d9980b0bde4fc0be82c5d4120f57f80eb21f5ac3830b26c67146e9b94",
+  "eqgraph/config.py": "358ebb91da84a0f08905be4ad8d9727484764e970596d999eaeed9b40bf19731",
+  "eqgraph/equations.py": "c6351dd631003fa36b37c009ed190c13793ee7c2a221e872783057ca22e44dec",
+  "eqgraph/lab_elastic.py": "22ff1997020d995023b724e887b862b66046406d08b2ee514007b51547a42b58",
+  "eqgraph/lab_flows.py": "0a27a8a834d89a44eb3d658cdaf051bddc82bb8978c3d9660c6fe131e4655493",
+  "eqgraph/lab_generated.py": "5e666f92fb568c43d20f3040d1b6d112d2f336314a686cb4b1899b816cae3ce8",
+  "eqgraph/lab_maze.py": "7789a0210916b3a5766d0288205f69eb1a98d7928fb868bde4003c816957145c",
+  "eqgraph/labdata.py": "cc4d25cc5b2a8f02209ae6f830a500324ed7c32c43cb4e8e03f8e827874a9e89",
+  "eqgraph/labs.py": "7cc6e77c3d215b11cc29559f20218baa985817d18aea985850b28ea76f6b4379",
+  "eqgraph/library.py": "eb66c3ef135d7901b9e1dc0dc744542f1af2d53bddef618c6a30fae7cd6ddaa1",
+  "eqgraph/operators.py": "61337a7daa650ad91cd71ff4d243ebb1f85e1111db44c70a68957b08ed299165",
+  "eqgraph/regression.py": "1572f5d64c3f25bee1b2f3be997790dfd1209fedb3474b30aa55cb3602164ac7",
+  "eqgraph/sample.py": "422dc08552ea47273b4dcd42c903dbbd020d0d3a0f65331f5342772d4d03fd3d",
+  "eqgraph/scoring.py": "5201639197e9215c423a7b34223ae7606ecb52e6c76224881b36319894144cf6",
+  "eqgraph/simulate.py": "f1622e88d47a0f0a039aa5ab744f5ea32bdcc0b280e3d9bad52426e5b1791f72",
+  "eqgraph/synthetic.py": "208083d5422ed85f3481d3b7b7d218645ea839caae84e4d3765dad637c88ea3c",
+  "eqgraph/table.py": "272916e6cdb98516aed04cea7c7a3572c4dea7dbd34f92942db83d441cd9b9f9",
+  "eqgraph/targets.py": "c204fa23f02c6604efdae9cdc6e340f01803edec8f8b88a0971d5adec76a29fb",
+  "eqgraph/weakform.py": "47188303595dd9ce3a784e1ac39d6b46f114d56255875b17a9e8fff28f73f0df",
+  "dagselect/experiment_examples.py": "f75e44c349302e9bc55c6af302d5f4159cb6efe88be7130b0f8424e52f979be6"
+ },
+ "failures": [],
+ "sample": [
+  1680,
+  "eq08",
+  0,
+  0
+ ],
+ "regression_rows": 128,
+ "workers": 1,
+ "wall_seconds": 0.08450841600279091,
+ "finished": "2026-12-14 11:21:55",
+ "table": {
+  "parts": {
+   "chain_trace": "2539ef9b7b74fbcd5e2f9c1439c68e7b2ba0e01a0124fd3b416fd8b2488f7b54"
+  },
+  "regression_rows": 128,
+  "model": "eq08",
+  "row": 1680,
+  "base": 0,
+  "level": 0,
+  "edges": 10,
+  "graphs": 1024,
+  "minimum": 141.396806754576,
+  "minimisers": 1,
+  "minimiser_is_truth": true,
+  "minimiser_probability": 0.933638946336918,
+  "lowest_is_truth": true,
+  "lowest_probability": 0.933638946336918,
+  "steps": 320,
+  "step_threshold": 5,
+  "gap_threshold": 10,
+  "chains": [
+   {
+    "chain": 1,
+    "start": "empty",
+    "edges": 0,
+    "initial_gap": 42472.34996358876,
+    "first": 45,
+    "share": 0.975,
+    "accepted": 11,
+    "departures": 1,
+    "drawn": false
+   },
+   {
+    "chain": 2,
+    "start": "random",
+    "edges": 4,
+    "initial_gap": 31414.29143356279,
+    "first": 41,
+    "share": 1.0,
+    "accepted": 7,
+    "departures": 0,
+    "drawn": true
+   },
+   {
+    "chain": 3,
+    "start": "random",
+    "edges": 2,
+    "initial_gap": 15536.373915132212,
+    "first": 32,
+    "share": 1.0,
+    "accepted": 7,
+    "departures": 0,
+    "drawn": false
+   },
+   {
+    "chain": 4,
+    "start": "random",
+    "edges": 6,
+    "initial_gap": 871.4462410174407,
+    "first": 11,
+    "share": 0.825,
+    "accepted": 13,
+    "departures": 2,
+    "drawn": false
+   }
+  ],
+  "records": [
+   {
+    "step": 0,
+    "gap": 31414.29143356279,
+    "extra": [
+     "u -> u_t",
+     "u_x -> u_t",
+     "u_x -> v_t"
+    ],
+    "missing": [
+     "v -> u_t",
+     "u_xx -> v_t"
+    ],
+    "drawn": true
+   },
+   {
+    "step": 5,
+    "gap": 14973.6604322796,
+    "extra": [
+     "u -> u_t",
+     "u_x -> u_t",
+     "u_x -> v_t"
+    ],
+    "missing": [
+     "u_xx -> v_t"
+    ],
+    "drawn": true
+   },
+   {
+    "step": 8,
+    "gap": 8716.209679344214,
+    "extra": [
+     "u -> u_t",
+     "u_x -> u_t",
+     "u -> v_t",
+     "u_x -> v_t"
+    ],
+    "missing": [
+     "u_xx -> v_t"
+    ],
+    "drawn": true
+   },
+   {
+    "step": 9,
+    "gap": 8711.361168403775,
+    "extra": [
+     "u -> u_t",
+     "u -> v_t",
+     "u_x -> v_t"
+    ],
+    "missing": [
+     "u_xx -> v_t"
+    ],
+    "drawn": true
+   },
+   {
+    "step": 11,
+    "gap": 8707.285891706104,
+    "extra": [
+     "u -> v_t",
+     "u_x -> v_t"
+    ],
+    "missing": [
+     "u_xx -> v_t"
+    ],
+    "drawn": false
+   },
+   {
+    "step": 17,
+    "gap": 9.569433966300522,
+    "extra": [
+     "u -> v_t",
+     "u_x -> v_t"
+    ],
+    "missing": [],
+    "drawn": true
+   },
+   {
+    "step": 24,
+    "gap": 4.851841191934682,
+    "extra": [
+     "u -> v_t"
+    ],
+    "missing": [],
+    "drawn": false
+   },
+   {
+    "step": 41,
+    "gap": 0.0,
+    "extra": [],
+    "missing": [],
+    "drawn": true
+   }
+  ],
+  "generating_weights": {
+   "u": {
+    "v": 1.0
+   },
+   "v": {
+    "v": -0.5201927979970072,
+    "u_xx": 1.4495061070506337
+   }
+  },
+  "fitted_weights": {
+   "u": {
+    "v": 0.9987216774288772
+   },
+   "v": {
+    "v": -0.522224284145808,
+    "u_xx": 1.4340651610728277
+   }
+  },
+  "generating": [
+   "u_t = 1.000 v",
+   "v_t = -0.520 v + 1.450 u_xx"
+  ],
+  "fitted": [
+   "u_t = 0.999 v",
+   "v_t = -0.522 v + 1.434 u_xx"
+  ],
+  "tables": [
+   {
+    "title": "Family I. Metropolis–Hastings on the damped wave",
+    "columns": [
+     "model",
+     "row",
+     "base",
+     "level",
+     "regression rows",
+     "candidate edges",
+     "graphs",
+     "minimum loss",
+     "minimisers",
+     "minimiser is generating",
+     "π of minimiser",
+     "steps per chain"
+    ],
+    "rows": [
+     [
+      "eq08",
+      1680,
+      0,
+      0,
+      128,
+      10,
+      1024,
+      "141.396807",
+      1,
+      "yes",
+      "0.933639",
+      320
+     ]
+    ],
+    "notes": []
+   },
+   {
+    "title": "Chains",
+    "columns": [
+     "chain",
+     "start",
+     "edges at start",
+     "initial loss gap",
+     "first step at minimum",
+     "share after first quarter",
+     "accepted",
+     "departures from minimum",
+     "drawn"
+    ],
+    "rows": [
+     [
+      1,
+      "empty",
+      0,
+      "42472.3",
+      45,
+      "0.975",
+      11,
+      1,
+      "no"
+     ],
+     [
+      2,
+      "random",
+      4,
+      "31414.3",
+      41,
+      "1.000",
+      7,
+      0,
+      "yes"
+     ],
+     [
+      3,
+      "random",
+      2,
+      "15536.4",
+      32,
+      "1.000",
+      7,
+      0,
+      "no"
+     ],
+     [
+      4,
+      "random",
+      6,
+      "871.4",
+      11,
+      "0.825",
+      13,
+      2,
+      "no"
+     ]
+    ],
+    "notes": [
+     "Step 0 is the start. The loss gap is the loss above the exact minimum. The share counts steps 81 through 320 at the minimum, including repeats."
+    ]
+   },
+   {
+    "title": "Successive lowest losses of chain 2",
+    "columns": [
+     "step",
+     "loss gap",
+     "extra edges",
+     "missing generating edges",
+     "drawn"
+    ],
+    "rows": [
+     [
+      0,
+      "31414.3",
+      "u -> u_t, u_x -> u_t, u_x -> v_t",
+      "v -> u_t, u_xx -> v_t",
+      "yes"
+     ],
+     [
+      5,
+      "14973.7",
+      "u -> u_t, u_x -> u_t, u_x -> v_t",
+      "u_xx -> v_t",
+      "yes"
+     ],
+     [
+      8,
+      "8716.2",
+      "u -> u_t, u_x -> u_t, u -> v_t, u_x -> v_t",
+      "u_xx -> v_t",
+      "yes"
+     ],
+     [
+      9,
+      "8711.4",
+      "u -> u_t, u -> v_t, u_x -> v_t",
+      "u_xx -> v_t",
+      "yes"
+     ],
+     [
+      11,
+      "8707.3",
+      "u -> v_t, u_x -> v_t",
+      "u_xx -> v_t",
+      "no"
+     ],
+     [
+      17,
+      "9.6",
+      "u -> v_t, u_x -> v_t",
+      "—",
+      "yes"
+     ],
+     [
+      24,
+      "4.9",
+      "u -> v_t",
+      "—",
+      "no"
+     ],
+     [
+      41,
+      "0.0",
+      "—",
+      "—",
+      "yes"
+     ]
+    ],
+    "notes": [
+     "The figure keeps the start, the last record and up to four other records with the largest drops from the preceding record. Earlier steps win ties.",
+     "The axes are linear up to step 5 and loss gap 10, then logarithmic."
+    ]
+   },
+   {
+    "title": "Generating equations and lowest-loss fit of chain 2",
+    "columns": [
+     "generating",
+     "lowest loss, fitted"
+    ],
+    "rows": [
+     [
+      "u_t = 1.000 v",
+      "u_t = 0.999 v"
+     ],
+     [
+      "v_t = -0.520 v + 1.450 u_xx",
+      "v_t = -0.522 v + 1.434 u_xx"
+     ]
+    ],
+    "notes": []
+   }
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+% Table of notation of the paper, as a separate file.
+% Build: tectonic -X compile q1_notation_en.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[hmargin=1.3cm,vmargin=0.8cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\input{q1_macros.tex}
+\markaifalse
+\newcommand{\ntsize}{\footnotesize\renewcommand{\arraystretch}{0.9}}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\begin{document}
+{\large\bfseries Notation}\par\smallskip
+Supplement to ``Causal graph selection as an inverse problem: Metropolis--Hastings
+sampling that works as a genetic algorithm''. The mark [bt] stands for a symbol
+that enters with a fragment of the base text, ``Likelihood on the CP-DAG in causal
+discovery''. Inside its fragment on the genetic algorithm $Q$ and $r$ have a second
+meaning; $p$ indexes a member of the population and, as $p(\cdot)$, is a probability.
+\input{q1_notation_table_en.tex}
+\end{document}

@@ -1,0 +1,258 @@
+{
+ "fingerprint": "732b5711b50a32c35427fcc7d9138abc5ee732cd866c833f4593519856fdbae3",
+ "archive_sha256": "b32616bb14003ce13d967e33b5abae9ebb7ee7da495719ab5ec27736d1976714",
+ "shapes": {
+  "index": [
+   190
+  ],
+  "bodies": [
+   190
+  ],
+  "electrical": [
+   190
+  ],
+  "digest": [
+   190,
+   4
+  ],
+  "failed": [
+   190,
+   5,
+   4,
+   2
+  ],
+  "skipped": [
+   190,
+   5,
+   4,
+   2
+  ],
+  "minimum_planned": [
+   190,
+   5,
+   4,
+   2
+  ],
+  "exact": [
+   190,
+   5,
+   4,
+   2
+  ],
+  "hamming": [
+   190,
+   5,
+   4,
+   2
+  ],
+  "edges": [
+   190,
+   5,
+   4,
+   2
+  ],
+  "gap": [
+   190,
+   5,
+   4,
+   2
+  ],
+  "search_failure": [
+   190,
+   5,
+   4,
+   2
+  ],
+  "probabilities": [
+   190,
+   4,
+   4
+  ],
+  "fine_prior_recovers": [
+   190
+  ]
+ },
+ "configuration": {
+  "collection": {
+   "seed": 20261213,
+   "systems": [
+    [
+     1,
+     100
+    ],
+    [
+     2,
+     60
+    ],
+    [
+     3,
+     30
+    ]
+   ],
+   "observational": 300,
+   "interventional": 100,
+   "alpha": 1.0,
+   "noise_share": 0.1
+  },
+  "conditions": [
+   {
+    "name": "A: every node, known",
+    "targets": "every non-root node",
+    "hidden": false
+   },
+   {
+    "name": "B: every node, hidden",
+    "targets": "every non-root node",
+    "hidden": true
+   },
+   {
+    "name": "C: net forces, known",
+    "targets": "net forces",
+    "hidden": false
+   },
+   {
+    "name": "D: net forces, hidden",
+    "targets": "net forces",
+    "hidden": true
+   }
+  ],
+  "criteria": [
+   {
+    "name": "pooled",
+    "options": {
+     "noise": "profile",
+     "data": "pooled",
+     "center": true,
+     "stability_weight": 0.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "pooled + W \u03bb=1",
+    "options": {
+     "noise": "profile",
+     "data": "pooled",
+     "center": true,
+     "stability_weight": 1.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "pooled, variance by regime",
+    "options": {
+     "noise": "regime",
+     "data": "pooled",
+     "center": true,
+     "stability_weight": 0.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "pooled, variance by regime + \u03b3=ln(m)/2",
+    "options": {
+     "noise": "regime",
+     "data": "pooled",
+     "center": true,
+     "stability_weight": 0.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "edge price",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   },
+   {
+    "name": "pooled, variance by regime + W \u03bb=1",
+    "options": {
+     "noise": "regime",
+     "data": "pooled",
+     "center": true,
+     "stability_weight": 1.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "none",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   }
+  ],
+  "ordered": 1,
+  "restarts": 2,
+  "start_probability": 0.1,
+  "exact": {
+   "plain": 2097152,
+   "stable": 32768
+  }
+ },
+ "versions": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "sources": {
+  "dagselect/data.py": "400ff1f3d24200162bd6a2c58b05f5b6a08ddedf4a34dfe555aae946d180e0ac",
+  "dagselect/experiment.py": "6b514e3e67c64b43f570d3b2dd6abd0161d39a5457b72e44b00d71a09b0a68a5",
+  "dagselect/experiment_metrics.py": "c6ec898b4454a8f4516afb897fad48084cc46cdf8014eff2fe73149e6a3ad469",
+  "dagselect/graphs.py": "473f07da08e8056f37f6600b939d5732d44347b01ba4613192f5238f76a4e263",
+  "dagselect/scm.py": "4575f77cd3eb0095939809ce5931443b49be46c5daf3662575d81b9d53a2c098",
+  "graphmh/sampler.py": "e5ba08b970ca7d998c8a143351319f124de2a7083a132244afecb3ea3ada56f1",
+  "dagselect/exact.py": "66efe9ef9a4a1e286d76fa81c669a42ed4437d93cc1e29ad9a9332c6a59264fd",
+  "dagselect/experiment_criteria.py": "e970ea3f4c79ab289e3b36d526f76c5801eb5d4f4155e8d66c0acb7e368a10c5",
+  "dagselect/experiment_lumped.py": "ed5a3269d8b421b4415ef44e04cbda8ab037ad6f1cd2e4f58f3f8e758158f3c3",
+  "dagselect/experiment_proposals.py": "300176f8c79980f96d658a39185d9a2340ab8be5c87d79c03c10b53f6dbc2bd9",
+  "dagselect/experiment_sampling.py": "79050a66b5d3bac7a7c72c5f5bee3fc5b55be44c542ab9fd3fbe2d4a4a713b56",
+  "dagselect/lumped.py": "7b3480c8fe0a995d9b93c5a7afd4d420d3cc34c477e51a5ee05bfcf8e8205517",
+  "dagselect/moves.py": "165371a076a4768e0641db1da2a71cad7beb5519fcfcbd3d01b27834c373cad7",
+  "dagselect/priors.py": "5f6d31b98f5bd7b92d0902624cba486a141421f4dbb5b342d11468af3f4e05e5",
+  "dagselect/scoring.py": "7eb700f3823bbcd09b9cf7d9e71ecd4bcd996822a4c0763e1866f910d3cd9173",
+  "dagselect/search.py": "8fcab4dbc7cf31b4f172667f8048bf5db5e01876df8bfff0e533fdb772d9de30",
+  "dagselect/selection.py": "f95772c6b4aa634f853e4ca04f2757bdf97bc8f170f98d8fe5af2e6743dcff8e",
+  "dagselect/stability.py": "48bcf63814b8cc7b0319dd6488e1f5d74a41f3fd3f8f7e0965e9c0240afa9d18"
+ },
+ "failures": [],
+ "refusals": [],
+ "workers": 6,
+ "wall_seconds": 3683.4527968330076,
+ "finished": "2026-12-12 20:58:15"
+}

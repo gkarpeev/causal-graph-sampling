@@ -1,0 +1,429 @@
+{
+ "fingerprint": "ea7a7bef1c4c6c9ab6f58cac7ab58359c35158e9f081cf24b37544c5da53f3dc",
+ "archive_sha256": "8e8557aca5d404a4a855253dda44bc951545b30c1bd3378c508f90d282928b96",
+ "shapes": {
+  "index": [
+   100
+  ],
+  "true_mask": [
+   100,
+   90
+  ],
+  "reference": [
+   100
+  ],
+  "truth_loss": [
+   100
+  ],
+  "exact_unique": [
+   100
+  ],
+  "exact_minimisers": [
+   100
+  ],
+  "log_relative": [
+   100
+  ],
+  "truth_probability": [
+   100
+  ],
+  "log_truth_probability": [
+   100
+  ],
+  "exact_edges": [
+   100,
+   90
+  ],
+  "pi_brier": [
+   100
+  ],
+  "pi_median_exact": [
+   100
+  ],
+  "effects_seconds": [
+   100
+  ],
+  "failed": [
+   100,
+   15
+  ],
+  "digest": [
+   100,
+   15
+  ],
+  "measures": [
+   100,
+   15,
+   35
+  ],
+  "best": [
+   100,
+   15,
+   7
+  ],
+  "covered": [
+   100,
+   15,
+   7
+  ],
+  "log_covered": [
+   100,
+   15,
+   7
+  ],
+  "distinct": [
+   100,
+   15,
+   7
+  ],
+  "distance": [
+   100,
+   15,
+   7
+  ],
+  "stagnation": [
+   100,
+   15,
+   7
+  ],
+  "elapsed": [
+   100,
+   15,
+   7
+  ],
+  "sample_edges": [
+   100,
+   15,
+   90
+  ],
+  "final_edges": [
+   100,
+   15,
+   90
+  ],
+  "weighted_edges": [
+   100,
+   15,
+   90
+  ],
+  "chain_edges": [
+   100,
+   15,
+   8,
+   90
+  ]
+ },
+ "configuration": {
+  "seed": 20261211,
+  "family": "random",
+  "datasets": 100,
+  "condition": {
+   "name": "10 nodes, hidden targets",
+   "factor": "nodes",
+   "nodes": 10,
+   "edge_probability": 0.3333333333333333,
+   "observational": 300,
+   "interventional": 100,
+   "targets": null,
+   "alpha": 1.0,
+   "kind": "noise",
+   "hidden": true
+  },
+  "criterion": {
+   "name": "pooled + W \u03bb=1",
+   "options": {
+    "noise": "profile",
+    "data": "pooled",
+    "center": true,
+    "stability_weight": 1.0,
+    "distance": "wasserstein",
+    "aggregate": "mean",
+    "resampling": "bootstrap",
+    "resamples": 100,
+    "test_level": 0.05,
+    "batch_size": null,
+    "reference": "weighted"
+   },
+   "sparsity": "none",
+   "fitted_to": "",
+   "added_price": 0.0,
+   "shift": "shared"
+  },
+  "methods": [
+   {
+    "name": "MH uniform",
+    "kind": "mh",
+    "members": 4,
+    "proposal": "uniform",
+    "temperature": 1.0,
+    "crossover": 0.0,
+    "inversions": 1,
+    "candidates": 20,
+    "rates": 1.0,
+    "effects": false,
+    "distinct": true,
+    "elitist": true,
+    "repair": false,
+    "round_steps": 16
+   },
+   {
+    "name": "MH locally balanced",
+    "kind": "mh",
+    "members": 4,
+    "proposal": "locally balanced",
+    "temperature": 1.0,
+    "crossover": 0.0,
+    "inversions": 1,
+    "candidates": 20,
+    "rates": 1.0,
+    "effects": false,
+    "distinct": true,
+    "elitist": true,
+    "repair": false,
+    "round_steps": 1
+   },
+   {
+    "name": "MH lab 3 informed, reversal 1",
+    "kind": "mh",
+    "members": 4,
+    "proposal": "lab 3 informed, reversal 1",
+    "temperature": 1.0,
+    "crossover": 0.0,
+    "inversions": 1,
+    "candidates": 20,
+    "rates": 1.0,
+    "effects": false,
+    "distinct": true,
+    "elitist": true,
+    "repair": false,
+    "round_steps": 16
+   },
+   {
+    "name": "population MH",
+    "kind": "population mh",
+    "members": 8,
+    "proposal": "uniform",
+    "temperature": 1.0,
+    "crossover": 0.2,
+    "inversions": 1,
+    "candidates": 20,
+    "rates": 1.0,
+    "effects": false,
+    "distinct": true,
+    "elitist": true,
+    "repair": false,
+    "round_steps": 16
+   },
+   {
+    "name": "MH T=0.3",
+    "kind": "mh",
+    "members": 4,
+    "proposal": "uniform",
+    "temperature": 0.3,
+    "crossover": 0.0,
+    "inversions": 1,
+    "candidates": 20,
+    "rates": 1.0,
+    "effects": false,
+    "distinct": true,
+    "elitist": true,
+    "repair": false,
+    "round_steps": 16
+   },
+   {
+    "name": "MH T=0.1",
+    "kind": "mh",
+    "members": 4,
+    "proposal": "uniform",
+    "temperature": 0.1,
+    "crossover": 0.0,
+    "inversions": 1,
+    "candidates": 20,
+    "rates": 1.0,
+    "effects": false,
+    "distinct": true,
+    "elitist": true,
+    "repair": false,
+    "round_steps": 16
+   },
+   {
+    "name": "GA crossover",
+    "kind": "genetic crossover",
+    "members": 20,
+    "proposal": "uniform",
+    "temperature": 1.0,
+    "crossover": 0.0,
+    "inversions": 1,
+    "candidates": 20,
+    "rates": 1.0,
+    "effects": false,
+    "distinct": true,
+    "elitist": true,
+    "repair": false,
+    "round_steps": 16
+   },
+   {
+    "name": "GA crossover, repair",
+    "kind": "genetic crossover",
+    "members": 20,
+    "proposal": "uniform",
+    "temperature": 1.0,
+    "crossover": 0.0,
+    "inversions": 1,
+    "candidates": 20,
+    "rates": 1.0,
+    "effects": false,
+    "distinct": true,
+    "elitist": true,
+    "repair": true,
+    "round_steps": 16
+   },
+   {
+    "name": "GA diffusion",
+    "kind": "genetic diffusion",
+    "members": 5,
+    "proposal": "uniform",
+    "temperature": 1.0,
+    "crossover": 0.0,
+    "inversions": 1,
+    "candidates": 20,
+    "rates": 1.0,
+    "effects": true,
+    "distinct": true,
+    "elitist": true,
+    "repair": false,
+    "round_steps": 16
+   },
+   {
+    "name": "GA diffusion, repair",
+    "kind": "genetic diffusion",
+    "members": 5,
+    "proposal": "uniform",
+    "temperature": 1.0,
+    "crossover": 0.0,
+    "inversions": 1,
+    "candidates": 20,
+    "rates": 1.0,
+    "effects": true,
+    "distinct": true,
+    "elitist": true,
+    "repair": true,
+    "round_steps": 16
+   },
+   {
+    "name": "greedy, restarts",
+    "kind": "greedy",
+    "members": 1,
+    "proposal": "uniform",
+    "temperature": 1.0,
+    "crossover": 0.0,
+    "inversions": 1,
+    "candidates": 20,
+    "rates": 1.0,
+    "effects": false,
+    "distinct": true,
+    "elitist": true,
+    "repair": false,
+    "round_steps": 16
+   },
+   {
+    "name": "GA crossover, copies kept",
+    "kind": "genetic crossover",
+    "members": 20,
+    "proposal": "uniform",
+    "temperature": 1.0,
+    "crossover": 0.0,
+    "inversions": 1,
+    "candidates": 20,
+    "rates": 1.0,
+    "effects": false,
+    "distinct": false,
+    "elitist": true,
+    "repair": false,
+    "round_steps": 16
+   },
+   {
+    "name": "GA diffusion, no elitism",
+    "kind": "genetic diffusion",
+    "members": 5,
+    "proposal": "uniform",
+    "temperature": 1.0,
+    "crossover": 0.0,
+    "inversions": 1,
+    "candidates": 20,
+    "rates": 1.0,
+    "effects": true,
+    "distinct": false,
+    "elitist": false,
+    "repair": false,
+    "round_steps": 16
+   },
+   {
+    "name": "GA crossover, tuned",
+    "kind": "genetic crossover",
+    "members": 20,
+    "proposal": "uniform",
+    "temperature": 1.0,
+    "crossover": 0.0,
+    "inversions": 1,
+    "candidates": 20,
+    "rates": 1.0,
+    "effects": false,
+    "distinct": true,
+    "elitist": true,
+    "repair": true,
+    "round_steps": 16
+   },
+   {
+    "name": "GA diffusion, tuned",
+    "kind": "genetic diffusion",
+    "members": 20,
+    "proposal": "uniform",
+    "temperature": 1.0,
+    "crossover": 0.0,
+    "inversions": 1,
+    "candidates": 100,
+    "rates": 0.25,
+    "effects": true,
+    "distinct": true,
+    "elitist": true,
+    "repair": true,
+    "round_steps": 16
+   }
+  ],
+  "budget": 8192,
+  "checkpoints": 7,
+  "burn_in": 0.25,
+  "start_probability": 0.5,
+  "cap": 50
+ },
+ "versions": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "sources": {
+  "dagselect/data.py": "400ff1f3d24200162bd6a2c58b05f5b6a08ddedf4a34dfe555aae946d180e0ac",
+  "dagselect/experiment.py": "6b514e3e67c64b43f570d3b2dd6abd0161d39a5457b72e44b00d71a09b0a68a5",
+  "dagselect/experiment_metrics.py": "c6ec898b4454a8f4516afb897fad48084cc46cdf8014eff2fe73149e6a3ad469",
+  "dagselect/graphs.py": "473f07da08e8056f37f6600b939d5732d44347b01ba4613192f5238f76a4e263",
+  "dagselect/scm.py": "4575f77cd3eb0095939809ce5931443b49be46c5daf3662575d81b9d53a2c098",
+  "graphmh/sampler.py": "e5ba08b970ca7d998c8a143351319f124de2a7083a132244afecb3ea3ada56f1",
+  "dagselect/effects.py": "aec15f714585e12cabb377669c0259cb5efbb584f65be5fa7d19367e180a4f2d",
+  "dagselect/exact.py": "66efe9ef9a4a1e286d76fa81c669a42ed4437d93cc1e29ad9a9332c6a59264fd",
+  "dagselect/exact_posterior.py": "4b71dd6b23d152e1a4afd08267437d25bedea0a7228355630f21e08f5dd27829",
+  "dagselect/experiment_criteria.py": "e970ea3f4c79ab289e3b36d526f76c5801eb5d4f4155e8d66c0acb7e368a10c5",
+  "dagselect/experiment_exact.py": "e11d637043375895d2d9a7185d736b7ae891b5b3f98dd2960abb48d611bb8a4b",
+  "dagselect/experiment_proposals.py": "300176f8c79980f96d658a39185d9a2340ab8be5c87d79c03c10b53f6dbc2bd9",
+  "dagselect/experiment_search.py": "ca9690aba6f35bb6ae87e6440ba9d82c9e9684fc9464d26ad8375a0342d2fb27",
+  "dagselect/experiment_search_task.py": "0667f4202b83223bff1b05d91ae52045f259d7f2fcae2abf99d0448672532850",
+  "dagselect/moves.py": "165371a076a4768e0641db1da2a71cad7beb5519fcfcbd3d01b27834c373cad7",
+  "dagselect/scoring.py": "7eb700f3823bbcd09b9cf7d9e71ecd4bcd996822a4c0763e1866f910d3cd9173",
+  "dagselect/search.py": "8fcab4dbc7cf31b4f172667f8048bf5db5e01876df8bfff0e533fdb772d9de30",
+  "dagselect/selection.py": "f95772c6b4aa634f853e4ca04f2757bdf97bc8f170f98d8fe5af2e6743dcff8e",
+  "dagselect/stability.py": "48bcf63814b8cc7b0319dd6488e1f5d74a41f3fd3f8f7e0965e9c0240afa9d18"
+ },
+ "failures": [],
+ "workers": 6,
+ "wall_seconds": 2480.3751248340122,
+ "finished": "2026-12-12 08:46:22"
+}

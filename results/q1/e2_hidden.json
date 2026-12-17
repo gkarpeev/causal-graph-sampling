@@ -1,0 +1,183 @@
+{
+ "fingerprint": "83c9f88fa35375fe51826fabb972cb66caec6f92ce2a5103b8b2b5640739a2c4",
+ "archive_sha256": "8990c24587bc0bb12b8959d5992721a694154963d67e03e5ea946b63f0a6a3d7",
+ "shapes": {
+  "index": [
+   200
+  ],
+  "target": [
+   200
+  ],
+  "true_mask": [
+   200,
+   20
+  ],
+  "exact_unique": [
+   200
+  ],
+  "exact_among": [
+   200
+  ],
+  "exact_pick": [
+   200
+  ],
+  "exact_minimisers": [
+   200
+  ],
+  "exact_marginals": [
+   200,
+   20
+  ],
+  "soft_dag_mass": [
+   200
+  ],
+  "failed": [
+   200,
+   5
+  ],
+  "digest": [
+   200,
+   5
+  ],
+  "measures": [
+   200,
+   5,
+   3,
+   23
+  ],
+  "rule_minimiser": [
+   200,
+   5,
+   3,
+   4
+  ],
+  "rule_truth": [
+   200,
+   5,
+   3,
+   4
+  ],
+  "edge_frequencies": [
+   200,
+   5,
+   3,
+   20
+  ]
+ },
+ "configuration": {
+  "seed": 20261210,
+  "family": "random",
+  "datasets": 200,
+  "condition": {
+   "name": "noise, hidden targets",
+   "factor": "hidden",
+   "nodes": 5,
+   "edge_probability": 0.35,
+   "observational": 300,
+   "interventional": 100,
+   "targets": null,
+   "alpha": 1.0,
+   "kind": "noise",
+   "hidden": true
+  },
+  "targets": [
+   {
+    "name": "regime + \u03b3=ln(m)/2",
+    "options": {
+     "noise": "regime",
+     "data": "pooled",
+     "center": true,
+     "stability_weight": 0.0,
+     "distance": "wasserstein",
+     "aggregate": "mean",
+     "resampling": "bootstrap",
+     "resamples": 100,
+     "test_level": 0.05,
+     "batch_size": null,
+     "reference": "weighted"
+    },
+    "sparsity": "edge price",
+    "fitted_to": "",
+    "added_price": 0.0,
+    "shift": "shared"
+   }
+  ],
+  "samplers": [
+   {
+    "name": "MH uniform",
+    "proposal": "uniform",
+    "temperature": 1.0,
+    "population": false,
+    "crossover": 0.0,
+    "all_graphs": false
+   },
+   {
+    "name": "population MH",
+    "proposal": "uniform",
+    "temperature": 1.0,
+    "population": true,
+    "crossover": 0.2,
+    "all_graphs": false
+   },
+   {
+    "name": "MH T=0.5",
+    "proposal": "uniform",
+    "temperature": 0.5,
+    "population": false,
+    "crossover": 0.0,
+    "all_graphs": false
+   },
+   {
+    "name": "MH all graphs, soft acyclicity",
+    "proposal": "flip and swap",
+    "temperature": 1.0,
+    "population": false,
+    "crossover": 0.0,
+    "all_graphs": true
+   },
+   {
+    "name": "MH locally balanced",
+    "proposal": "locally balanced",
+    "temperature": 1.0,
+    "population": false,
+    "crossover": 0.0,
+    "all_graphs": false
+   }
+  ],
+  "chains": 4,
+  "checkpoints": [
+   500,
+   2000,
+   8000
+  ],
+  "burn_in": 0.25,
+  "start_probability": 0.5,
+  "shortlist": 5,
+  "acyclicity_weight": 1000.0
+ },
+ "versions": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "sources": {
+  "dagselect/data.py": "400ff1f3d24200162bd6a2c58b05f5b6a08ddedf4a34dfe555aae946d180e0ac",
+  "dagselect/experiment.py": "6b514e3e67c64b43f570d3b2dd6abd0161d39a5457b72e44b00d71a09b0a68a5",
+  "dagselect/experiment_metrics.py": "c6ec898b4454a8f4516afb897fad48084cc46cdf8014eff2fe73149e6a3ad469",
+  "dagselect/graphs.py": "473f07da08e8056f37f6600b939d5732d44347b01ba4613192f5238f76a4e263",
+  "dagselect/scm.py": "4575f77cd3eb0095939809ce5931443b49be46c5daf3662575d81b9d53a2c098",
+  "graphmh/sampler.py": "e5ba08b970ca7d998c8a143351319f124de2a7083a132244afecb3ea3ada56f1",
+  "dagselect/experiment_criteria.py": "e970ea3f4c79ab289e3b36d526f76c5801eb5d4f4155e8d66c0acb7e368a10c5",
+  "dagselect/experiment_proposals.py": "300176f8c79980f96d658a39185d9a2340ab8be5c87d79c03c10b53f6dbc2bd9",
+  "dagselect/experiment_sampling.py": "79050a66b5d3bac7a7c72c5f5bee3fc5b55be44c542ab9fd3fbe2d4a4a713b56",
+  "dagselect/moves.py": "165371a076a4768e0641db1da2a71cad7beb5519fcfcbd3d01b27834c373cad7",
+  "dagselect/priors.py": "5f6d31b98f5bd7b92d0902624cba486a141421f4dbb5b342d11468af3f4e05e5",
+  "dagselect/scoring.py": "7eb700f3823bbcd09b9cf7d9e71ecd4bcd996822a4c0763e1866f910d3cd9173",
+  "dagselect/search.py": "8fcab4dbc7cf31b4f172667f8048bf5db5e01876df8bfff0e533fdb772d9de30",
+  "dagselect/selection.py": "f95772c6b4aa634f853e4ca04f2757bdf97bc8f170f98d8fe5af2e6743dcff8e",
+  "dagselect/stability.py": "48bcf63814b8cc7b0319dd6488e1f5d74a41f3fd3f8f7e0965e9c0240afa9d18"
+ },
+ "failures": [],
+ "workers": 6,
+ "wall_seconds": 195.551244665985,
+ "finished": "2026-12-12 01:39:24"
+}

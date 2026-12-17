@@ -1,0 +1,178 @@
+{
+ "fingerprint": "f6b29d5224df4411e9e7af5f9d9b926b7a0bd648f5b565817b33f1f082c303b4",
+ "archive_sha256": "272543e3b11ff0c15109fcb74798c5f03c1db072fab159f02e37ac5e7b3e41b5",
+ "shapes": {
+  "condition": [
+   60
+  ],
+  "index": [
+   60
+  ],
+  "digest": [
+   60
+  ],
+  "true_mask": [
+   60,
+   20
+  ],
+  "failed": [
+   60,
+   15
+  ],
+  "skipped": [
+   60,
+   15
+  ],
+  "first": [
+   60,
+   15,
+   20
+  ],
+  "edge_probabilities": [
+   60,
+   15,
+   20
+  ],
+  "minimisers": [
+   60,
+   15
+  ],
+  "listed": [
+   60,
+   15
+  ],
+  "among": [
+   60,
+   15
+  ],
+  "edges": [
+   60,
+   15
+  ],
+  "hamming": [
+   60,
+   15
+  ],
+  "skeleton_precision": [
+   60,
+   15
+  ],
+  "skeleton_recall": [
+   60,
+   15
+  ],
+  "orientation_precision": [
+   60,
+   15
+  ],
+  "orientation_recall": [
+   60,
+   15
+  ],
+  "minimum": [
+   60,
+   15
+  ],
+  "truth_loss": [
+   60,
+   15
+  ],
+  "gamma": [
+   60,
+   15
+  ],
+  "local_evaluations": [
+   60,
+   15
+  ],
+  "parameter_error": [
+   60,
+   15
+  ],
+  "condition_number": [
+   60,
+   15
+  ],
+  "log_relative": [
+   60,
+   15
+  ],
+  "truth_probability": [
+   60,
+   15
+  ],
+  "log_truth_probability": [
+   60,
+   15
+  ]
+ },
+ "configuration": {
+  "seed": 20261230,
+  "conditions": [
+   {
+    "name": "base",
+    "factor": "base",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": false
+   },
+   {
+    "name": "noise, hidden targets",
+    "factor": "hidden",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": true
+   }
+  ],
+  "datasets": 30,
+  "family": "random",
+  "scores": [
+   "observational",
+   "pooled",
+   "regime"
+  ],
+  "multipliers": [
+   0.25,
+   0.5,
+   1.0,
+   2.0,
+   4.0
+  ],
+  "stability": false,
+  "priced_only": []
+ },
+ "versions": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "sources": {
+  "dagselect/data.py": "400ff1f3d24200162bd6a2c58b05f5b6a08ddedf4a34dfe555aae946d180e0ac",
+  "dagselect/experiment.py": "6b514e3e67c64b43f570d3b2dd6abd0161d39a5457b72e44b00d71a09b0a68a5",
+  "dagselect/experiment_metrics.py": "c6ec898b4454a8f4516afb897fad48084cc46cdf8014eff2fe73149e6a3ad469",
+  "dagselect/graphs.py": "473f07da08e8056f37f6600b939d5732d44347b01ba4613192f5238f76a4e263",
+  "dagselect/scm.py": "4575f77cd3eb0095939809ce5931443b49be46c5daf3662575d81b9d53a2c098",
+  "graphmh/sampler.py": "e5ba08b970ca7d998c8a143351319f124de2a7083a132244afecb3ea3ada56f1",
+  "dagselect/exact.py": "66efe9ef9a4a1e286d76fa81c669a42ed4437d93cc1e29ad9a9332c6a59264fd",
+  "dagselect/exact_posterior.py": "4b71dd6b23d152e1a4afd08267437d25bedea0a7228355630f21e08f5dd27829",
+  "dagselect/experiment_criteria.py": "e970ea3f4c79ab289e3b36d526f76c5801eb5d4f4155e8d66c0acb7e368a10c5",
+  "dagselect/experiment_exact.py": "e11d637043375895d2d9a7185d736b7ae891b5b3f98dd2960abb48d611bb8a4b",
+  "dagselect/experiment_prices.py": "8eb0232148e3641e56f4f523a803b772172399428f1a8d1e74c88a9219b8e6f9",
+  "dagselect/scoring.py": "7eb700f3823bbcd09b9cf7d9e71ecd4bcd996822a4c0763e1866f910d3cd9173",
+  "dagselect/stability.py": "48bcf63814b8cc7b0319dd6488e1f5d74a41f3fd3f8f7e0965e9c0240afa9d18"
+ },
+ "failures": [],
+ "refusals": [],
+ "workers": 6,
+ "wall_seconds": 1.3386857500008773,
+ "finished": "2026-12-12 10:27:12"
+}

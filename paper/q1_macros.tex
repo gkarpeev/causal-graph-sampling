@@ -1,0 +1,55 @@
+% Macros shared by the two language versions of the paper and by the notation tables.
+
+% Macros of the base text (text_style.sty of its repository): the subset its fragments
+% and this paper use. The definitions are copied without change.
+\newcommand{\defeq}{\overset{\mathrm{def}}{=\joinrel=}}
+\newcommand{\T}{^{\mathsf{T}}}
+\newcommand{\Pa}{\mathrm{Pa}}
+\newcommand{\loss}{\mathcal{L}}
+\newcommand{\bD}{\mathbf{D}}
+\newcommand{\bG}{\mathbf{G}}
+\newcommand{\bW}{\mathbf{W}}
+\newcommand{\bX}{\mathbf{X}}
+\newcommand{\ba}{\mathbf{a}}
+\newcommand{\bb}{\mathbf{b}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\bw}{\mathbf{w}}
+\newcommand{\by}{\mathbf{y}}
+\newcommand{\beps}{{\boldsymbol{\varepsilon}}}
+\newcommand{\bth}{{\boldsymbol{\theta}}}
+\newcommand{\bSig}{{\boldsymbol{\Sigma}}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\fG}{{f_{G}}}
+
+% Macros of this paper.
+\newcommand{\RSS}{\mathrm{RSS}}
+\newcommand{\True}{G^{\circ}}
+\newcommand{\Wass}{\mathrm{W}_1}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cR}{\mathcal{R}}
+
+% Two colours of text. Black: fragments of the base text, byte copies of its source
+% lines (folder base_text). Blue: machine-drafted text and the one correction inside a
+% fragment (the bound on d). \markaifalse after this file prints everything in black.
+\newif\ifmarkai
+\markaitrue
+\definecolor{aiblue}{rgb}{0.05,0.22,0.62}
+\newcommand{\aicolor}{\ifmarkai\color{aiblue}\fi}
+\AtBeginDocument{\aicolor}
+% A float starts in the normal colour, so the colour is set again inside it.
+\makeatletter
+\g@addto@macro\@floatboxreset{\aicolor}
+\makeatother
+\newenvironment{basetext}[1]
+  {\par\medskip\begingroup\color{black}\noindent{\small\itshape #1}\par\smallskip\noindent\ignorespaces}
+  {\par\endgroup\medskip}
+% The results section holds twelve tables and four figures. With the
+% default limits a table that finds no place holds back all later ones
+% until after the conclusion, so a page may take more floats.
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.8}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{5}

@@ -1,0 +1,1009 @@
+% tectonic -X compile q1_paper_en.tex
+% Run scripts/make_q1_figures.py --language en and scripts/make_q1_physics.py for figures.
+% The original excerpts from \cite{strijovdag} are in base_text/.
+% Only the bound on d changes in dag_likelihood_genetic_corrected.tex.
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\newcommand{\ntsize}{\footnotesize\renewcommand{\arraystretch}{1.03}}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../results/q1/figures/en/}}
+\input{q1_macros.tex}
+\markaifalse
+
+\newtheorem{proposition}{Proposition}
+\setlength{\parskip}{0.2em}
+\setlength{\abovecaptionskip}{7pt}
+\setlength{\intextsep}{9pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\parindent}{0pt}
+
+\title{Causal graph selection as an inverse problem:\\
+Metropolis--Hastings sampling that works as a genetic algorithm}
+\author{}
+\date{}
+
+\emergencystretch=2em
+\begin{document}
+\maketitle
+\vspace{-3.5em}
+
+\begin{abstract}
+We propose a Metropolis--Hastings method for selecting a causal
+graph from interventional data on a linear system. Mutation changes
+one edge. Crossover exchanges the parent sets of selected nodes
+between two chains. We show that if the loss, including the prior
+term, is additive over nodes, a symmetric exchange is accepted if and
+only if both new graphs are acyclic. In that case the sum of their
+losses is unchanged.
+
+We tested the method on 100 ten-node systems, adding noise to one
+known node in each system. With a budget of 8192 distinct graphs,
+eight chains with crossover found a global loss minimum in 80 cases,
+four independent chains in 72 and two genetic algorithms in 43 and 40.
+The generating graph was the unique minimiser in only five cases.
+We therefore also estimated edge probabilities by weighting all
+evaluated graphs. The median of the largest error across edges
+was lowest for four independent chains (0.011 versus 0.019 for
+eight with crossover).
+\end{abstract}
+
+\section{Introduction}
+
+Which of two associated variables causes the other? In a linear
+Gaussian model, both directions attain the same maximum likelihood
+on observational data. Now add independent noise to one variable and
+repeat the measurements. The population regression slope of the effect on the
+cause stays constant, while the reverse slope changes
+(Proposition~\ref{p:dir}).
+
+In a larger system the same data $\bD$ may support several graphs
+$G$ even after an intervention. In the inverse problem
+$\bD\mapsto G$, along with a graph
+of minimum loss, we seek the probability of each edge under a
+distribution $\pi$ over graphs~\cite{stuart,strijovdag}.
+Does finding a minimum suffice for accurate edge probabilities?
+How many graph recovery errors can a longer search correct?
+
+We adapt population Metropolis--Hastings with parent-set
+exchange~\cite{myers,laskey} to continuous interventional data.
+When the nodes receiving extra noise are unknown, we fit one
+regression per node with a separate noise variance for each
+measurement regime~\cite{gnies}. We derive a sufficient condition
+for global optimality of the regression fit and a crossover rule
+that avoids refitting (Propositions~\ref{p:glob} and~\ref{p:cross}).
+
+For up to ten nodes we compute the minimum and edge probabilities
+exactly given the computed local fit terms. These values serve as references
+for comparing the chains with genetic algorithms
+\cite{strijovdag,strijovdiff,drugan} (Table~\ref{t:alt}).
+In a light tunnel we test how the noise model affects recovery of
+the links between a light source and its sensors.
+
+\begin{table}[!htb]
+\centering\small
+\renewcommand{\arraystretch}{1.12}
+\caption{Methods for graph selection and uncertainty estimation.}\label{t:alt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{4.9cm}>{\raggedright\arraybackslash}p{5.8cm}@{}}
+\toprule
+Approach & Advantage & Limitation \\
+\midrule
+Exact search \cite{silander,tianhe} & Reference minimum and $\pi$ & Costs of order $2^n$ and $3^n$ \\
+GES, GIES \cite{ges,gies} & Search over equivalence classes & GIES requires intervention targets \\
+PC \cite{pc} & Independence tests & Test errors accumulate \\
+IGSP, UT-IGSP \cite{igsp,utigsp} & Use interventions & Return one representative of a class \\
+NOTEARS \cite{notears} & Scales to hundreds of nodes & Non-convex and scale dependent \\
+GnIES \cite{gnies} & Estimates intervention targets & Greedy search for one class \\
+SINDy \cite{sindy} & Selects equation terms & Sensitive to the threshold \\
+Genetic search \cite{larranaga,kulunchakov,strijovdag,strijovdiff} & Retains several graphs & Selection can distort the distribution \\
+Graph chain \cite{madigan,giudici} & Preserves $\pi$ & Slow mixing \\
+Parent-set exchange \cite{myers,laskey} & Crossover preserves $\pi$ & Original setting lacks interventions \\
+\midrule
+Proposed sampler & Exchange without refitting & A cycle forces rejection of both graphs \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\newpage
+\section{Problem statement}\label{s:problem}
+
+\begin{quote}
+\input{base_text/dag_likelihood_problem.tex}
+\unskip~\cite{strijovdag}
+\end{quote}
+
+\textbf{Data.} A regime $r$ groups observations collected under one
+protocol. In the tunnel, for instance, the brightness varies within
+a regime while the range from which it is drawn stays fixed. In
+\eqref{eq:bayes_score} and \eqref{eq:marginal_likelihood}, $X$ denotes
+the sample
+\[
+\bD=(\bD_r)_{r\in\cR},\qquad \cR=\{0,\dots,R\},\qquad
+\bD_r\in\mathbb{R}^{m_r\times n},\qquad m=\sum_{r\in\cR}m_r.
+\]
+Regime 0 has no intervention. For $r\ge1$, the \emph{intervention
+target} $k_r$ is the node whose equation changes in regime $r$.
+A noise intervention adds independent noise $\xi$ with mean 0 and
+variance $\tau^2>0$ to that equation. A do-intervention sets $x_{k_r}$
+externally. The regime label $r$ and intervention type are known.
+The set of known targets is $K_r=\{k_r\}$ if the target is known
+and $K_r=\varnothing$ if it is unknown or $r=0$.
+
+\textbf{Model and graph.} Given the sets $A_i$ of admissible parents,
+let $\cG$ contain all acyclic graphs with parent sets
+$\Pa_G(i)\subseteq A_i$ for each node $i$. With $\hat{\bx}=\bx$,
+equation~\eqref{eq:lin_scm} reads, for $i=1,\dots,n$,
+\begin{equation}
+x_i=\sum_{j\in\Pa_G(i)} w_{ij}\,x_j+\varepsilon_i,\qquad
+\varepsilon_i\sim\cN(b_i,\sigma_i^2)\ \text{independent}.
+\label{e:node}
+\end{equation}
+A variable $x_i$ is a sensor reading or an equation term.
+Edge $j\to i$ has $(\bG)_{ij}=1$ and coefficient $w_{ij}=(\bW)_{ij}$.
+Vector $\ba\in\{0,1\}^d$ has one indicator $a_e(G)$ per admissible
+edge $e$, with $d=\sum_i|A_i|$ and $|G|=\sum_e a_e(G)$.
+The equations, the turbine wake momentum balance or the tunnel
+diagram supply the reference graph $\True$ for evaluation.
+
+\textbf{Inverse problem.} Given $\bD$, $K_r$ and $A_i$, use a score $J$ and
+a prior $p$ to define the graph loss and target distribution on $\cG$
+\[
+\loss(G)=J(G)-\ln p(G),\qquad
+\pi(G)=\frac{\exp(-\loss(G))}{\sum_{H\in\cG}\exp(-\loss(H))}.
+\]
+Find a graph of minimum loss and estimate the probability of each edge $e$.
+\[
+\arg\min_{G\in\cG}\loss(G)=\arg\max_{G\in\cG}\pi(G),\qquad
+\pi_e=\sum_{G\in\cG}\pi(G)a_e(G).
+\]
+
+\textbf{Choice of rows.} For the regression of node $i$ on $S\subseteq A_i$,
+we choose one of three sets of regimes $\cR_i$.
+\[
+\cR_i^{\mathrm{obs}}=\{0\},\qquad
+\cR_i^{\mathrm{pool}}=\{r\in\cR:i\notin K_r\},\qquad
+\cR_i^{\mathrm{var}}=\cR_i^{\mathrm{pool}}\cup
+\{r\in\cR:\text{noise intervention}\}.
+\]
+The observational fit ($\mathrm{obs}$) uses only regime 0. The pooled fit
+($\mathrm{pool}$) excludes only regimes with a known intervention on
+$i$~\cite{cooper,gies}. Both use a common variance. Separate variances
+($\mathrm{var}$) allow us to retain noise interventions on $i$ too.
+
+\textbf{Score.} The selected regimes determine the row count $M_i$
+and the penalty per coefficient $\kappa_i$,
+\[
+M_i=\sum_{r\in\cR_i}m_r,\qquad \kappa_i=\tfrac12\ln M_i.
+\]
+We add penalties for the number of parents and the instability
+$u_{j\to i\mid S}\in[0,1]$ of estimates of $w_{ij}$ to the fit term
+$L_i(S)$ in~\eqref{e:common} or~\eqref{e:regime}. The second penalty has weight $\lambda_3$.
+\begin{equation}
+J(G)=\sum_{i=1}^n J_i\bigl(\Pa_G(i)\bigr),\qquad
+J_i(S)=L_i(S)+\kappa_i |S|+\lambda_3\kappa_i\sum_{j\in S}u_{j\to i\mid S}.
+\label{e:target}
+\end{equation}
+For fixed $\cR_i$ and $\lambda_3=0$, each $J_i$ equals half the local
+Bayesian information criterion (BIC) up to a constant. The variances
+are excluded from $\bw$ in~\eqref{eq:marginal_likelihood}. We estimate them
+from residuals and use the BIC approximation to the negative log
+marginal likelihood for regular models.
+
+\textbf{Penalty for the number of edges.} For $d>0$, each node that admits at
+least one parent contributes once to the mean.
+\[
+\mathcal I=\{i:A_i\ne\varnothing\},\qquad
+\bar\kappa=\frac{1}{|\mathcal I|}\sum_{i\in\mathcal I}\kappa_i.
+\]
+We choose the graph prior~\cite{strijovdag} so that $c$ scales the
+mean penalty per edge before accounting for instability.
+\[
+p(G)\propto\exp(-\gamma |G|),\qquad
+\gamma=(c-1)\bar\kappa,\qquad
+\frac{1}{|\mathcal I|}\sum_{i\in\mathcal I}(\kappa_i+\gamma)=c\bar\kappa.
+\]
+At $c=1$ the prior is uniform. For $c<1$ the adjustment $\gamma$
+is negative. Motivated by the extended BIC~\cite{ebic}, we also test
+a stronger penalty. In the main experiment $c=2$, giving
+$\kappa_i+\bar\kappa$ per edge $j\to i$.
+
+\textbf{Likelihood.} In regime $r$, $\by_r$ contains the values of $x_i$, $\bX_r$ the
+parent columns $j\in S$ and a column of ones, and $\bth$ the slopes
+$w_{ij}$ and intercept $b_i$. Write $\RSS_r(\bth)=\|\by_r-\bX_r\bth\|^2$.
+For independent rows with Gaussian noise, minimising the negative
+log-likelihood gives, up to a constant,
+\begin{align}
+\text{common variance:}\quad &
+L_i(S)=\frac{M_i}{2}\ln\Bigl(\frac{1}{M_i}\min_{\bth}\sum_{r\in\cR_i}\RSS_r(\bth)\Bigr),
+\label{e:common}\\
+\text{regime variance \cite{gnies}:}\quad &
+L_i(S)=\min_{\bth}\Phi(\bth),\qquad
+\Phi(\bth)=\sum_{r\in\cR_i}\frac{m_r}{2}\ln\frac{\RSS_r(\bth)}{m_r}.
+\label{e:regime}
+\end{align}
+Use $\cR_i^{\mathrm{obs}}$ or $\cR_i^{\mathrm{pool}}$ in~\eqref{e:common}
+and $\cR_i^{\mathrm{var}}$ in~\eqref{e:regime}. We assume $m_r>0$ and
+positive minimum residual sums of squares, pooled in~\eqref{e:common}
+and per regime in~\eqref{e:regime}. In~\eqref{e:regime} the intercept
+$b_i$ and slopes $w_{ij}$ are common to all regimes. A separate
+variance accommodates added noise even when $k_r$ is unknown.
+
+Suppose $x_2=w_{21}x_1+\varepsilon_2$ with $w_{21}\ne0$ in regime 0.
+If another regime sets $x_2=\xi$ independently of $x_1$, the slope
+on $x_1$ becomes zero. When the target of this do-intervention is
+unknown, \eqref{e:regime} fits one slope to both regimes. Allowing
+the noise variances to differ cannot account for this change.
+
+\textbf{Stability.} At $\lambda_3=0$ interventions can still affect $L_i$.
+At $\lambda_3=1$ we use $c=1$ and compare the baseline with the
+following regimes even if $\cR_i=\{0\}$.
+\[
+T_{iS}=\{r\in\cR_i^{\mathrm{var}}\setminus\{0\}:
+\text{every column }x_j,\ j\in S,\text{ varies in regime }r\}.
+\]
+We compute the distributions $F^r_{ij\mid S}$ of estimates of $w_{ij}$
+once from 100 bootstrap resamples of rows per regime. We require
+full column rank and a positive residual sum of squares in every
+resample. Let $\Wass$ denote the Wasserstein-1 distance and $\delta_0$
+a point mass at zero. For $T_{iS}\ne\varnothing$,
+\[
+u_{j\to i\mid S}=\frac{1}{|T_{iS}|}\sum_{r\in T_{iS}}
+\min\left(1,\frac{\Wass(F^0_{ij\mid S},F^r_{ij\mid S})}
+                 {\Wass(F^0_{ij\mid S},\delta_0)}\right).
+\]
+A zero denominator gives a summand of one. If $T_{iS}=\varnothing$,
+we set $u_{j\to i\mid S}=0$.
+
+Each term is a normalised Wasserstein distance capped at one
+(the \emph{Wasserstein share}). We compare its mean
+and maximum with five penalties averaged over regimes. The Kolmogorov--Smirnov
+statistic compares ten estimates of $w_{ij}$ from disjoint mini-batches
+of 30 rows in regime 0 with ten from batches of 10 rows in regime $r$.
+For the studentised version we take ten rows per mini-batch in both
+regimes and replace $\hat w$ by
+$(\hat w-\hat w_{\mathrm{ref}})/\operatorname{se}(\hat w)$.
+The standard error comes from the mini-batch, $\hat w_{\mathrm{ref}}$
+from a joint regression with inverse residual variance weights. For both
+statistics we also test a binary penalty for rejecting equal
+distributions at level 0.05. We transform the Kullback--Leibler divergence into the penalty
+$1-\exp(-\mathrm{KL}(\cN^0\,\|\,\cN^r))$, where $\cN^r$ is Gaussian
+with the first two moments of $F^r_{ij\mid S}$.
+
+\begin{proposition}\label{p:dir}
+With independent noises of finite positive variance, the population
+regression of $x_i$ on $\Pa_{\True}(i)$ recovers $w_{ij}$ under a
+noise intervention on any node. For $1\to2$ with
+$x_2=w_{21}x_1+\varepsilon_2$, $w_{21}\neq0$, the reverse slope is
+\[
+\beta=\frac{w_{21}\sigma_1^2}{w_{21}^2\sigma_1^2+\sigma_2^2}.
+\]
+A noise intervention on either node changes $\beta$.
+\end{proposition}
+\begin{proof}
+Parents depend only on ancestral noises, independent of the noise
+$\varepsilon_i$ at $i$ and of $\varepsilon_i+\xi$ when $k_r=i$.
+In the reverse slope, the intervention adds $\tau^2$ to either
+$\sigma_1^2$ or $\sigma_2^2$.
+\end{proof}
+A shared reverse slope cannot match both conditional means. With
+both regime proportions bounded away from zero, the reverse graph
+asymptotically loses likelihood in~\eqref{e:regime}. Its instability
+has a positive limit if the bootstrap laws converge in $\Wass$ to point
+masses at the respective slopes. In finite samples the true edge can be less stable.
+
+\begin{proposition}\label{p:glob}
+For $r\in\cR_i$ let $m_r>0$, $\bth_r\in\arg\min_{\bth}\RSS_r(\bth)$
+and $s_r=\RSS_r(\bth_r)>0$. For a stationary point $\hat{\bth}$ of
+$\Phi$, write
+\[
+\hat L=\Phi(\hat{\bth}),\qquad
+\underline L=\sum_{r\in\cR_i}\frac{m_r}{2}\ln\frac{s_r}{m_r}.
+\]
+If $\hat L-\underline L\le\tfrac{\ln2}{2}\min_{r\in\cR_i}m_r$,
+then $\hat{\bth}$ minimises $\Phi$ globally and $L_i(S)=\hat L$.
+\end{proposition}
+\begin{proof}
+For $t=\|\bX_r(\bth-\bth_r)\|$, orthogonality gives
+$\RSS_r(\bth)=s_r+t^2$. Since $t\mapsto\ln(s_r+t^2)$ is increasing
+and convex for $t\ge0$, $t^2\le s_r$, the function $\Phi$ is convex on
+$\Omega=\{\bth:\RSS_r(\bth)\le2s_r\ \text{for all }r\in\cR_i\}$.
+If $\Phi(\bth)\le\hat L$, each non-negative term of $\Phi-\underline L$
+satisfies
+\[
+\frac{m_r}{2}\ln\frac{\RSS_r(\bth)}{s_r}
+\le\hat L-\underline L\le\frac{m_r}{2}\ln2.
+\]
+Hence $\bth\in\Omega$. The stationary point $\hat{\bth}$ belongs to
+the convex set $\Omega$ and minimises $\Phi$ there.
+Outside $\Omega$, $\Phi>\hat L$.
+\end{proof}
+From a pooled fit we alternate weighted regression and variance updates
+$\RSS_r/m_r$ until $\Phi$ decreases by at most $10^{-12}M_i/2$ per step.
+This does not certify stationarity. If the bound in Proposition~\ref{p:glob}
+fails or regressors are collinear in any regime, we also start from
+each $\bth_r$, requiring a gain above a rounding margin of at least
+$10^{-6}M_i/2$. Exact search, normalisation and edge probabilities use
+these numerical upper bounds on $L_i(S)$.
+
+\section{Sampler}
+
+\begin{quote}
+\input{base_text/dag_likelihood_genetic_corrected.tex}
+\end{quote}
+
+We adjusted the bound on $d$ in Strijov's algorithm~\cite{strijovdag}.
+The vector $\ba$ encodes up to $n(n-1)$ ordered pairs. The original
+bound $\tfrac12 n(n-1)$ applies to the number of edges in a single
+acyclic graph. In steps 3--5 we read the last
+position as $d$ (printed $n$), allowing cuts after positions
+$1,\dots,d-1$ (Table~\ref{t:ga}).
+
+\textbf{Mutation and selection.} Let $N(G)$ contain the graphs in $\cG$
+reachable by adding, deleting or reversing one edge~\cite{madigan,giudici}.
+Propose $G'\in N(G)$ with probability $Q(G'\mid G)=1/|N(G)|$.
+Accept it with probability
+\begin{equation}
+\min\left(1,\frac{\pi(G')Q(G\mid G')}{\pi(G)Q(G'\mid G)}\right)
+=\min\left(1,\frac{\pi(G')|N(G)|}{\pi(G)|N(G')|}\right)
+\label{e:accept}
+\end{equation}
+and keep $G$ on rejection. Additions and deletions change one $J_i$,
+reversals two. Deletions lead to the empty graph and additions then
+reach any $H\in\cG$. Finite losses give each move positive probability.
+The chain is irreducible and preserves $\pi$.
+
+\textbf{Crossover.} A population of $P$ chains with states $G_1,\dots,G_P$
+targets $\prod_{p=1}^P\pi(G_p)$. With probability 0.2 draw a uniform
+pair of chains $p\ne q$. Include each node in $U$ independently with
+probability $1/2$. Exchange the parent sets of nodes in $U$ to obtain
+$G_p',G_q'$. All other steps mutate one uniformly chosen chain.
+
+\begin{proposition}\label{p:cross}
+Suppose $J$ sums over nodes and $p(G)$ factorises over parent sets on
+$\cG$. Crossover accepts both offspring with probability 1 if both
+are acyclic. Otherwise both chains keep their states.
+\end{proposition}
+\begin{proof}
+Exchange respects $A_i$. Choosing the pair and $U$ independently of
+the states makes the proposal symmetric since the same exchange undoes
+itself. If both offspring are acyclic, the local terms and prior factors
+for nodes in $U$ swap places, so
+$\loss(G_p')+\loss(G_q')=\loss(G_p)+\loss(G_q)$.
+The ratio in~\eqref{e:accept} is 1 for acyclic offspring.
+A cycle gives the pair zero target probability.
+\end{proof}
+Exchange~\cite{myers,laskey} reuses the fitted $J_i$ from both graphs.
+
+\begin{table}[h]
+\centering\small
+\caption{Genetic algorithm \cite{strijovdag} and sampler.}\label{t:ga}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.3cm}>{\raggedright\arraybackslash}p{9.2cm}@{}}
+\toprule
+Genetic algorithm & Metropolis--Hastings sampler \\
+\midrule
+vector $\ba\in\{0,1\}^d$ & chain state $G$ \\
+initial population (step 1) & $P$ chains \\
+swap vector tails (steps 2--4) & exchange parent sets for nodes in $U$ \\
+invert positions (steps 5--6) & add, delete or reverse one edge \\
+$P/2$ pairs per generation (step 7) & one crossover or mutation per step \\
+score offspring (step 8) & reuse stored $J_i$ \\
+retain the best $P$ (step 9) & accept with probability~\eqref{e:accept} \\
+best vector & graph with lowest loss and an estimate of $\pi$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Estimates.} The set $V\subseteq\cG$ contains the first $B$
+distinct graphs evaluated, or all if fewer. We include rejected proposals
+and any offspring evaluated before an exchange runs out of budget. For the frequency
+$\hat\pi_e$ we discard the first quarter of each chain, pool the
+remaining states with repeats and take the fraction containing $e$.
+The weighted estimate counts each graph in $V$ once with weight
+$\tilde\pi(G)=\exp(-\loss(G))$.
+\begin{equation}
+\hat\pi_V(G)=\frac{\tilde\pi(G)}{\sum_{H\in V}\tilde\pi(H)}\ (G\in V),\qquad
+\hat\pi_V(G)=0\ (G\notin V),\qquad
+\hat\pi_{V,e}=\sum_{G\in V}\hat\pi_V(G)\,a_e(G).
+\end{equation}
+
+\begin{proposition}\label{p:mass}
+Let $\pi(V)=\sum_{G\in V}\pi(G)>0$. The total variation distance between
+$\hat\pi_V$ and $\pi$ equals $1-\pi(V)$, and
+$|\hat\pi_{V,e}-\pi_e|\le1-\pi(V)$ for every edge $e$.
+\end{proposition}
+\begin{proof}
+On $V$, $\hat\pi_V=\pi/\pi(V)\ge\pi$ and the absolute differences sum to
+$1-\pi(V)$; outside $V$ the estimate is zero and they sum to $1-\pi(V)$
+as well; the distance is half of the total. The probability of any
+event, here of $\{G: a_e(G)=1\}$, differs by at most the distance
+\cite{tiankbest}.
+\end{proof}
+We call $\pi(V)$ the \emph{covered mass}. The error bound applies to
+the weighted estimate $\hat\pi_{V,e}$. To select a single graph we
+minimise $\loss$ on $V$.
+
+\section{Experimental system}
+
+We test recovery of $\True$ in four families of datasets
+(Table~\ref{t:data}, Figure~\ref{f:families}). The exact distribution
+$\pi$ is also available for up to ten nodes.
+
+\begin{table}[h]
+\centering\small
+\caption{Datasets and reference graph $\True$.}\label{t:data}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{6.4cm}l>{\raggedright\arraybackslash}p{4.3cm}@{}}
+\toprule
+Family & Source & Nodes & Datasets \\
+\midrule
+I. Equations & Library of 3--10 possible edges from equation terms to time derivatives & $\le10$ & 1084 base samples, 4336 including noisy copies \\
+II. Masses and circuits & Intervene on each node except states and drive, or on net forces only. Targets known or unknown & 7--22 & 100 systems with one mass or loop, 60 with two, 30 with three \\
+III. Linear models & Random acyclic graphs with noise or do-interventions & 5, 8, 10 & Scores tested on 200, 100, 100 models. Search uses 100 per size, a different set at $n=5$ \\
+IV. Tunnel \cite{chambers} & 500 overlapping subsamples. Six nodes with all settings, brightness ranges only ($R=6$) or more rows ($m_0=2000$, $m_r=500$). Eight nodes with two channels on each of the first two sensors ($R=29$) & 6, 8 & 200 in the main experiment ($R=21$, $m_0=300$, $m_r=100$), 100 in each other experiment \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{I. Damped wave.} We record displacement \texttt{u} and velocity
+\texttt{v} at 256 points on a periodic interval at 257 times
+(Figure~\ref{f:mechanisms}). Curvature \texttt{u\_xx} determines the
+restoring force per unit mass, velocity the damping. Both point to
+acceleration \texttt{v\_t}. A third edge links velocity to the displacement
+derivative \texttt{u\_t}. A single harmonic makes curvature proportional
+to displacement. We mix six harmonics to distinguish the two terms.
+
+In the weak form, integration by parts transfers derivatives from noisy
+fields to a test function. For the wave, 16 time intervals and 8 spatial
+intervals give $M_i=128$ rows per equation. In place of~\eqref{e:common}
+and~\eqref{e:regime} we fit without an intercept, fixing the variance
+at its estimate from the full library $A_i$.
+\[
+L_i(S)=\frac{\min_{\bth}\RSS_0(\bth;S)}{2\hat\sigma_i^2},\qquad
+\hat\sigma_i^2=\frac{\min_{\bth}\RSS_0(\bth;A_i)}{M_i-|A_i|}.
+\]
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.96\textwidth]{../results/q1/physics/en/mechanisms.png}
+\caption{Left, the wave before adding noise (\texttt{wave.gif}).
+Right, two masses after the transient. Markers show observations
+every 270 steps. Time is in each model's units.}\label{f:mechanisms}
+\end{figure}
+
+Of 1084 base samples, 1020 come from 17 models of flows,
+oscillations, waves and heat transfer. The Well \cite{well} contributes
+28 acoustic scattering windows and 16 gas flow samples. The last 20
+use measured velocities in a turbine wake \cite{wake}. We partition
+each of five time segments four ways. Divergence-free test functions
+eliminate pressure from the momentum balance.
+
+We perturb the measurements, keeping the equations and inputs fixed.
+For three copies we add independent Gaussian noise with standard deviations
+of 1, 2 and 4\% of each field's peak and rebuild all columns. We assume this scale for
+the wake. At $\lambda_3=1$ we perturb the fields three more times at 2\%.
+Here we use 200 residual bootstrap draws and cap the mean of the three
+Wasserstein ratios at one after averaging. Identical baseline draws
+of a coefficient give instability one.
+
+\textbf{II. Two masses.} The coupling spring force \texttt{s12} is
+proportional to the difference in displacements. It enters the two
+force balances with opposite signs. Without noise,
+\texttt{F1 = f + d1 + s12 + d12} and
+\texttt{F2 = s2 - s12 - d12}.
+Dividing by mass gives acceleration. In a circuit, charge and current
+play the roles of displacement and velocity.
+
+We simulate a fresh trajectory under a random drive in each regime.
+An extra force changes subsequent motion. An accelerometer error
+affects only its reading. We take 300 simultaneous readings at baseline
+and 100 per intervention. Serial dependence can reduce effective sample
+size. Displacements, velocities and drive depend on the past and form
+the first layer, followed by element forces, net forces and accelerations. We first allow edges from any layer to any later
+layer, then all directed pairs of distinct nodes except those pointing
+into the first layer.
+
+\textbf{III. Random graphs.} Given a random node order, each forward edge
+occurs independently with probability 0.35 for the 200 five-node models
+and $3/(n-1)$ otherwise. Signs are equiprobable, $|w_{ij}|$ and $\sigma_i$
+are uniform on $[0.5,2]$ and $[0.5,1.5]$, and $b_i=0$. We intervene
+on each node in turn in the main experiment and choose the target
+uniformly in the single-intervention experiment. At strength 1 the
+standard deviation of $\xi$ equals that of $x_{k_r}$ before intervention.
+For a do-intervention we set $x_{k_r}=\xi$. We take $m_0=300$, $m_r=100$
+and standardise all rows using regime 0.
+
+\textbf{IV. Light tunnel.} Light from a three-colour LED source passes
+through two rotatable polarisers. Sensors sit before, between and
+after them~\cite{chambers} (Figure~\ref{f:apparatus}). In the reference
+graph each brightness command affects the source current and the
+infrared channels of the first two sensors. We seek these nine edges
+among all 30 ordered pairs.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{../results/q1/physics/en/tunnel.png}
+\caption{Light tunnel. Each vertical line marks three commands and
+three simultaneous readings in raw counts. The first 20 rows of
+\texttt{uniform\_reference.csv}~\cite{chambers} play at half speed
+in \texttt{tunnel.gif}.}\label{f:apparatus}
+\end{figure}
+
+Six regimes change one colour range and 15 change sensor settings.
+Median current and the first infrared reading were 73 and 9837 in
+regime 0 (10\,000 rows). Raising the red range from 0--85 to 86--170
+raised the medians to 84 and 22\,456. At the original range, shortening
+the first sensor's exposure left median current at 73 and reduced the
+infrared median to 2367 (1000 rows per experiment).
+
+For a known exposure change we exclude that regime from the sensor's
+regression by the do-intervention rule, although the sensor still
+responds to light. With unknown targets we retain all rows and regime
+labels in~\eqref{e:regime}. Edges link simultaneous measurements.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.74\textwidth]{graph_examples.pdf}
+\caption{Reference graphs $\True$. Thin grey arrows in I mark extra
+candidates. For the wave, suffixes \texttt{x}, \texttt{xx}, \texttt{t}
+denote derivatives and the asterisk denotes multiplication.
+For the masses, \texttt{q}, \texttt{v}, \texttt{a} denote displacement,
+velocity and acceleration. Forces \texttt{f}, \texttt{s}, \texttt{d},
+\texttt{F} are drive, spring, damper and net force. Index 12 marks
+the coupling. III is a random graph and IV the tunnel.}\label{f:families}
+\end{figure}
+
+\begin{table}[h]
+\centering\small
+\caption{Evaluation metrics. For each of $\cG$ and $V$ separately,
+$z_*$ is the minimum of the loss up to a constant, $z(G)=J(G)+\gamma|G|$.
+The $\arg\min$ includes all $G$ with $z(G)-z_*\le10^{-9}\max(1,|z_*|)$.}\label{t:criteria}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{10.2cm}@{}}
+\toprule
+ & Quantity & Definition \\
+\midrule
+Accuracy & recovery & share of datasets with $\arg\min_{G\in\cG}\loss(G)=\{\True\}$; for a search, with $V$ in place of $\cG$ \\
+ & hit & share of datasets with $V\cap\arg\min_{G\in\cG}\loss(G)\ne\varnothing$ \\
+ & covered mass & $\pi(V)$ \\
+ & error of edge probabilities & $\max_e|\hat\pi_{V,e}-\pi_e|$ (weights), $\max_e|\hat\pi_e-\pi_e|$ (frequencies) \\
+Stability & between regimes & instability $u_{j\to i\mid S}$ \\
+ & to the strength of the intervention & share of models with the same unique minimiser at the strengths 0.5, 1 and 2 (standard deviation of the added noise over that of the node in regime 0) \\
+ & between chains & mean total variation between the graph frequencies over the pairs of chains with different starts \\
+Complexity & structural & $|G|$ \\
+ & statistical & largest over the nodes condition number of the Gram matrix of the centred parents of a node of the minimiser in regime 0 \\
+ & computational & $|V|$ at the first hit ($B+1$ without a hit); time of a run \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering\small
+\caption{Methods.}\label{t:methods}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{11.6cm}@{}}
+\toprule
+Method & Settings \\
+\midrule
+Chains & four independent chains, uniform proposal, no exchange \\
+Population & $P=8$ chains, crossover with probability 0.2 \\
+Two adapted genetic algorithms (GAs) \cite{strijovdag,strijovdiff} & Crossover or diffusion. Tuned for hits on 30 separate datasets per setting and $n$. Selection includes parents and excludes duplicates. We delete random edges from cycles except for diffusion at $n=5$ in settings 1 and 3, where we discard the offspring \\
+Greedy search & Best neighbour one edge away, with restarts \\
+Exact references & In III, given the computed $L_i$, dynamic programming for the minimum of $\loss$ \cite{silander} and inclusion--exclusion for $\pi$ \cite{tianhe}. Enumeration in I \\
+Baselines & Methods in Table~\ref{t:alt}, including SINDy for I. In III we tune for recovery on 30 separate datasets per size \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Protocol.} Searches in Table~\ref{t:methods} share a sequence
+of initial graphs starting with the empty graph. We stop at $|V|=B$
+or after $50B$ proposals ($4B$ in II), checking the proposal cap between
+rounds. The main budgets in III are $(n,B)=(5,1024)$, $(8,4096)$, $(10,8192)$.
+
+We compare proportions by the exact McNemar test and $\ln\pi(V)$ by
+the Wilcoxon signed-rank test. Both are paired and two-sided, without
+multiplicity adjustment unless stated. In I we compare recovery counts
+within each base sample and its three copies. Shared recordings can
+induce dependence even between base samples. For overlapping tunnel
+subsamples we report descriptive results only.
+
+\section{Results}\label{s:results}
+
+\subsection{Recovering the graph and finding the global minimum}
+
+With noise added to one known node, four independent chains hit a global
+minimum on 72 of 100 datasets but recovered the generating graph on
+only three (Table~\ref{t:search}, row 3). The generating graph was
+the unique minimiser in five cases, tied in 61 and lost in 34. These
+groups account for 2, 45 and 25 hits. In the third recovery the chains missed a graph
+with lower loss.
+
+With noise on each node in turn, unknown targets and an instability penalty
+(row 6), the generating graph was the unique minimiser in 79 cases.
+Raising the budget from 8192 to 32\,768 graphs let four chains find
+67 of these solutions instead of 39. Total hits rose from 49 to 83
+for four chains and from 43 to 91 for eight with crossover.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{100 ten-node datasets per setting, $B=8192$. A hit means that
+$V$ contains at least one global minimiser. Recovery means that $\True$
+is the unique minimiser on $V$. The last column counts joint successes. Modal mass is the median of $\max_G\pi(G)$.
+Bottom, hit counts with row maxima in bold. Parentheses give wins
+by four chains alone versus wins by the other method alone and the
+McNemar p-value. We did not test the eight-chain population.}\label{t:search}
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}clccccccc@{}}
+\toprule
+& & & \multicolumn{3}{c}{$\True$ under exact search} & \multicolumn{3}{c}{Four chains} \\
+\cmidrule(lr){4-6}\cmidrule(l){7-9}
+No. & Fit and intervention targets & \shortstack{Modal\\mass} & \shortstack{Unique\\best} & \shortstack{Tied\\best} & Worse & Hit & \shortstack{Recovered\\ $\True$} & Both \\
+\midrule
+1 & Pooled, known & 0.908 & 99 & 0 & 1 & 100 & 99 & 99 \\
+2 & Regime variance, unknown & 0.913 & 97 & 0 & 3 & 99 & 96 & 96 \\
+3 & Pooled, one known target & 0.195 & 5 & 61 & 34 & 72 & 3 & 2 \\
+4 & Observational & 0.112 & 2 & 63 & 35 & 64 & 2 & 2 \\
+5 & Pooled with penalty, known & 0.860 & 96 & 0 & 4 & 100 & 96 & 96 \\
+6 & Pooled with penalty, unknown & 0.198 & 79 & 0 & 21 & 49 & 40 & 39 \\
+\bottomrule
+\end{tabular*}
+\par\medskip
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccclll@{}}
+\toprule
+No. & 4 chains & 8 with crossover & Crossover GA & Diffusion GA & Greedy search \\
+\midrule
+1 & \textbf{100} & \textbf{100} & 98 (2:0, 0.5) & \textbf{100} (0:0, 1) & 94 (6:0, 0.031) \\
+2 & 99 & \textbf{100} & 92 (7:0, 0.016) & 90 (10:1, 0.012) & 94 (6:1, 0.12) \\
+3 & 72 & \textbf{80} & 43 (32:3, $<10^{-4}$) & 40 (38:6, $<10^{-4}$) & 23 (51:2, $<10^{-4}$) \\
+4 & 64 & \textbf{67} & 32 (38:6, $<10^{-4}$) & 36 (36:8, $<10^{-4}$) & 16 (48:0, $<10^{-4}$) \\
+5 & \textbf{100} & \textbf{100} & \textbf{100} (0:0, 1) & 99 (1:0, 1) & 95 (5:0, 0.062) \\
+6 & \textbf{49} & 43 & 34 (27:12, 0.024) & 18 (36:5, $<10^{-4}$) & 32 (31:14, 0.016) \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Settings 1--4 use $c=2$, $\lambda_3=0$, and settings 5--6 use $c=1$,
+$\lambda_3=1$. Settings 3 and 2 differ in the number of interventions
+(one versus ten), sample size (400 versus 1300 rows), availability of
+target information and regression model. In setting 4 the fit uses regime 0
+alone. Only the diffusion GA uses other regimes to test effects.
+
+At equal budgets, four chains had more hits than the tuned GAs in 28
+of 36 comparisons and tied in eight (six settings, three sizes, two GAs).
+After Bonferroni correction for 12 comparisons at $n=10$, the differences
+were significant for both GAs in settings 3 and 4 and for diffusion in
+setting 6. At $n=10$, mean run times across settings were
+4.28--18.80~s for four chains, 4.58--29.18~s for eight and 0.69--3.27~s
+for the GAs, excluding tests of intervention effects.
+
+\subsection{Accuracy of edge probability estimates}
+
+In settings 3, 4 and 6 the median modal mass was below 0.2.
+Four chains covered the largest median mass (Figure~\ref{f:highlight},
+Table~\ref{t:flat}, all nine Wilcoxon p-values against GAs and greedy
+search below $10^{-4}$). In settings 1, 2 and 5 every median $\pi(V)$
+was at least 0.989.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=0.70\textwidth]{highlight.pdf}
+\caption{Search at $n=10$ in settings 1 and 3 of Table~\ref{t:search}.
+Top, hit rate with 95\% Wilson intervals. Middle, median $\pi(V)$
+with quartiles. Stopped runs retain their last values. Bottom, mean
+pairwise edge differences (reversals count twice) among runs reaching
+each checkpoint. Hollow symbols mark incomplete participation.
+Rightmost points give final medians over all runs.}\label{f:highlight}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Mass covered and error at $n=10$, $B=8192$. Bold marks the
+highest median mass and lowest median maximum edge probability error
+over 100 datasets. Estimates use weights on $V$ except in the frequency
+row. Values of 0.000 are rounded.}\label{t:flat}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Setting 3} & \multicolumn{2}{c}{Setting 4} & \multicolumn{2}{c}{Setting 6} \\
+Method & $\pi(V)$ & error & $\pi(V)$ & error & $\pi(V)$ & error \\
+\midrule
+4 chains, weights & \textbf{0.950} & \textbf{0.011} & \textbf{0.784} & 0.097 & \textbf{0.513} & \textbf{0.362} \\
+4 chains, frequencies & & 0.500 & & 0.702 & & 0.711 \\
+8 chains with crossover & 0.924 & 0.019 & 0.694 & \textbf{0.077} & 0.032 & 0.747 \\
+Genetic, crossover & 0.062 & 0.839 & 0.000 & 0.997 & 0.000 & 0.999 \\
+Genetic, diffusion & 0.009 & 0.880 & 0.003 & 0.988 & 0.000 & 0.999 \\
+Greedy & 0.000 & 0.995 & 0.000 & 0.991 & 0.000 & 0.993 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Eight chains had more hits in setting 3 (80 versus 72) but larger edge
+errors. For four chains, weighting graphs instead of counting visits
+cut the median maximum error from 0.500 to 0.011. In setting 6 it
+remained 0.362 (median bound 0.487, Proposition~\ref{p:mass}).
+
+Since chain count also varied, we compared four chains per method on
+200 five-node models (known targets, pooled fit, $c=2$, same
+starts, first 2000 of 8000 states discarded). With crossover, mean total
+variation between graph frequencies fell across chain pairs (0.016
+versus 0.047) but rose between pooled frequencies and $\pi$ (0.030 versus 0.024).
+
+\subsection{Graph recovery with unknown intervention targets}
+
+Adding noise preserves the slopes on the true parents (Proposition~\ref{p:dir}).
+With one intervention per node and separate variances, exact search
+recovered 97 of 100 ten-node graphs without target labels (Table~\ref{t:crit}).
+External assignments sever incoming edges. On 200 five-node models,
+recovery fell from 0.995 with noise to 0.415 with external assignments
+(UT-IGSP, 0.420).
+
+At $n=10$, GnIES estimated intervention targets and recovered 40 of 100
+graphs (Table~\ref{t:crit}). Marking all nodes as targets allows a separate
+intercept and variance at each node in each regime. At $c=2$, this version
+of GnIES recovered 69 graphs and exact search recovered 97. The numerical
+fits also differed. With exact search in the main experiment, sharing
+intercepts left recovery rates unchanged at all three sizes.
+
+\begin{table}[h]
+\centering\small
+\caption{Full recovery. Bold marks column maxima per block. Top, best of
+default and tuned settings. We test regime 0 and all rows for PC, GES and
+NOTEARS (standardised), and $c=1$ and 2 in the tunnel. Bottom, exact
+search at $c=2$. Ties, failures and non-singleton classes count as errors.
+We check the class of each IGSP and UT-IGSP graph.}\label{t:crit}
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Method & Intervention targets & $n=5$ & $n=8$ & $n=10$ & Tunnel \\
+\midrule
+PC & not used & 0.125 & 0.010 & 0.000 & 0.000 \\
+GES & not used & 0.150 & 0.030 & 0.000 & 0.490 (regime 0) \\
+NOTEARS & not used & 0.215 & 0.000 & 0.000 & 0.000 \\
+GIES & known & \textbf{0.975} & \textbf{0.790} & \textbf{0.820} & \textbf{0.680} \\
+IGSP & known & 0.630 & 0.170 & 0.150 & 0.275 \\
+UT-IGSP & unknown & 0.690 & 0.220 & 0.160 & 0.275 \\
+GnIES & unknown & 0.815 & 0.470 & 0.400 & 0.000 \\
+\midrule
+Pooled fit & known & \textbf{0.995} & \textbf{0.990} & \textbf{0.990} & 0.915 \\
+Regime variance & unknown & \textbf{0.995} & 0.970 & 0.970 & \textbf{0.935} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{What does the instability penalty add?}
+
+With an observational fit, only the penalty uses intervention data.
+At $n=5$, $c=1$ it raised recovery from 0.135 to 0.840, and from
+0.145 to 0.880 for the pooled fit with unknown targets
+(Table~\ref{t:stab}). Here and for the pooled fit with one or two
+known targets it outperformed all ten price factors from 0.25 to 7.
+
+With separate variances the fit already uses intervention data.
+In 24 settings in III, McNemar tests detected no difference between
+the penalty at $c=1$ and doubling the price alone (minimum p-value 0.25).
+
+\begin{table}[h]
+\centering\small
+\caption{Recovery rates with row maxima in bold. III uses 200 five-node
+models with one noise intervention per node unless indicated.
+IV uses 200 main tunnel subsamples. In I the penalty measures
+sensitivity to measurement noise.}\label{t:stab}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Family & Fit and intervention targets & \shortstack{$c=1$\\ $\lambda_3=0$} & \shortstack{$c=2$\\ $\lambda_3=0$} & \shortstack{$c=1$\\ $\lambda_3=1$} \\
+\midrule
+III & observational & 0.135 & 0.155 & \textbf{0.840} \\
+ & pooled, known & 0.910 & \textbf{0.995} & 0.990 \\
+ & pooled, unknown & 0.145 & 0.160 & \textbf{0.880} \\
+ & pooled, two random nodes, known & 0.445 & 0.490 & \textbf{0.660} \\
+ & pooled, one random node, known & 0.295 & 0.315 & \textbf{0.530} \\
+ & regime variance, unknown & 0.910 & \textbf{0.995} & 0.990 \\
+ & regime variance, two random nodes & 0.640 & \textbf{0.715} & 0.705 \\
+ & regime variance, one random node & 0.470 & \textbf{0.530} & 0.525 \\
+I & weak form, 4336 datasets & 0.790 & \textbf{0.889} & 0.881 \\
+IV & regime variance, unknown & 0.485 & 0.935 & \textbf{0.970} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The maximum Wasserstein share ranked first for known targets and
+the mean for unknown do-intervention targets (Table~\ref{t:dist}).
+In all three settings the mean outperformed the four Kolmogorov--Smirnov
+variants and the Kullback--Leibler penalty (unadjusted p-values below 0.03).
+With ten estimates per regime and no ties, the Kolmogorov--Smirnov
+statistic is at least $1/10$ even for equal distributions, so true edges
+still incur a penalty. Changing batch size prevents us from isolating
+the effect of studentisation.
+
+\begin{table}[h]
+\centering\small
+\caption{Recovery with the observational fit and $c=1$.
+Each column uses 200 five-node models with one intervention per node.
+Bold marks column maxima. Parentheses give recoveries unique to this
+penalty versus those unique to the mean Wasserstein share.
+The last row has $\lambda_3=0$, the rest $\lambda_3=1$.}\label{t:dist}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Penalty & Estimates & Noise, known & do, known & do, unknown \\
+\midrule
+Wasserstein share, mean & bootstrap & 0.840 & 0.895 & \textbf{0.485} \\
+Wasserstein share, largest & bootstrap & \textbf{0.860} (5:1) & \textbf{0.930} (8:1) & 0.270 (11:54) \\
+Kolmogorov--Smirnov statistic & 10 mini-batches per regime & 0.730 (3:25) & 0.770 (0:25) & 0.405 (16:32) \\
+Kolmogorov--Smirnov test & 10 mini-batches per regime & 0.640 (6:46) & 0.715 (4:40) & 0.175 (3:65) \\
+Studentised statistic & mini-batches of 10 rows & 0.755 (3:20) & 0.785 (0:22) & 0.345 (10:38) \\
+Studentised test & mini-batches of 10 rows & 0.680 (7:39) & 0.720 (5:40) & 0.190 (4:63) \\
+Kullback--Leibler penalty & bootstrap & 0.745 (3:22) & 0.700 (2:41) & 0.410 (3:18) \\
+No instability penalty & & 0.135 & 0.135 & 0.135 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A close fit can conceal a wrong equation}
+
+Across 4336 datasets exact search at $c=2$ recovered the reference
+terms in 0.889 of cases, compared with 0.704 for SINDy tuned on other
+models. Simulated fields dominate the overall rate. We recovered
+226 of 240 wave graphs, 146 of 240 plate graphs and 4 of 80 graphs
+from measured wake velocities. For the wake, $c=1$ gave 16 of 80
+with or without the instability penalty.
+
+On the first plate sample the fitted equation replaced heat loss
+proportional to temperature with a first spatial derivative at
+$R^2=0.9987$ (Table~\ref{t:eq}). For the wave, the model correctly
+selected damping and curvature. When chain 2 added the edge from
+curvature to acceleration at step 17, excess loss fell from 8707.3
+to 9.6 (Figure~\ref{f:chain}). All four chains found the unique
+minimiser $\True$ among 1024 candidates, with $\pi(\True)=0.934$.
+
+\begin{table}[h]
+\centering\footnotesize
+\caption{Reference and fitted equations for the first base sample
+at $c=2$. Missing and extra terms are underlined. Rows count weak-form
+observations. For the uncentred derivative vector $\by_0$ and fitted
+coefficients, $R^2=1-\RSS_0(\bth)/\|\by_0\|^2$. For flows, \texttt{u\_xx},
+\texttt{u*u\_x} and \texttt{v\_x} denote the Laplacian, advection
+and pressure gradient.}\label{t:eq}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrlll@{}}
+\toprule
+Model & Rows & & Equations & $R^2$ \\
+\midrule
+Damped wave & 128 & reference & \texttt{u\_t = 1.000 v;  v\_t = -0.520 v + 1.450 u\_xx} & \\
+ & & fitted & \texttt{u\_t = 0.999 v;  v\_t = -0.522 v + 1.434 u\_xx} & 0.9976, 0.9960 \\
+Spring pendulum with friction & 64 & reference & \texttt{u\_t = 1.000 v;  v\_t = -0.394 u - 0.258 v + 0.516 f} & \\
+ & & fitted & \texttt{u\_t = 0.997 v;  v\_t = -0.394 u - 0.258 v + 0.516 f} & 0.9947, 0.9992 \\
+Oscillatory circuit & 64 & reference & \texttt{u\_t = 1.000 v;  v\_t = -1.000 u - 0.316 v + 1.000 f} & \\
+ & & fitted & \texttt{u\_t = 0.975 v;  v\_t = -1.018 u - 0.323 v + 1.017 f} & 0.9558, 0.9950 \\
+Navier--Stokes & 256 & reference & \texttt{u\_t = 0.063 u\_xx - 1.000 u*u\_x - 1.000 v\_x} & \\
+ & & fitted & \texttt{u\_t = 0.063 u\_xx - 0.992 u*u\_x - 0.989 v\_x} & 0.9967 \\
+Heat conduction & 64 & reference & \texttt{u\_t = \underline{-0.100 u} + 0.493 u\_xx} & \\
+ & & fitted & \texttt{u\_t = \underline{-0.017 u\_x} + 0.542 u\_xx} & 0.9987 \\
+Turbine wake & 108 & reference & \texttt{u\_t = \underline{0.001 u\_xx - 1.000 u*u\_x}} & \\
+ & & fitted & \texttt{u\_t = \underline{0.068 u - 0.496 u\_x}} & 0.5896 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.82\textwidth]{chain_trace.pdf}
+\caption{Damped wave, $c=2$. Top, chain 2 at the start, the four
+largest drops in loss and its first hit. Bottom, excess loss above
+the exact minimum for four chains. Scales become logarithmic above
+step 5 and excess loss 10.}\label{f:chain}
+\end{figure}
+
+\textbf{Force transmission.} With unknown targets and edges restricted by layer, \eqref{e:regime} at $c=2$ recovered all 60 two-mass and 30
+three-mass systems when we perturbed every node except states and drive.
+Perturbing only net forces gave 0.967 in both groups versus 0.600 and
+0.467 for the pooled fit (23:1 and 15:0, both p-values below $10^{-4}$).
+
+We then perturbed each node except states and drive in turn, withheld
+the targets and allowed more edges. With the pooled fit and the instability
+penalty, greedy search with restarts hit a minimum on 12 of 16 two-mass
+systems versus 4 for four independent chains ($B=4096$, 8:0, p-value 0.0078).
+
+\subsection{Sensitivity to light tunnel settings}
+
+With brightness and sensor settings varying, exact search recovered
+the graph on 187 of 200 overlapping subsamples using one intercept per
+node and on none using separate intercepts per regime ($c=2$, targets
+unknown). When only brightness ranges varied, the counts were 50 and
+61 of 100, respectively.
+
+At $c=1$ the instability penalty raised recovery from 97 to 194 of 200
+(Table~\ref{t:stab}). With 12\,500 rows, increasing $c$ from 2 to 4
+raised recovery from 0.060 to 0.890 (Table~\ref{t:tunnel}). This choice
+needs testing on a new recording.
+
+\begin{table}[h]
+\centering\small
+\caption{Exact recovery of the nine tunnel edges. Left, best rate per row
+in bold before tuning. We use~\eqref{e:regime} with unknown targets
+and the better of $c=1$ and 2 for baselines with an edge penalty.
+Right, the values of $c$ tuned on this recording, in column order,
+are $(3,3,7)$, $(7,4,4)$ and $(7,7,4)$ by row.}\label{t:tunnel}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+& \multicolumn{2}{c}{Before tuning} & \multicolumn{3}{c}{Tuned on this recording} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-6}
+Experiment & Regime variance, $c=2$ & Best baseline & Regime variance & GIES & GnIES \\
+\midrule
+Main & \textbf{0.935} & 0.680 (GIES) & 0.985 & 0.720 & 0.955 \\
+Brightness ranges only & 0.500 & \textbf{0.670} (GIES) & 0.990 & 0.850 & 0.850 \\
+12\,500 rows & 0.060 & \textbf{0.680} (GES, regime 0) & 1.000 & 0.980 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With eight nodes, the channels of each of the first two sensors were adjacent on all 100
+subsamples at $c=4$, 5 and 13 (Figure~\ref{f:tunnel}). Residual
+correlations of 0.75--0.81 suggest a common cause such as local
+LEDs~\cite{chambers}. An edge alone cannot establish a direct effect.
+Sample size and regime count also changed.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.74\textwidth]{chambers_graph.pdf}
+\caption{Width shows the fraction of subsamples selecting each edge
+with unknown targets. Left, main experiment ($c=2$, 200 subsamples).
+Right, two channels on each of the first two sensors ($c=4$, 100). Black marks reference edges,
+orange marks extra edges with frequency at least 0.05. Labels span
+0.05 to 0.95.}\label{f:tunnel}
+\end{figure}
+
+\section{Conclusion}
+
+Parent-set exchange avoids refitting. With ten nodes, one known noise
+intervention target and a budget of 8192 graphs, eight chains with
+crossover found the minimum most often. Weighting all graphs evaluated
+by four independent chains, including rejected proposals, gave the most
+accurate edge probabilities.
+
+With one intervention the generating graph tied for first place in 61 of
+100 cases. Further search cannot break these ties. An intervention on
+another node may do so. We next added noise to each node in turn, withheld the targets and
+penalised instability. Quadrupling the budget let four chains find
+67 of 79 unique correct solutions instead of 39.
+
+In the tunnel, shared intercepts gave more recoveries when both brightness
+ranges and sensor settings varied. Separate intercepts performed better
+when only brightness ranges changed.
+
+\clearpage
+\appendix
+\section{Notation}\label{s:notation}
+The mark [bt] identifies notation from Strijov~\cite{strijovdag}.
+
+\input{q1_notation_table_en.tex}
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{stuart} A.~M. Stuart. Inverse problems: a Bayesian perspective. \emph{Acta Numerica}, 19:451--559, 2010.
+\bibitem{madigan} D.~Madigan, J.~York. Bayesian graphical models for discrete data. \emph{Int. Stat. Rev.}, 63(2):215--232, 1995.
+\bibitem{giudici} P.~Giudici, R.~Castelo. Improving Markov chain Monte Carlo model search for data mining. \emph{Machine Learning}, 50:127--158, 2003.
+\bibitem{myers} J.~W. Myers, K.~B. Laskey, T.~S. Levitt. Learning Bayesian networks from incomplete data with stochastic search algorithms. \emph{UAI}, 476--485, 1999.
+\bibitem{laskey} K.~B. Laskey, J.~W. Myers. Population Markov chain Monte Carlo. \emph{Machine Learning}, 50:175--196, 2003.
+\bibitem{strijovdag} V.~V. Strijov. Likelihood on the CP-DAG in causal discovery. 2026. \url{https://github.com/vadim-vic/Causal-Inference}
+\bibitem{strijovdiff} V.~V. Strijov. Diffusion of linear operators: the algorithm. 2026. \url{https://github.com/vadim-vic/Causal-Inference}
+\bibitem{drugan} M.~M. Drugan, D.~Thierens. Recombination operators and selection strategies for evolutionary Markov chain Monte Carlo algorithms. \emph{Evolutionary Intelligence}, 3(2):79--101, 2010.
+\bibitem{gnies} J.~L. Gamella, A.~Taeb, C.~Heinze-Deml, P.~B\"uhlmann. Characterization and greedy learning of Gaussian structural causal models under unknown interventions. \emph{JMLR}, 27(207):1--64, 2026.
+\bibitem{silander} T.~Silander, P.~Myllym\"aki. A simple approach for finding the globally optimal Bayesian network structure. \emph{UAI}, 2006.
+\bibitem{tianhe} J.~Tian, R.~He. Computing posterior probabilities of structural features in Bayesian networks. \emph{UAI}, 538--547, 2009.
+\bibitem{tiankbest} J.~Tian, R.~He, L.~Ram. Bayesian model averaging using the $k$-best Bayesian network structures. \emph{UAI}, 589--597, 2010.
+\bibitem{ges} D.~M. Chickering. Optimal structure identification with greedy search. \emph{JMLR}, 3:507--554, 2002.
+\bibitem{gies} A.~Hauser, P.~B\"uhlmann. Characterization and greedy learning of interventional Markov equivalence classes of directed acyclic graphs. \emph{JMLR}, 13:2409--2464, 2012.
+\bibitem{pc} P.~Spirtes, C.~Glymour, R.~Scheines. \emph{Causation, prediction, and search}. MIT Press, 2000.
+\bibitem{igsp} Y.~Wang, L.~Solus, K.~D. Yang, C.~Uhler. Permutation-based causal inference algorithms with interventions. \emph{NeurIPS}, 2017.
+\bibitem{utigsp} C.~Squires, Y.~Wang, C.~Uhler. Permutation-based causal structure learning with unknown intervention targets. \emph{UAI}, 1039--1048, 2020.
+\bibitem{notears} X.~Zheng, B.~Aragam, P.~Ravikumar, E.~P. Xing. DAGs with NO TEARS: continuous optimization for structure learning. \emph{NeurIPS}, 2018.
+\bibitem{larranaga} P.~Larra\~naga, M.~Poza, Y.~Yurramendi, R.~H. Murga, C.~M.~H. Kuijpers. Structure learning of Bayesian networks by genetic algorithms. \emph{IEEE TPAMI}, 18(9):912--926, 1996.
+\bibitem{kulunchakov} A.~S. Kulunchakov, V.~V. Strijov. Generation of simple structured information retrieval functions by genetic algorithm without stagnation. \emph{Expert Systems with Applications}, 85:221--230, 2017.
+\bibitem{cooper} G.~F. Cooper, C.~Yoo. Causal discovery from a mixture of experimental and observational data. \emph{UAI}, 116--125, 1999.
+\bibitem{ebic} J.~Chen, Z.~Chen. Extended Bayesian information criteria for model selection with large model spaces. \emph{Biometrika}, 95(3):759--771, 2008.
+\bibitem{sindy} S.~L. Brunton, J.~L. Proctor, J.~N. Kutz. Discovering governing equations from data by sparse identification of nonlinear dynamical systems. \emph{PNAS}, 113(15):3932--3937, 2016.
+\bibitem{chambers} J.~L. Gamella, J.~Peters, P.~B\"uhlmann. Causal chambers as a real-world physical testbed for AI methodology. \emph{Nature Machine Intelligence}, 7(1):107--118, 2025. \href{https://doi.org/10.1038/s42256-024-00964-x}{doi:10.1038/s42256-024-00964-x}. \href{https://github.com/juangamella/causal-chamber/tree/main/datasets/lt_interventions_standard_v1}{\texttt{lt\_interventions\_standard\_v1}} (\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).
+\bibitem{well} R.~Ohana et al. The Well: a large-scale collection of diverse physics simulations for machine learning. \emph{NeurIPS}, 37, Datasets and Benchmarks Track, 2024. \href{https://doi.org/10.52202/079017-1430}{doi:10.52202/079017-1430}.
+\bibitem{wake} J.~N. Hillestad, S.~Yadala, L.~Li, R.~J. Hearst, N.~A. Worth. Volumetric three-dimensional experimental measurement of a model wind turbine wake. DataverseNO, V1, 2026. \href{https://doi.org/10.18710/SX0ZQT}{doi:10.18710/SX0ZQT}.
+\end{thebibliography}
+\end{document}

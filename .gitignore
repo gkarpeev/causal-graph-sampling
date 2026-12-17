@@ -1,0 +1,31 @@
+# Python
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+.DS_Store
+
+# Локальные данные и пробные расчёты
+/data/lab4/raw/
+/data/chambers/
+lt_interventions_standard_v1/
+lt_interventions_standard_v1.zip
+/scratch/
+/results/q1/quick/
+/results/q1/lumped_quick/
+
+# Вспомогательные файлы TeX
+*.aux
+*.bbl
+*.blg
+*.log
+*.out
+*.synctex.gz
+*.toc

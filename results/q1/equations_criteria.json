@@ -1,0 +1,149 @@
+{
+ "fingerprint": "bf198c59c79fd81e8badcb9f83091c6cb91eae8384e982023eddaac68a420c65",
+ "archive_sha256": "fe6c9ae78bc8244fa581bef27c5e5e000e6ed8a76d2c26f8dd1b9bbe769d9245",
+ "shapes": {
+  "row": [
+   4336
+  ],
+  "kind": [
+   4336
+  ],
+  "model": [
+   4336
+  ],
+  "base": [
+   4336
+  ],
+  "level": [
+   4336
+  ],
+  "part": [
+   4336
+  ],
+  "available": [
+   4336,
+   12
+  ],
+  "truth": [
+   4336,
+   12
+  ],
+  "rows_digest": [
+   4336
+  ],
+  "price": [
+   4336
+  ],
+  "sample_failed": [
+   4336
+  ],
+  "failed": [
+   4336,
+   3
+  ],
+  "minimiser": [
+   4336,
+   3,
+   12
+  ],
+  "minimisers": [
+   4336,
+   3
+  ],
+  "profile_failed": [
+   4336
+  ],
+  "profile": [
+   4336,
+   13
+  ],
+  "profile_graph": [
+   4336,
+   13,
+   12
+  ],
+  "profile_second": [
+   4336,
+   13
+  ]
+ },
+ "configuration": {
+  "collection": "results/lab4/collection.npz",
+  "collection_sha256": "5fff2127fb1f7349a35b2c081359cd5b9939b381c74c74a47061fb4ecd873513",
+  "criteria": [
+   {
+    "name": "stability term",
+    "weight": 1.0,
+    "extra": 0.0
+   },
+   {
+    "name": "no stability term",
+    "weight": 0.0,
+    "extra": 0.0
+   },
+   {
+    "name": "doubled edge price",
+    "weight": 0.0,
+    "extra": 1.0
+   }
+  ],
+  "bases": null,
+  "models": []
+ },
+ "versions": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "sources": {
+  "dagselect/data.py": "400ff1f3d24200162bd6a2c58b05f5b6a08ddedf4a34dfe555aae946d180e0ac",
+  "dagselect/experiment.py": "6b514e3e67c64b43f570d3b2dd6abd0161d39a5457b72e44b00d71a09b0a68a5",
+  "dagselect/experiment_metrics.py": "c6ec898b4454a8f4516afb897fad48084cc46cdf8014eff2fe73149e6a3ad469",
+  "dagselect/graphs.py": "473f07da08e8056f37f6600b939d5732d44347b01ba4613192f5238f76a4e263",
+  "dagselect/scm.py": "4575f77cd3eb0095939809ce5931443b49be46c5daf3662575d81b9d53a2c098",
+  "graphmh/sampler.py": "e5ba08b970ca7d998c8a143351319f124de2a7083a132244afecb3ea3ada56f1",
+  "dagselect/effects.py": "aec15f714585e12cabb377669c0259cb5efbb584f65be5fa7d19367e180a4f2d",
+  "dagselect/experiment_criteria.py": "e970ea3f4c79ab289e3b36d526f76c5801eb5d4f4155e8d66c0acb7e368a10c5",
+  "dagselect/experiment_equations.py": "2b9f89ee7ed9ea54a2e8a50a9d03c236534fcd1d089fbb25287c6380755c2c1c",
+  "dagselect/experiment_proposals.py": "300176f8c79980f96d658a39185d9a2340ab8be5c87d79c03c10b53f6dbc2bd9",
+  "dagselect/experiment_search.py": "ca9690aba6f35bb6ae87e6440ba9d82c9e9684fc9464d26ad8375a0342d2fb27",
+  "dagselect/moves.py": "165371a076a4768e0641db1da2a71cad7beb5519fcfcbd3d01b27834c373cad7",
+  "dagselect/scoring.py": "7eb700f3823bbcd09b9cf7d9e71ecd4bcd996822a4c0763e1866f910d3cd9173",
+  "dagselect/search.py": "8fcab4dbc7cf31b4f172667f8048bf5db5e01876df8bfff0e533fdb772d9de30",
+  "dagselect/selection.py": "f95772c6b4aa634f853e4ca04f2757bdf97bc8f170f98d8fe5af2e6743dcff8e",
+  "dagselect/stability.py": "48bcf63814b8cc7b0319dd6488e1f5d74a41f3fd3f8f7e0965e9c0240afa9d18",
+  "emlab/intervention.py": "06976cbae367ff055186d2ff2ee70531d4123b39bfa467db45f93f98029d9bda",
+  "emlab/lab2_config.py": "4b38ba0a6b3cc9296740231a319dba2a6a72ecf65f13ff2bfe40336fea29205e",
+  "emlab/lab2_experiment.py": "64cfc5a155f38e75812a9a301ff6ea0b8420ef4a42e2b8cdf06c2fced26fc6fc",
+  "emlab/lab3_config.py": "8a3c64b4e4fcd43c29e62de6debe3ed034b7b1294886924d2c370ebcd195771e",
+  "emlab/lab3_scoring.py": "72e3c751530904484126ca57e2daafdc99d80ca5ed4db4f9fb874a2719d2fc1b",
+  "eqgraph/collection.py": "82045c3d9980b0bde4fc0be82c5d4120f57f80eb21f5ac3830b26c67146e9b94",
+  "eqgraph/config.py": "358ebb91da84a0f08905be4ad8d9727484764e970596d999eaeed9b40bf19731",
+  "eqgraph/equations.py": "c6351dd631003fa36b37c009ed190c13793ee7c2a221e872783057ca22e44dec",
+  "eqgraph/lab_elastic.py": "22ff1997020d995023b724e887b862b66046406d08b2ee514007b51547a42b58",
+  "eqgraph/lab_flows.py": "0a27a8a834d89a44eb3d658cdaf051bddc82bb8978c3d9660c6fe131e4655493",
+  "eqgraph/lab_generated.py": "5e666f92fb568c43d20f3040d1b6d112d2f336314a686cb4b1899b816cae3ce8",
+  "eqgraph/lab_maze.py": "7789a0210916b3a5766d0288205f69eb1a98d7928fb868bde4003c816957145c",
+  "eqgraph/labdata.py": "cc4d25cc5b2a8f02209ae6f830a500324ed7c32c43cb4e8e03f8e827874a9e89",
+  "eqgraph/labs.py": "7cc6e77c3d215b11cc29559f20218baa985817d18aea985850b28ea76f6b4379",
+  "eqgraph/library.py": "eb66c3ef135d7901b9e1dc0dc744542f1af2d53bddef618c6a30fae7cd6ddaa1",
+  "eqgraph/operators.py": "61337a7daa650ad91cd71ff4d243ebb1f85e1111db44c70a68957b08ed299165",
+  "eqgraph/regression.py": "1572f5d64c3f25bee1b2f3be997790dfd1209fedb3474b30aa55cb3602164ac7",
+  "eqgraph/sample.py": "422dc08552ea47273b4dcd42c903dbbd020d0d3a0f65331f5342772d4d03fd3d",
+  "eqgraph/scoring.py": "5201639197e9215c423a7b34223ae7606ecb52e6c76224881b36319894144cf6",
+  "eqgraph/simulate.py": "f1622e88d47a0f0a039aa5ab744f5ea32bdcc0b280e3d9bad52426e5b1791f72",
+  "eqgraph/synthetic.py": "208083d5422ed85f3481d3b7b7d218645ea839caae84e4d3765dad637c88ea3c",
+  "eqgraph/table.py": "272916e6cdb98516aed04cea7c7a3572c4dea7dbd34f92942db83d441cd9b9f9",
+  "eqgraph/targets.py": "c204fa23f02c6604efdae9cdc6e340f01803edec8f8b88a0971d5adec76a29fb",
+  "eqgraph/weakform.py": "47188303595dd9ce3a784e1ac39d6b46f114d56255875b17a9e8fff28f73f0df",
+  "dagselect/experiment_equations_criteria.py": "5d21fa8d8189fee95f756c9f12ea892b657d2a5ac7c84d745c1afc13192f1fd6"
+ },
+ "failures": [],
+ "criteria": [
+  "stability term",
+  "no stability term",
+  "doubled edge price"
+ ],
+ "workers": 3,
+ "wall_seconds": 157.79808816599962,
+ "finished": "2026-12-13 12:03:04"
+}

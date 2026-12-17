@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "causal-graph-sampling"
+version = "1.0.0"
+description = "Causal graph selection from interventional data with Metropolis-Hastings sampling and genetic algorithms"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26,<3", "scipy>=1.16,<2", "sympy>=1.12,<2", "matplotlib>=3.8,<4", "networkx>=3.2,<4", "PyYAML>=6,<7", "requests>=2.31,<3"]
+
+[project.optional-dependencies]
+lab = ["pytest>=8,<10", "nbformat>=5,<6", "nbclient>=0.10,<1", "ipykernel>=6,<8", "symengine>=0.13,<1", "jupyterlab>=4,<5", "ruff>=0.9,<1"]
+# Established methods for the paper's baselines, pinned as run; install into
+# a separate environment (environment-q1-baselines.txt), never into .venv.
+baselines = ["causal-learn==0.1.4.8", "ges==1.1.1", "gies==0.0.3", "gnies==0.3.3", "graphical-model-learning==0.1a8", "conditional-independence==0.1a6", "graphical-models==0.1a21", "notears @ git+https://github.com/xunzheng/notears@4a9ab19fe502e392503da331773c5223d82d3666"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 79
+target-version = "py311"
+include = ["src/**/*.py", "scripts/*.py", "tests/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]

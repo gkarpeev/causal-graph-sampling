@@ -1,0 +1,353 @@
+{
+ "fingerprint": "de5da018c064d450ba5b842513cb970f21fba911a430934d27e08c2a94063a17",
+ "archive_sha256": "8c8b55e7ea25c078c87e68f3a3e85ea8f9d1b381b37e7dfc73ea5f0e516842fe",
+ "shapes": {
+  "condition": [
+   3200
+  ],
+  "index": [
+   3200
+  ],
+  "digest": [
+   3200
+  ],
+  "true_mask": [
+   3200,
+   20
+  ],
+  "failed": [
+   3200,
+   43
+  ],
+  "skipped": [
+   3200,
+   43
+  ],
+  "first": [
+   3200,
+   43,
+   20
+  ],
+  "edge_probabilities": [
+   3200,
+   43,
+   20
+  ],
+  "minimisers": [
+   3200,
+   43
+  ],
+  "listed": [
+   3200,
+   43
+  ],
+  "among": [
+   3200,
+   43
+  ],
+  "edges": [
+   3200,
+   43
+  ],
+  "hamming": [
+   3200,
+   43
+  ],
+  "skeleton_precision": [
+   3200,
+   43
+  ],
+  "skeleton_recall": [
+   3200,
+   43
+  ],
+  "orientation_precision": [
+   3200,
+   43
+  ],
+  "orientation_recall": [
+   3200,
+   43
+  ],
+  "minimum": [
+   3200,
+   43
+  ],
+  "truth_loss": [
+   3200,
+   43
+  ],
+  "gamma": [
+   3200,
+   43
+  ],
+  "local_evaluations": [
+   3200,
+   43
+  ],
+  "parameter_error": [
+   3200,
+   43
+  ],
+  "condition_number": [
+   3200,
+   43
+  ],
+  "log_relative": [
+   3200,
+   43
+  ],
+  "truth_probability": [
+   3200,
+   43
+  ],
+  "log_truth_probability": [
+   3200,
+   43
+  ]
+ },
+ "configuration": {
+  "seed": 20261210,
+  "conditions": [
+   {
+    "name": "base",
+    "factor": "base",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": false
+   },
+   {
+    "name": "rows 100/33",
+    "factor": "rows",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 100,
+    "interventional": 33,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": false
+   },
+   {
+    "name": "rows 1000/333",
+    "factor": "rows",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 1000,
+    "interventional": 333,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": false
+   },
+   {
+    "name": "2 random targets",
+    "factor": "targets",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": 2,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": false
+   },
+   {
+    "name": "1 random target",
+    "factor": "targets",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": 1,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": false
+   },
+   {
+    "name": "\u03b1=0.5",
+    "factor": "alpha",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 0.5,
+    "kind": "noise",
+    "hidden": false
+   },
+   {
+    "name": "\u03b1=2",
+    "factor": "alpha",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 2.0,
+    "kind": "noise",
+    "hidden": false
+   },
+   {
+    "name": "do",
+    "factor": "kind",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "do",
+    "hidden": false
+   },
+   {
+    "name": "noise, hidden targets",
+    "factor": "hidden",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": true
+   },
+   {
+    "name": "rows 100/33, hidden targets",
+    "factor": "rows",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 100,
+    "interventional": 33,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": true
+   },
+   {
+    "name": "rows 1000/333, hidden targets",
+    "factor": "rows",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 1000,
+    "interventional": 333,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": true
+   },
+   {
+    "name": "2 random targets, hidden targets",
+    "factor": "targets",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": 2,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": true
+   },
+   {
+    "name": "1 random target, hidden targets",
+    "factor": "targets",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": 1,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": true
+   },
+   {
+    "name": "\u03b1=0.5, hidden targets",
+    "factor": "alpha",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 0.5,
+    "kind": "noise",
+    "hidden": true
+   },
+   {
+    "name": "\u03b1=2, hidden targets",
+    "factor": "alpha",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 2.0,
+    "kind": "noise",
+    "hidden": true
+   },
+   {
+    "name": "do, hidden targets",
+    "factor": "hidden",
+    "nodes": 5,
+    "edge_probability": 0.35,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "do",
+    "hidden": true
+   }
+  ],
+  "datasets": 200,
+  "family": "random",
+  "scores": [
+   "observational",
+   "pooled",
+   "regime"
+  ],
+  "multipliers": [
+   0.25,
+   0.5,
+   1.0,
+   1.5,
+   2.0,
+   2.5,
+   3.0,
+   4.0,
+   5.0,
+   7.0
+  ],
+  "stability": true,
+  "priced_only": [
+   "regime, own shift"
+  ]
+ },
+ "versions": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "sources": {
+  "dagselect/data.py": "400ff1f3d24200162bd6a2c58b05f5b6a08ddedf4a34dfe555aae946d180e0ac",
+  "dagselect/experiment.py": "6b514e3e67c64b43f570d3b2dd6abd0161d39a5457b72e44b00d71a09b0a68a5",
+  "dagselect/experiment_metrics.py": "c6ec898b4454a8f4516afb897fad48084cc46cdf8014eff2fe73149e6a3ad469",
+  "dagselect/graphs.py": "473f07da08e8056f37f6600b939d5732d44347b01ba4613192f5238f76a4e263",
+  "dagselect/scm.py": "4575f77cd3eb0095939809ce5931443b49be46c5daf3662575d81b9d53a2c098",
+  "graphmh/sampler.py": "e5ba08b970ca7d998c8a143351319f124de2a7083a132244afecb3ea3ada56f1",
+  "dagselect/exact.py": "66efe9ef9a4a1e286d76fa81c669a42ed4437d93cc1e29ad9a9332c6a59264fd",
+  "dagselect/exact_posterior.py": "4b71dd6b23d152e1a4afd08267437d25bedea0a7228355630f21e08f5dd27829",
+  "dagselect/experiment_criteria.py": "e970ea3f4c79ab289e3b36d526f76c5801eb5d4f4155e8d66c0acb7e368a10c5",
+  "dagselect/experiment_exact.py": "e11d637043375895d2d9a7185d736b7ae891b5b3f98dd2960abb48d611bb8a4b",
+  "dagselect/experiment_prices.py": "8eb0232148e3641e56f4f523a803b772172399428f1a8d1e74c88a9219b8e6f9",
+  "dagselect/scoring.py": "7eb700f3823bbcd09b9cf7d9e71ecd4bcd996822a4c0763e1866f910d3cd9173",
+  "dagselect/stability.py": "48bcf63814b8cc7b0319dd6488e1f5d74a41f3fd3f8f7e0965e9c0240afa9d18"
+ },
+ "failures": [],
+ "refusals": [],
+ "workers": 6,
+ "wall_seconds": 165.2526507919829,
+ "finished": "2026-12-12 10:31:24"
+}

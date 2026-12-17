@@ -1,0 +1,426 @@
+{
+ "parts": {
+  "equations_criteria": "bf198c59c79fd81e8badcb9f83091c6cb91eae8384e982023eddaac68a420c65",
+  "baselines_equations": "bc159c37fcc06e6bdaaea370e9f30c9e9ccf1e118f79f89b872b72221a33758e"
+ },
+ "collection": "results/lab4/collection.npz",
+ "collection_sha256": "5fff2127fb1f7349a35b2c081359cd5b9939b381c74c74a47061fb4ecd873513",
+ "examples": [
+  "eq08",
+  "eq05",
+  "lab06-rlc",
+  "lab01-navier-stokes",
+  "lab09-heat",
+  "lab02-turbine"
+ ],
+ "omitted": [],
+ "criterion": "doubled edge price",
+ "scaling": "columns as they are",
+ "default_setting": {
+  "threshold": 0.1,
+  "alpha": 0.05
+ },
+ "rows": [
+  {
+   "model": "eq08",
+   "row": 1680,
+   "base": 0,
+   "level": 0,
+   "rows_digest": "f2b61dd9b7a66d1c",
+   "child": "u",
+   "n": 128,
+   "generating": {
+    "v": 1.0
+   },
+   "fitted": {
+    "v": 0.9987216774288772
+   },
+   "r2": 0.9976043740539343,
+   "equals_truth": true,
+   "minimisers": 1,
+   "tuned_setting": {
+    "threshold": 0.05,
+    "alpha": 0.0
+   },
+   "sindy_tuned": [
+    "v"
+   ],
+   "sindy_default": [
+    "v"
+   ]
+  },
+  {
+   "model": "eq08",
+   "row": 1680,
+   "base": 0,
+   "level": 0,
+   "rows_digest": "f2b61dd9b7a66d1c",
+   "child": "v",
+   "n": 128,
+   "generating": {
+    "v": -0.5201927979970072,
+    "u_xx": 1.4495061070506337
+   },
+   "fitted": {
+    "v": -0.522224284145808,
+    "u_xx": 1.4340651610728277
+   },
+   "r2": 0.9960179427348345,
+   "equals_truth": true,
+   "minimisers": 1,
+   "tuned_setting": {
+    "threshold": 0.05,
+    "alpha": 0.0
+   },
+   "sindy_tuned": [
+    "v",
+    "u_xx"
+   ],
+   "sindy_default": [
+    "u",
+    "u_xx"
+   ]
+  },
+  {
+   "model": "eq05",
+   "row": 960,
+   "base": 0,
+   "level": 0,
+   "rows_digest": "6c5a4366cf27f728",
+   "child": "u",
+   "n": 64,
+   "generating": {
+    "v": 1.0
+   },
+   "fitted": {
+    "v": 0.9968800341846784
+   },
+   "r2": 0.9946820590057635,
+   "equals_truth": true,
+   "minimisers": 1,
+   "tuned_setting": {
+    "threshold": 0.05,
+    "alpha": 0.0
+   },
+   "sindy_tuned": [
+    "v"
+   ],
+   "sindy_default": [
+    "v"
+   ]
+  },
+  {
+   "model": "eq05",
+   "row": 960,
+   "base": 0,
+   "level": 0,
+   "rows_digest": "6c5a4366cf27f728",
+   "child": "v",
+   "n": 64,
+   "generating": {
+    "u": -0.39408801166411467,
+    "v": -0.25757155285348454,
+    "f": 0.5158610277396143
+   },
+   "fitted": {
+    "u": -0.3941775109938673,
+    "v": -0.2577351614272747,
+    "f": 0.5158353455629063
+   },
+   "r2": 0.9991925333047051,
+   "equals_truth": true,
+   "minimisers": 1,
+   "tuned_setting": {
+    "threshold": 0.05,
+    "alpha": 0.0
+   },
+   "sindy_tuned": [
+    "u",
+    "v",
+    "f"
+   ],
+   "sindy_default": [
+    "u",
+    "v",
+    "f"
+   ]
+  },
+  {
+   "model": "lab06-rlc",
+   "row": 3200,
+   "base": 0,
+   "level": 0,
+   "rows_digest": "f56ac8ca6fe27461",
+   "child": "u",
+   "n": 64,
+   "generating": {
+    "v": 1.0
+   },
+   "fitted": {
+    "v": 0.9749397413332049
+   },
+   "r2": 0.9557767269148879,
+   "equals_truth": true,
+   "minimisers": 1,
+   "tuned_setting": {
+    "threshold": 0.05,
+    "alpha": 0.0
+   },
+   "sindy_tuned": [
+    "v"
+   ],
+   "sindy_default": [
+    "v"
+   ]
+  },
+  {
+   "model": "lab06-rlc",
+   "row": 3200,
+   "base": 0,
+   "level": 0,
+   "rows_digest": "f56ac8ca6fe27461",
+   "child": "v",
+   "n": 64,
+   "generating": {
+    "u": -1.0,
+    "v": -0.3162277660168379,
+    "f": 1.0
+   },
+   "fitted": {
+    "u": -1.0180445982063788,
+    "v": -0.322922638519852,
+    "f": 1.0169341305451283
+   },
+   "r2": 0.9950146472616038,
+   "equals_truth": true,
+   "minimisers": 1,
+   "tuned_setting": {
+    "threshold": 0.05,
+    "alpha": 0.0
+   },
+   "sindy_tuned": [
+    "u",
+    "v",
+    "f"
+   ],
+   "sindy_default": [
+    "u",
+    "f"
+   ]
+  },
+  {
+   "model": "lab01-navier-stokes",
+   "row": 2640,
+   "base": 0,
+   "level": 0,
+   "rows_digest": "fed6a1f486d5e707",
+   "child": "u",
+   "n": 256,
+   "generating": {
+    "u_xx": 0.06283185307179587,
+    "u*u_x": -1.0,
+    "v_x": -1.0
+   },
+   "fitted": {
+    "u_xx": 0.06277280816476134,
+    "u*u_x": -0.9917366339807663,
+    "v_x": -0.9893972518530858
+   },
+   "r2": 0.9967300771262003,
+   "equals_truth": true,
+   "minimisers": 1,
+   "tuned_setting": {
+    "threshold": 0.05,
+    "alpha": 0.0
+   },
+   "sindy_tuned": [
+    "u_xx",
+    "u*u_x",
+    "v_x"
+   ],
+   "sindy_default": []
+  },
+  {
+   "model": "lab09-heat",
+   "row": 3920,
+   "base": 0,
+   "level": 0,
+   "rows_digest": "542992b8cfaf088c",
+   "child": "u",
+   "n": 64,
+   "generating": {
+    "u": -0.1,
+    "u_xx": 0.4934802200544679
+   },
+   "fitted": {
+    "u_x": -0.017046288329877427,
+    "u_xx": 0.5422407506242388
+   },
+   "r2": 0.9987412794086141,
+   "equals_truth": false,
+   "minimisers": 1,
+   "tuned_setting": {
+    "threshold": 0.05,
+    "alpha": 0.0
+   },
+   "sindy_tuned": [
+    "u_xx"
+   ],
+   "sindy_default": [
+    "u_xx"
+   ]
+  },
+  {
+   "model": "lab02-turbine",
+   "row": 2880,
+   "base": 0,
+   "level": 0,
+   "rows_digest": "0d549d5ad1087370",
+   "child": "u",
+   "n": 108,
+   "generating": {
+    "u_xx": 0.001405591129158207,
+    "u*u_x": -1.0
+   },
+   "fitted": {
+    "u": 0.06775326072056835,
+    "u_x": -0.49613166557177457
+   },
+   "r2": 0.5896377358362306,
+   "equals_truth": false,
+   "minimisers": 1,
+   "tuned_setting": {
+    "threshold": 0.05,
+    "alpha": 0.0
+   },
+   "sindy_tuned": [
+    "u",
+    "u_x",
+    "u*u_x"
+   ],
+   "sindy_default": [
+    "u_x",
+    "u*u_x"
+   ]
+  }
+ ],
+ "table": {
+  "title": "Family I. Equations on the first base sample at level 0",
+  "columns": [
+   "model",
+   "generating",
+   "doubled edge price",
+   "R²",
+   "same graph",
+   "minimisers",
+   "SINDy tuned",
+   "SINDy default",
+   "rows"
+  ],
+  "rows": [
+   [
+    "eq08",
+    "u_t = 1.000 v",
+    "u_t = 0.999 v",
+    "0.9976",
+    "yes",
+    1,
+    "v",
+    "v",
+    128
+   ],
+   [
+    "eq08",
+    "v_t = -0.520 v + 1.450 u_xx",
+    "v_t = -0.522 v + 1.434 u_xx",
+    "0.9960",
+    "yes",
+    1,
+    "v, u_xx",
+    "u, u_xx",
+    128
+   ],
+   [
+    "eq05",
+    "u_t = 1.000 v",
+    "u_t = 0.997 v",
+    "0.9947",
+    "yes",
+    1,
+    "v",
+    "v",
+    64
+   ],
+   [
+    "eq05",
+    "v_t = -0.394 u - 0.258 v + 0.516 f",
+    "v_t = -0.394 u - 0.258 v + 0.516 f",
+    "0.9992",
+    "yes",
+    1,
+    "u, v, f",
+    "u, v, f",
+    64
+   ],
+   [
+    "lab06-rlc",
+    "u_t = 1.000 v",
+    "u_t = 0.975 v",
+    "0.9558",
+    "yes",
+    1,
+    "v",
+    "v",
+    64
+   ],
+   [
+    "lab06-rlc",
+    "v_t = -1.000 u - 0.316 v + 1.000 f",
+    "v_t = -1.018 u - 0.323 v + 1.017 f",
+    "0.9950",
+    "yes",
+    1,
+    "u, v, f",
+    "u, f",
+    64
+   ],
+   [
+    "lab01-navier-stokes",
+    "u_t = 0.063 u_xx - 1.000 u*u_x - 1.000 v_x",
+    "u_t = 0.063 u_xx - 0.992 u*u_x - 0.989 v_x",
+    "0.9967",
+    "yes",
+    1,
+    "u_xx, u*u_x, v_x",
+    "0",
+    256
+   ],
+   [
+    "lab09-heat",
+    "u_t = -0.100 u + 0.493 u_xx",
+    "u_t = -0.017 u_x + 0.542 u_xx",
+    "0.9987",
+    "no",
+    1,
+    "u_xx",
+    "u_xx",
+    64
+   ],
+   [
+    "lab02-turbine",
+    "u_t = 0.001 u_xx - 1.000 u*u_x",
+    "u_t = 0.068 u - 0.496 u_x",
+    "0.5896",
+    "no",
+    1,
+    "u, u_x, u*u_x",
+    "u_x, u*u_x",
+    108
+   ]
+  ],
+  "notes": [
+   "The selected graph is the first minimiser in enumeration order. Equality and the number of minimisers refer to the whole graph. R² is 1 − RSS / (yᵀy) for this child.",
+   "SINDy uses the original columns and reports terms only (0 for none). Tuning uses all other models. The default uses threshold 0.1 and ridge weight 0.05."
+  ]
+ }
+}

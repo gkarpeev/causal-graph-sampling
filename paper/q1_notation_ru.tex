@@ -1,0 +1,28 @@
+% Таблица обозначений статьи отдельным файлом.
+% Сборка: tectonic -X compile q1_notation_ru.tex
+\documentclass[10pt,a4paper]{article}
+\usepackage[hmargin=1.3cm,vmargin=0.8cm]{geometry}
+\usepackage{fontspec}
+\input{../slides/q1_fonts.tex}
+\usepackage{polyglossia}
+\setmainlanguage{russian}
+\setotherlanguage{english}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\input{q1_macros.tex}
+\markaifalse
+\newcommand{\ntsize}{\footnotesize\renewcommand{\arraystretch}{0.9}}
+\setlength{\parindent}{0pt}
+\pagestyle{empty}
+\begin{document}
+{\large\bfseries Обозначения}\par\smallskip
+К статье «Выбор каузального графа как обратная задача: семплирование
+Метрополиса — Хастингса, работающее как генетический алгоритм». Помета [бт] означает,
+что символ взят из «Likelihood on the CP-DAG in causal discovery». Во фрагменте о генетическом
+алгоритме у $Q$ и $r$ есть второй смысл. Здесь $p$ — номер члена популяции, $p(\cdot)$ — вероятность.
+\input{q1_notation_table_ru.tex}
+\end{document}

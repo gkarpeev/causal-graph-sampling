@@ -1,0 +1,3760 @@
+{
+ "fingerprint": "151aa795fc299adc89580586b69650c336a225a18ee659ce1a0e80b7ced9ae7e",
+ "archive_sha256": "912fde8f34d300061fb2b02a819eb3fc7aa8fe06d028fd55e7bc1403bfcfdc74",
+ "shapes": {
+  "condition": [
+   200
+  ],
+  "index": [
+   200
+  ],
+  "digest": [
+   200
+  ],
+  "true_adjacency": [
+   200,
+   10,
+   10
+  ],
+  "true_targets": [
+   200,
+   11,
+   10
+  ],
+  "failed": [
+   200,
+   22
+  ],
+  "skipped": [
+   200,
+   22
+  ],
+  "measures": [
+   200,
+   22,
+   19
+  ],
+  "graphs": [
+   200,
+   22,
+   10,
+   10
+  ],
+  "targets": [
+   200,
+   22,
+   10
+  ]
+ },
+ "configuration": {
+  "seed": 20261211,
+  "conditions": [
+   {
+    "name": "10 nodes",
+    "factor": "nodes",
+    "nodes": 10,
+    "edge_probability": 0.3333333333333333,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": false
+   },
+   {
+    "name": "10 nodes, hidden targets",
+    "factor": "nodes",
+    "nodes": 10,
+    "edge_probability": 0.3333333333333333,
+    "observational": 300,
+    "interventional": 100,
+    "targets": null,
+    "alpha": 1.0,
+    "kind": "noise",
+    "hidden": true
+   }
+  ],
+  "baselines": [
+   {
+    "name": "PC, regime 0, \u03b1=0.05 (default)",
+    "method": "pc",
+    "view": "regime 0",
+    "settings": [
+     [
+      "alpha",
+      0.05
+     ]
+    ],
+    "role": "default"
+   },
+   {
+    "name": "PC, regime 0, \u03b1=0.1 (tuned)",
+    "method": "pc",
+    "view": "regime 0",
+    "settings": [
+     [
+      "alpha",
+      0.1
+     ]
+    ],
+    "role": "tuned"
+   },
+   {
+    "name": "PC, all rows, \u03b1=0.05 (default)",
+    "method": "pc",
+    "view": "all rows",
+    "settings": [
+     [
+      "alpha",
+      0.05
+     ]
+    ],
+    "role": "default"
+   },
+   {
+    "name": "PC, all rows, \u03b1=0.2 (tuned)",
+    "method": "pc",
+    "view": "all rows",
+    "settings": [
+     [
+      "alpha",
+      0.2
+     ]
+    ],
+    "role": "tuned"
+   },
+   {
+    "name": "GES, regime 0, BIC (default)",
+    "method": "ges",
+    "view": "regime 0",
+    "settings": [
+     [
+      "penalty",
+      1.0
+     ]
+    ],
+    "role": "default"
+   },
+   {
+    "name": "GES, regime 0, 4\u00d7BIC (tuned)",
+    "method": "ges",
+    "view": "regime 0",
+    "settings": [
+     [
+      "penalty",
+      4.0
+     ]
+    ],
+    "role": "tuned"
+   },
+   {
+    "name": "GES, all rows, BIC (default = tuned)",
+    "method": "ges",
+    "view": "all rows",
+    "settings": [
+     [
+      "penalty",
+      1.0
+     ]
+    ],
+    "role": "default = tuned"
+   },
+   {
+    "name": "NOTEARS, regime 0, \u03bb1=0.1, w=0.3 (default)",
+    "method": "notears",
+    "view": "regime 0",
+    "settings": [
+     [
+      "l1",
+      0.1
+     ],
+     [
+      "threshold",
+      0.3
+     ],
+     [
+      "cut_cycles",
+      false
+     ]
+    ],
+    "role": "default"
+   },
+   {
+    "name": "NOTEARS, regime 0, \u03bb1=0.3, w=0.1, cycles cut (tuned)",
+    "method": "notears",
+    "view": "regime 0",
+    "settings": [
+     [
+      "l1",
+      0.3
+     ],
+     [
+      "threshold",
+      0.1
+     ],
+     [
+      "cut_cycles",
+      true
+     ]
+    ],
+    "role": "tuned"
+   },
+   {
+    "name": "NOTEARS, all rows, \u03bb1=0.1, w=0.3 (default)",
+    "method": "notears",
+    "view": "all rows",
+    "settings": [
+     [
+      "l1",
+      0.1
+     ],
+     [
+      "threshold",
+      0.3
+     ],
+     [
+      "cut_cycles",
+      false
+     ]
+    ],
+    "role": "default"
+   },
+   {
+    "name": "NOTEARS, all rows, \u03bb1=0.3, w=0.1, cycles cut (tuned)",
+    "method": "notears",
+    "view": "all rows",
+    "settings": [
+     [
+      "l1",
+      0.3
+     ],
+     [
+      "threshold",
+      0.1
+     ],
+     [
+      "cut_cycles",
+      true
+     ]
+    ],
+    "role": "tuned"
+   },
+   {
+    "name": "GIES, known targets, BIC (default)",
+    "method": "gies",
+    "view": "known targets",
+    "settings": [
+     [
+      "penalty",
+      1.0
+     ]
+    ],
+    "role": "default"
+   },
+   {
+    "name": "GIES, known targets, 2\u00d7BIC (tuned)",
+    "method": "gies",
+    "view": "known targets",
+    "settings": [
+     [
+      "penalty",
+      2.0
+     ]
+    ],
+    "role": "tuned"
+   },
+   {
+    "name": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+    "method": "igsp",
+    "view": "known targets",
+    "settings": [
+     [
+      "ci_level",
+      null
+     ],
+     [
+      "invariance_level",
+      0.05
+     ]
+    ],
+    "role": "default"
+   },
+   {
+    "name": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+    "method": "igsp",
+    "view": "known targets",
+    "settings": [
+     [
+      "ci_level",
+      0.01
+     ],
+     [
+      "invariance_level",
+      0.05
+     ]
+    ],
+    "role": "tuned"
+   },
+   {
+    "name": "UT-IGSP, regimes, targets withheld, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+    "method": "ut-igsp",
+    "view": "regimes, targets withheld",
+    "settings": [
+     [
+      "ci_level",
+      null
+     ],
+     [
+      "invariance_level",
+      0.05
+     ]
+    ],
+    "role": "default"
+   },
+   {
+    "name": "UT-IGSP, regimes, targets withheld, \u03b1=0.001, \u03b1_inv=0.05 (tuned)",
+    "method": "ut-igsp",
+    "view": "regimes, targets withheld",
+    "settings": [
+     [
+      "ci_level",
+      0.001
+     ],
+     [
+      "invariance_level",
+      0.05
+     ]
+    ],
+    "role": "tuned"
+   },
+   {
+    "name": "GnIES, regimes, targets withheld, BIC (default = tuned)",
+    "method": "gnies",
+    "view": "regimes, targets withheld",
+    "settings": [
+     [
+      "penalty",
+      1.0
+     ]
+    ],
+    "role": "default = tuned"
+   },
+   {
+    "name": "NOTEARS, regime 0, raw scale, \u03bb1=0.1, w=0.3 (default)",
+    "method": "notears",
+    "view": "regime 0, raw scale",
+    "settings": [
+     [
+      "l1",
+      0.1
+     ],
+     [
+      "threshold",
+      0.3
+     ],
+     [
+      "cut_cycles",
+      false
+     ]
+    ],
+    "role": "default"
+   },
+   {
+    "name": "NOTEARS, all rows, raw scale, \u03bb1=0.1, w=0.3 (default)",
+    "method": "notears",
+    "view": "all rows, raw scale",
+    "settings": [
+     [
+      "l1",
+      0.1
+     ],
+     [
+      "threshold",
+      0.3
+     ],
+     [
+      "cut_cycles",
+      false
+     ]
+    ],
+    "role": "default"
+   },
+   {
+    "name": "GnIES, all variables declared intervened, regimes, targets withheld, BIC (default)",
+    "method": "gnies-every",
+    "view": "regimes, targets withheld",
+    "settings": [
+     [
+      "penalty",
+      1.0
+     ]
+    ],
+    "role": "default"
+   },
+   {
+    "name": "GnIES, all variables declared intervened, regimes, targets withheld, 2\u00d7BIC (declared in advance)",
+    "method": "gnies-every",
+    "view": "regimes, targets withheld",
+    "settings": [
+     [
+      "penalty",
+      2.0
+     ]
+    ],
+    "role": "declared in advance"
+   }
+  ],
+  "datasets": 100,
+  "family": "random",
+  "packages": [
+   [
+    "causal-learn",
+    "0.1.4.8"
+   ],
+   [
+    "ges",
+    "1.1.1"
+   ],
+   [
+    "gies",
+    "0.0.3"
+   ],
+   [
+    "gnies",
+    "0.3.3"
+   ],
+   [
+    "graphical-model-learning",
+    "0.1a8"
+   ],
+   [
+    "conditional-independence",
+    "0.1a6"
+   ],
+   [
+    "graphical-models",
+    "0.1a21"
+   ],
+   [
+    "notears",
+    "3.0 @ 4a9ab19fe502e392503da331773c5223d82d3666"
+   ]
+  ],
+  "time_limit": 600.0
+ },
+ "versions": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "sources": {
+  "dagselect/baselines.py": "bac4cf1ac09a1a31b7a1f1d75ec1b9ab61ea55f2149267fdebc5de0a91747c89",
+  "dagselect/data.py": "400ff1f3d24200162bd6a2c58b05f5b6a08ddedf4a34dfe555aae946d180e0ac",
+  "dagselect/experiment.py": "6b514e3e67c64b43f570d3b2dd6abd0161d39a5457b72e44b00d71a09b0a68a5",
+  "dagselect/experiment_metrics.py": "c6ec898b4454a8f4516afb897fad48084cc46cdf8014eff2fe73149e6a3ad469",
+  "dagselect/graphs.py": "473f07da08e8056f37f6600b939d5732d44347b01ba4613192f5238f76a4e263",
+  "dagselect/scm.py": "4575f77cd3eb0095939809ce5931443b49be46c5daf3662575d81b9d53a2c098"
+ },
+ "failures": [
+  {
+   "task": [
+    0,
+    18
+   ],
+   "variant": "NOTEARS, regime 0, \u03bb1=0.1, w=0.3 (default)",
+   "cause": "ValueError: NOTEARS left a cycle at threshold 0.3 [baselines.py:586]"
+  },
+  {
+   "task": [
+    0,
+    35
+   ],
+   "variant": "NOTEARS, regime 0, \u03bb1=0.1, w=0.3 (default)",
+   "cause": "ValueError: NOTEARS left a cycle at threshold 0.3 [baselines.py:586]"
+  },
+  {
+   "task": [
+    0,
+    35
+   ],
+   "variant": "NOTEARS, all rows, \u03bb1=0.1, w=0.3 (default)",
+   "cause": "ValueError: NOTEARS left a cycle at threshold 0.3 [baselines.py:586]"
+  },
+  {
+   "task": [
+    0,
+    55
+   ],
+   "variant": "NOTEARS, regime 0, \u03bb1=0.1, w=0.3 (default)",
+   "cause": "ValueError: NOTEARS left a cycle at threshold 0.3 [baselines.py:586]"
+  },
+  {
+   "task": [
+    0,
+    88
+   ],
+   "variant": "NOTEARS, regime 0, \u03bb1=0.1, w=0.3 (default)",
+   "cause": "ValueError: NOTEARS left a cycle at threshold 0.3 [baselines.py:586]"
+  },
+  {
+   "task": [
+    0,
+    94
+   ],
+   "variant": "NOTEARS, regime 0, \u03bb1=0.1, w=0.3 (default)",
+   "cause": "ValueError: NOTEARS left a cycle at threshold 0.3 [baselines.py:586]"
+  },
+  {
+   "task": [
+    1,
+    18
+   ],
+   "variant": "NOTEARS, regime 0, \u03bb1=0.1, w=0.3 (default)",
+   "cause": "ValueError: NOTEARS left a cycle at threshold 0.3 [baselines.py:586]"
+  },
+  {
+   "task": [
+    1,
+    35
+   ],
+   "variant": "NOTEARS, regime 0, \u03bb1=0.1, w=0.3 (default)",
+   "cause": "ValueError: NOTEARS left a cycle at threshold 0.3 [baselines.py:586]"
+  },
+  {
+   "task": [
+    1,
+    35
+   ],
+   "variant": "NOTEARS, all rows, \u03bb1=0.1, w=0.3 (default)",
+   "cause": "ValueError: NOTEARS left a cycle at threshold 0.3 [baselines.py:586]"
+  },
+  {
+   "task": [
+    1,
+    55
+   ],
+   "variant": "NOTEARS, regime 0, \u03bb1=0.1, w=0.3 (default)",
+   "cause": "ValueError: NOTEARS left a cycle at threshold 0.3 [baselines.py:586]"
+  },
+  {
+   "task": [
+    1,
+    88
+   ],
+   "variant": "NOTEARS, regime 0, \u03bb1=0.1, w=0.3 (default)",
+   "cause": "ValueError: NOTEARS left a cycle at threshold 0.3 [baselines.py:586]"
+  },
+  {
+   "task": [
+    1,
+    94
+   ],
+   "variant": "NOTEARS, regime 0, \u03bb1=0.1, w=0.3 (default)",
+   "cause": "ValueError: NOTEARS left a cycle at threshold 0.3 [baselines.py:586]"
+  }
+ ],
+ "refusals": [
+  {
+   "task": [
+    1,
+    0
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    0
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    0
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    0
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    1
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    1
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    1
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    1
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    2
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    2
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    2
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    2
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    3
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    3
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    3
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    3
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    4
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    4
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    4
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    4
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    5
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    5
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    5
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    5
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    6
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    6
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    6
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    6
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    7
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    7
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    7
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    7
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    8
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    8
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    8
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    8
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    9
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    9
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    9
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    9
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    10
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    10
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    10
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    10
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    11
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    11
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    11
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    11
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    12
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    12
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    12
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    12
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    13
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    13
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    13
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    13
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    14
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    14
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    14
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    14
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    15
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    15
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    15
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    15
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    16
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    16
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    16
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    16
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    17
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    17
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    17
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    17
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    18
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    18
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    18
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    18
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    19
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    19
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    19
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    19
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    20
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    20
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    20
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    20
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    21
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    21
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    21
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    21
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    22
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    22
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    22
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    22
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    23
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    23
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    23
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    23
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    24
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    24
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    24
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    24
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    25
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    25
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    25
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    25
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    26
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    26
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    26
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    26
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    27
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    27
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    27
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    27
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    28
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    28
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    28
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    28
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    29
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    29
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    29
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    29
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    30
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    30
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    30
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    30
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    31
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    31
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    31
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    31
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    32
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    32
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    32
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    32
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    33
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    33
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    33
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    33
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    34
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    34
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    34
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    34
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    35
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    35
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    35
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    35
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    36
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    36
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    36
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    36
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    37
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    37
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    37
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    37
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    38
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    38
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    38
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    38
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    39
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    39
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    39
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    39
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    40
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    40
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    40
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    40
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    41
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    41
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    41
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    41
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    42
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    42
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    42
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    42
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    43
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    43
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    43
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    43
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    44
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    44
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    44
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    44
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    45
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    45
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    45
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    45
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    46
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    46
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    46
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    46
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    47
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    47
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    47
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    47
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    48
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    48
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    48
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    48
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    49
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    49
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    49
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    49
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    50
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    50
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    50
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    50
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    51
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    51
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    51
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    51
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    52
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    52
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    52
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    52
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    53
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    53
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    53
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    53
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    54
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    54
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    54
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    54
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    55
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    55
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    55
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    55
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    56
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    56
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    56
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    56
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    57
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    57
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    57
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    57
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    58
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    58
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    58
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    58
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    59
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    59
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    59
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    59
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    60
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    60
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    60
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    60
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    61
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    61
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    61
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    61
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    62
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    62
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    62
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    62
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    63
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    63
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    63
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    63
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    64
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    64
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    64
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    64
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    65
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    65
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    65
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    65
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    66
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    66
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    66
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    66
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    67
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    67
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    67
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    67
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    68
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    68
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    68
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    68
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    69
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    69
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    69
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    69
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    70
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    70
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    70
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    70
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    71
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    71
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    71
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    71
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    72
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    72
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    72
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    72
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    73
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    73
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    73
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    73
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    74
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    74
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    74
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    74
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    75
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    75
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    75
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    75
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    76
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    76
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    76
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    76
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    77
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    77
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    77
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    77
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    78
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    78
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    78
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    78
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    79
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    79
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    79
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    79
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    80
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    80
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    80
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    80
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    81
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    81
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    81
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    81
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    82
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    82
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    82
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    82
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    83
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    83
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    83
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    83
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    84
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    84
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    84
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    84
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    85
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    85
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    85
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    85
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    86
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    86
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    86
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    86
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    87
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    87
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    87
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    87
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    88
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    88
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    88
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    88
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    89
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    89
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    89
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    89
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    90
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    90
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    90
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    90
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    91
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    91
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    91
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    91
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    92
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    92
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    92
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    92
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    93
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    93
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    93
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    93
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    94
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    94
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    94
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    94
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    95
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    95
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    95
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    95
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    96
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    96
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    96
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    96
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    97
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    97
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    97
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    97
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    98
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    98
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    98
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    98
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    99
+   ],
+   "variant": "GIES, known targets, BIC (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    99
+   ],
+   "variant": "GIES, known targets, 2\u00d7BIC (tuned)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    99
+   ],
+   "variant": "IGSP, known targets, \u03b1=1/n, \u03b1_inv=0.05 (default)",
+   "cause": "the targets are hidden"
+  },
+  {
+   "task": [
+    1,
+    99
+   ],
+   "variant": "IGSP, known targets, \u03b1=0.01, \u03b1_inv=0.05 (tuned)",
+   "cause": "the targets are hidden"
+  }
+ ],
+ "workers": 4,
+ "wall_seconds": 742.5656242920086,
+ "finished": "2026-12-12 13:50:51"
+}

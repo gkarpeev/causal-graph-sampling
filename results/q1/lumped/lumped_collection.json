@@ -1,0 +1,7982 @@
+{
+ "fingerprint": "35d0276474b60efdae955ff36ef8ac268976542bd807151435ae6026c37f01b5",
+ "archive_sha256": "772831db7b537285159ac68516d7a66fd64af2636099077a5e9797270f59e653",
+ "shapes": {
+  "index": [
+   190
+  ],
+  "bodies": [
+   190
+  ],
+  "electrical": [
+   190
+  ],
+  "nodes": [
+   190
+  ],
+  "true_edges": [
+   190
+  ],
+  "candidates": [
+   190,
+   2
+  ]
+ },
+ "configuration": {
+  "collection": {
+   "seed": 20261213,
+   "systems": [
+    [
+     1,
+     100
+    ],
+    [
+     2,
+     60
+    ],
+    [
+     3,
+     30
+    ]
+   ],
+   "observational": 300,
+   "interventional": 100,
+   "alpha": 1.0,
+   "noise_share": 0.1
+  }
+ },
+ "versions": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "sources": {
+  "dagselect/data.py": "400ff1f3d24200162bd6a2c58b05f5b6a08ddedf4a34dfe555aae946d180e0ac",
+  "dagselect/experiment.py": "6b514e3e67c64b43f570d3b2dd6abd0161d39a5457b72e44b00d71a09b0a68a5",
+  "dagselect/experiment_metrics.py": "c6ec898b4454a8f4516afb897fad48084cc46cdf8014eff2fe73149e6a3ad469",
+  "dagselect/graphs.py": "473f07da08e8056f37f6600b939d5732d44347b01ba4613192f5238f76a4e263",
+  "dagselect/scm.py": "4575f77cd3eb0095939809ce5931443b49be46c5daf3662575d81b9d53a2c098",
+  "graphmh/sampler.py": "e5ba08b970ca7d998c8a143351319f124de2a7083a132244afecb3ea3ada56f1",
+  "dagselect/exact.py": "66efe9ef9a4a1e286d76fa81c669a42ed4437d93cc1e29ad9a9332c6a59264fd",
+  "dagselect/experiment_criteria.py": "e970ea3f4c79ab289e3b36d526f76c5801eb5d4f4155e8d66c0acb7e368a10c5",
+  "dagselect/experiment_lumped.py": "ed5a3269d8b421b4415ef44e04cbda8ab037ad6f1cd2e4f58f3f8e758158f3c3",
+  "dagselect/experiment_proposals.py": "300176f8c79980f96d658a39185d9a2340ab8be5c87d79c03c10b53f6dbc2bd9",
+  "dagselect/experiment_sampling.py": "79050a66b5d3bac7a7c72c5f5bee3fc5b55be44c542ab9fd3fbe2d4a4a713b56",
+  "dagselect/lumped.py": "7b3480c8fe0a995d9b93c5a7afd4d420d3cc34c477e51a5ee05bfcf8e8205517",
+  "dagselect/moves.py": "165371a076a4768e0641db1da2a71cad7beb5519fcfcbd3d01b27834c373cad7",
+  "dagselect/priors.py": "5f6d31b98f5bd7b92d0902624cba486a141421f4dbb5b342d11468af3f4e05e5",
+  "dagselect/scoring.py": "7eb700f3823bbcd09b9cf7d9e71ecd4bcd996822a4c0763e1866f910d3cd9173",
+  "dagselect/search.py": "8fcab4dbc7cf31b4f172667f8048bf5db5e01876df8bfff0e533fdb772d9de30",
+  "dagselect/selection.py": "f95772c6b4aa634f853e4ca04f2757bdf97bc8f170f98d8fe5af2e6743dcff8e",
+  "dagselect/stability.py": "48bcf63814b8cc7b0319dd6488e1f5d74a41f3fd3f8f7e0965e9c0240afa9d18"
+ },
+ "failures": [],
+ "systems": [
+  {
+   "index": 0,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.8812738369576434
+   ],
+   "coefficients": [
+    1.2228222819505894,
+    0.29890554498716204
+   ],
+   "time_step": 0.02,
+   "spacing": 629,
+   "decay_rate": 0.07956881732043398,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 1,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.952968069870107
+   ],
+   "coefficients": [
+    0.9529684471105128,
+    0.605350631820951
+   ],
+   "time_step": 0.02,
+   "spacing": 157,
+   "decay_rate": 0.3196480981418717,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 2,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.3002962405400311
+   ],
+   "coefficients": [
+    1.9376798145154952,
+    0.22872564880937665
+   ],
+   "time_step": 0.02,
+   "spacing": 568,
+   "decay_rate": 0.08810643391457967,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 3,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.7083787473850989
+   ],
+   "coefficients": [
+    0.8050194391156483,
+    0.5971184163648351
+   ],
+   "time_step": 0.02,
+   "spacing": 118,
+   "decay_rate": 0.42506148305111474,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 4,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.250314020576157
+   ],
+   "coefficients": [
+    0.8112551067690608,
+    0.9260599358632559
+   ],
+   "time_step": 0.02,
+   "spacing": 135,
+   "decay_rate": 0.37310123327435224,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 5,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.9361588656250793
+   ],
+   "coefficients": [
+    1.533525406737529,
+    0.3024064757379031
+   ],
+   "time_step": 0.02,
+   "spacing": 309,
+   "decay_rate": 0.16203850405096176,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 6,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.8585956088422586
+   ],
+   "coefficients": [
+    1.6074220003329875,
+    0.9496623022642625
+   ],
+   "time_step": 0.02,
+   "spacing": 195,
+   "decay_rate": 0.2567928107921746,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 7,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.1786118304973217
+   ],
+   "coefficients": [
+    0.6001648410398843,
+    0.6320373033486765
+   ],
+   "time_step": 0.02,
+   "spacing": 186,
+   "decay_rate": 0.269576061242432,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 8,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.5185565406056829
+   ],
+   "coefficients": [
+    1.7326238505550202,
+    0.7456216167493053
+   ],
+   "time_step": 0.02,
+   "spacing": 69,
+   "decay_rate": 0.7294795989529687,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 9,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.5988731868278822
+   ],
+   "coefficients": [
+    0.8453643401588627,
+    0.8470830520700463
+   ],
+   "time_step": 0.02,
+   "spacing": 70,
+   "decay_rate": 0.717427001161304,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 10,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.0259508861704645
+   ],
+   "coefficients": [
+    1.15923032617669,
+    0.36191145679590453
+   ],
+   "time_step": 0.02,
+   "spacing": 283,
+   "decay_rate": 0.1770036785938478,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 11,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.4243993674352957
+   ],
+   "coefficients": [
+    0.9541228688198574,
+    0.3347062977975437
+   ],
+   "time_step": 0.02,
+   "spacing": 425,
+   "decay_rate": 0.11776727559294944,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 12,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.7454135466736846
+   ],
+   "coefficients": [
+    1.001453543479236,
+    0.965829657391704
+   ],
+   "time_step": 0.02,
+   "spacing": 180,
+   "decay_rate": 0.2782188403044447,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 13,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.5905994356728936
+   ],
+   "coefficients": [
+    1.1875795856958786,
+    0.6041398807593862
+   ],
+   "time_step": 0.02,
+   "spacing": 263,
+   "decay_rate": 0.19063448421622628,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 14,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.6121481132249635
+   ],
+   "coefficients": [
+    0.9012290557807462,
+    0.7927337144795035
+   ],
+   "time_step": 0.02,
+   "spacing": 77,
+   "decay_rate": 0.6560343798909479,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 15,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.1928502799587255
+   ],
+   "coefficients": [
+    0.82282508225643,
+    0.7048714510355858
+   ],
+   "time_step": 0.02,
+   "spacing": 169,
+   "decay_rate": 0.2972165722257052,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 16,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.0138307596817207
+   ],
+   "coefficients": [
+    1.5378574046219173,
+    0.5830657344819342
+   ],
+   "time_step": 0.02,
+   "spacing": 173,
+   "decay_rate": 0.2892223106955801,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 17,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.0817832037958284
+   ],
+   "coefficients": [
+    0.7029293100654921,
+    0.3378353050378555
+   ],
+   "time_step": 0.02,
+   "spacing": 320,
+   "decay_rate": 0.15663709690456273,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 18,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.6702546444411202
+   ],
+   "coefficients": [
+    1.177797155432598,
+    0.36304943450058014
+   ],
+   "time_step": 0.02,
+   "spacing": 460,
+   "decay_rate": 0.10891778111185318,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 19,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.5788731342500324
+   ],
+   "coefficients": [
+    0.5590480041291447,
+    0.6778217006456986
+   ],
+   "time_step": 0.02,
+   "spacing": 232,
+   "decay_rate": 0.21558046318803448,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 20,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.717377183930897
+   ],
+   "coefficients": [
+    1.3022049880487785,
+    0.2636246781796609
+   ],
+   "time_step": 0.02,
+   "spacing": 272,
+   "decay_rate": 0.18442057811430682,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 21,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.5230023272204711
+   ],
+   "coefficients": [
+    1.014071094906341,
+    0.8789120719352876
+   ],
+   "time_step": 0.02,
+   "spacing": 173,
+   "decay_rate": 0.2902239720610933,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 22,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.699170222656194
+   ],
+   "coefficients": [
+    0.9296020999487149,
+    0.5758475977498737
+   ],
+   "time_step": 0.02,
+   "spacing": 295,
+   "decay_rate": 0.17002652145963207,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 23,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.8745601844932631
+   ],
+   "coefficients": [
+    0.6565444757357468,
+    0.4654545536787673
+   ],
+   "time_step": 0.02,
+   "spacing": 187,
+   "decay_rate": 0.26753418691947717,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 24,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.9422169762348681
+   ],
+   "coefficients": [
+    0.5662481429673044,
+    0.6024321575257281
+   ],
+   "time_step": 0.02,
+   "spacing": 156,
+   "decay_rate": 0.3217502668571278,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 25,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.5738856131215817
+   ],
+   "coefficients": [
+    1.4927145034702656,
+    0.6177444198385345
+   ],
+   "time_step": 0.02,
+   "spacing": 254,
+   "decay_rate": 0.19702251648321353,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 26,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.8629463870369998
+   ],
+   "coefficients": [
+    1.4569344449369375,
+    0.4168061422555012
+   ],
+   "time_step": 0.02,
+   "spacing": 446,
+   "decay_rate": 0.11211849070691167,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 27,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.9213663217899972
+   ],
+   "coefficients": [
+    0.7551139846446187,
+    0.8364646326061267
+   ],
+   "time_step": 0.02,
+   "spacing": 229,
+   "decay_rate": 0.21862760868853987,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 28,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.513407266880372
+   ],
+   "coefficients": [
+    1.2370134557934072,
+    0.3415738029962274
+   ],
+   "time_step": 0.02,
+   "spacing": 443,
+   "decay_rate": 0.11310473571841322,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 29,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.5543247513247769
+   ],
+   "coefficients": [
+    0.9785738719350957,
+    0.9281207567563079
+   ],
+   "time_step": 0.02,
+   "spacing": 59,
+   "decay_rate": 0.8515012155587505,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 30,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.8053615544039476
+   ],
+   "coefficients": [
+    1.5154376453846345,
+    0.21872086765527066
+   ],
+   "time_step": 0.02,
+   "spacing": 825,
+   "decay_rate": 0.060648870543923664,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 31,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.8875873174428088
+   ],
+   "coefficients": [
+    0.6399812324267146,
+    0.8341922406457133
+   ],
+   "time_step": 0.02,
+   "spacing": 106,
+   "decay_rate": 0.47439388166485463,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 32,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.5037116495291487
+   ],
+   "coefficients": [
+    1.3214174562981484,
+    0.7352072176110608
+   ],
+   "time_step": 0.02,
+   "spacing": 204,
+   "decay_rate": 0.24566726638838168,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 33,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.5404331329014657
+   ],
+   "coefficients": [
+    1.0129955414914011,
+    0.8661182399367189
+   ],
+   "time_step": 0.02,
+   "spacing": 62,
+   "decay_rate": 0.8144420170014486,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 34,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.3824545264687822
+   ],
+   "coefficients": [
+    0.5559154597378457,
+    0.9697983306157355
+   ],
+   "time_step": 0.02,
+   "spacing": 142,
+   "decay_rate": 0.35323614726308994,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 35,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.122611592123468
+   ],
+   "coefficients": [
+    0.5933087093464744,
+    0.8078419657422317
+   ],
+   "time_step": 0.02,
+   "spacing": 138,
+   "decay_rate": 0.3624190528349591,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 36,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.5549596217253128
+   ],
+   "coefficients": [
+    1.983331176403691,
+    0.5332904488767213
+   ],
+   "time_step": 0.02,
+   "spacing": 291,
+   "decay_rate": 0.17207129570929589,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 37,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.8575114021237766
+   ],
+   "coefficients": [
+    0.5173101667013233,
+    0.3966323906247503
+   ],
+   "time_step": 0.02,
+   "spacing": 468,
+   "decay_rate": 0.1069930806323436,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 38,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.6245306647706372
+   ],
+   "coefficients": [
+    1.9635500217500472,
+    0.929031872262126
+   ],
+   "time_step": 0.02,
+   "spacing": 67,
+   "decay_rate": 0.7550727941462254,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 39,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.3657613497169312
+   ],
+   "coefficients": [
+    0.5103340357972252,
+    0.4863424440983507
+   ],
+   "time_step": 0.02,
+   "spacing": 280,
+   "decay_rate": 0.17868515539662239,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 40,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.8468971493329793
+   ],
+   "coefficients": [
+    0.6812053531450881,
+    0.4571654542524399
+   ],
+   "time_step": 0.02,
+   "spacing": 403,
+   "decay_rate": 0.12407318736607395,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 41,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.6041378792512213
+   ],
+   "coefficients": [
+    1.5836491799469845,
+    0.5946062703496581
+   ],
+   "time_step": 0.02,
+   "spacing": 269,
+   "decay_rate": 0.1860255470413035,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 42,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.6075302222682786
+   ],
+   "coefficients": [
+    1.6944401378015135,
+    0.7286519489249615
+   ],
+   "time_step": 0.02,
+   "spacing": 83,
+   "decay_rate": 0.606993243366754,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 43,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.1372999397763355
+   ],
+   "coefficients": [
+    0.8561450212592527,
+    0.4873685106663449
+   ],
+   "time_step": 0.02,
+   "spacing": 233,
+   "decay_rate": 0.21518907644231922,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 44,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.3528683137559572
+   ],
+   "coefficients": [
+    0.7874086894960732,
+    0.8084737322212624
+   ],
+   "time_step": 0.02,
+   "spacing": 167,
+   "decay_rate": 0.3005998462824018,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 45,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.8439037723116749
+   ],
+   "coefficients": [
+    1.9999306065455247,
+    0.2027773574263887
+   ],
+   "time_step": 0.02,
+   "spacing": 416,
+   "decay_rate": 0.12043207661912801,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 46,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.2175463231465016
+   ],
+   "coefficients": [
+    0.6013613454112103,
+    0.5530329821367395
+   ],
+   "time_step": 0.02,
+   "spacing": 220,
+   "decay_rate": 0.22814749282199107,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 47,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.9225101848027157
+   ],
+   "coefficients": [
+    0.522256725403904,
+    0.8465069209188608
+   ],
+   "time_step": 0.02,
+   "spacing": 108,
+   "decay_rate": 0.46306856675771746,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 48,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.7027098902035247
+   ],
+   "coefficients": [
+    1.804058004539849,
+    0.9136721918032373
+   ],
+   "time_step": 0.02,
+   "spacing": 186,
+   "decay_rate": 0.26974950752610644,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 49,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.1573046899832025
+   ],
+   "coefficients": [
+    1.3778931713289218,
+    0.21349835906290374
+   ],
+   "time_step": 0.02,
+   "spacing": 542,
+   "decay_rate": 0.0924100593073054,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 50,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.6438667225790469
+   ],
+   "coefficients": [
+    0.5693692153626724,
+    0.28326505120109663
+   ],
+   "time_step": 0.02,
+   "spacing": 580,
+   "decay_rate": 0.08630696259066922,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 51,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.945694256255443
+   ],
+   "coefficients": [
+    1.5632727712427292,
+    0.5765297912860905
+   ],
+   "time_step": 0.02,
+   "spacing": 337,
+   "decay_rate": 0.1485960313570947,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 52,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.9253060138788547
+   ],
+   "coefficients": [
+    1.7208191088724254,
+    0.9076273120325866
+   ],
+   "time_step": 0.02,
+   "spacing": 101,
+   "decay_rate": 0.49532173111369765,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 53,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.9299144783717734
+   ],
+   "coefficients": [
+    1.2546993031020206,
+    0.8289755894841531
+   ],
+   "time_step": 0.02,
+   "spacing": 232,
+   "decay_rate": 0.21569787332993104,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 54,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.7129231030070629
+   ],
+   "coefficients": [
+    1.1821487339898824,
+    0.7454004019186256
+   ],
+   "time_step": 0.02,
+   "spacing": 229,
+   "decay_rate": 0.2185337596462417,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 55,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.7949844337137943
+   ],
+   "coefficients": [
+    1.5290169839760275,
+    0.44346523050584347
+   ],
+   "time_step": 0.02,
+   "spacing": 404,
+   "decay_rate": 0.12383518790084923,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 56,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.5167106321579507
+   ],
+   "coefficients": [
+    0.6002540989139442,
+    0.9618799477700546
+   ],
+   "time_step": 0.02,
+   "spacing": 53,
+   "decay_rate": 0.9485415403144398,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 57,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.5635133678236486
+   ],
+   "coefficients": [
+    0.6176948916350604,
+    0.5138995689206978
+   ],
+   "time_step": 0.02,
+   "spacing": 304,
+   "decay_rate": 0.1648838176941839,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 58,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.8221720778698189
+   ],
+   "coefficients": [
+    1.7400420147121403,
+    0.741144860262942
+   ],
+   "time_step": 0.02,
+   "spacing": 110,
+   "decay_rate": 0.45483622850112093,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 59,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.1274128225109967
+   ],
+   "coefficients": [
+    1.2586888560233198,
+    0.31777338977725456
+   ],
+   "time_step": 0.02,
+   "spacing": 354,
+   "decay_rate": 0.14132908645428988,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 60,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.082513747576579
+   ],
+   "coefficients": [
+    0.7648678917206592,
+    0.7175476994687182
+   ],
+   "time_step": 0.02,
+   "spacing": 150,
+   "decay_rate": 0.3336430819813842,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 61,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.972975199044482
+   ],
+   "coefficients": [
+    1.096751030652901,
+    0.20562899631957948
+   ],
+   "time_step": 0.02,
+   "spacing": 959,
+   "decay_rate": 0.05216578672558719,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 62,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.0441287650140834
+   ],
+   "coefficients": [
+    1.0159271210860585,
+    0.6187465362714109
+   ],
+   "time_step": 0.02,
+   "spacing": 168,
+   "decay_rate": 0.2980678512780518,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 63,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.8644028512484334
+   ],
+   "coefficients": [
+    1.057376093811935,
+    0.9753341002045176
+   ],
+   "time_step": 0.02,
+   "spacing": 88,
+   "decay_rate": 0.5706294995735635,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 64,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.8983087204035101
+   ],
+   "coefficients": [
+    1.6246736331645844,
+    0.5209511392474081
+   ],
+   "time_step": 0.02,
+   "spacing": 172,
+   "decay_rate": 0.2916568744645163,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 65,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.2571413055409804
+   ],
+   "coefficients": [
+    0.7140336283917454,
+    0.9532075462231715
+   ],
+   "time_step": 0.02,
+   "spacing": 131,
+   "decay_rate": 0.3820210973646884,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 66,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.7002679369692595
+   ],
+   "coefficients": [
+    0.6634501173682298,
+    0.7773277044471695
+   ],
+   "time_step": 0.02,
+   "spacing": 90,
+   "decay_rate": 0.5612753426367736,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 67,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.4938432261965602
+   ],
+   "coefficients": [
+    1.0079962212931435,
+    0.9666831595251915
+   ],
+   "time_step": 0.02,
+   "spacing": 154,
+   "decay_rate": 0.32566776871221265,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 68,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.054649567461781
+   ],
+   "coefficients": [
+    1.6512132858494049,
+    0.20944734044281754
+   ],
+   "time_step": 0.02,
+   "spacing": 503,
+   "decay_rate": 0.09949484738333636,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 69,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.9105152553420337
+   ],
+   "coefficients": [
+    1.6345159030843566,
+    0.45048026734197094
+   ],
+   "time_step": 0.02,
+   "spacing": 424,
+   "decay_rate": 0.11817382887602551,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 70,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.6497865300499814
+   ],
+   "coefficients": [
+    1.1144860490111823,
+    0.5595796206512486
+   ],
+   "time_step": 0.02,
+   "spacing": 116,
+   "decay_rate": 0.4343385168942842,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 71,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.680003844242258
+   ],
+   "coefficients": [
+    0.7742815222773552,
+    0.5614983295493886
+   ],
+   "time_step": 0.02,
+   "spacing": 121,
+   "decay_rate": 0.4163112244925851,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 72,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.2956722164775154
+   ],
+   "coefficients": [
+    0.5838182022833209,
+    0.7270816441273636
+   ],
+   "time_step": 0.02,
+   "spacing": 178,
+   "decay_rate": 0.2821672510717661,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 73,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.9387305322236446
+   ],
+   "coefficients": [
+    1.0504492905465863,
+    0.41866119372663446
+   ],
+   "time_step": 0.02,
+   "spacing": 224,
+   "decay_rate": 0.22399374998742413,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 74,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.5932255359830851
+   ],
+   "coefficients": [
+    1.9148202057716093,
+    0.9111266021479998
+   ],
+   "time_step": 0.02,
+   "spacing": 65,
+   "decay_rate": 0.7799848039314432,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 75,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.5265910760337904
+   ],
+   "coefficients": [
+    0.5019390201389178,
+    0.613684221117641
+   ],
+   "time_step": 0.02,
+   "spacing": 85,
+   "decay_rate": 0.5895933060460824,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 76,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.8196823154901491
+   ],
+   "coefficients": [
+    1.271250629553726,
+    0.46497662520423416
+   ],
+   "time_step": 0.02,
+   "spacing": 176,
+   "decay_rate": 0.2852534357583407,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 77,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.9968233204632648
+   ],
+   "coefficients": [
+    0.5178835362751518,
+    0.7062819032903581
+   ],
+   "time_step": 0.02,
+   "spacing": 282,
+   "decay_rate": 0.17747986983352587,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 78,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.8568563021712574
+   ],
+   "coefficients": [
+    0.8127219161896246,
+    0.7961043291643909
+   ],
+   "time_step": 0.02,
+   "spacing": 233,
+   "decay_rate": 0.21529322588290695,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 79,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.7225940811022502
+   ],
+   "coefficients": [
+    0.6631457741308483,
+    0.21090501914023163
+   ],
+   "time_step": 0.02,
+   "spacing": 816,
+   "decay_rate": 0.061292345179812496,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 80,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.7269036316219535
+   ],
+   "coefficients": [
+    0.5318275842785134,
+    0.29217975435271076
+   ],
+   "time_step": 0.02,
+   "spacing": 248,
+   "decay_rate": 0.20178775686957393,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 81,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.4487034707247386
+   ],
+   "coefficients": [
+    0.5537373359534024,
+    0.5870590294166259
+   ],
+   "time_step": 0.02,
+   "spacing": 246,
+   "decay_rate": 0.2034408409372265,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 82,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.930508437918331
+   ],
+   "coefficients": [
+    1.215825333986301,
+    0.6329352734821123
+   ],
+   "time_step": 0.02,
+   "spacing": 305,
+   "decay_rate": 0.16446950316607653,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 83,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.3021618848848644
+   ],
+   "coefficients": [
+    0.9211006013368018,
+    0.6601462299459376
+   ],
+   "time_step": 0.02,
+   "spacing": 197,
+   "decay_rate": 0.25477466422430606,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 84,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.988685387540169
+   ],
+   "coefficients": [
+    1.140650610153841,
+    0.23378690197824836
+   ],
+   "time_step": 0.02,
+   "spacing": 422,
+   "decay_rate": 0.11851164797071602,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 85,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.4541890892597455
+   ],
+   "coefficients": [
+    1.7531730515380661,
+    0.6032446699906503
+   ],
+   "time_step": 0.02,
+   "spacing": 241,
+   "decay_rate": 0.20828139080968658,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 86,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.895844726889572
+   ],
+   "coefficients": [
+    1.3335493523976303,
+    0.9197958316641118
+   ],
+   "time_step": 0.02,
+   "spacing": 206,
+   "decay_rate": 0.24376664844667717,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 87,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.9192950502561443
+   ],
+   "coefficients": [
+    1.2794497801404676,
+    0.7602188245873783
+   ],
+   "time_step": 0.02,
+   "spacing": 252,
+   "decay_rate": 0.19883498209698397,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 88,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.7028797374485278
+   ],
+   "coefficients": [
+    1.7157058119514486,
+    0.7388956852113018
+   ],
+   "time_step": 0.02,
+   "spacing": 95,
+   "decay_rate": 0.5312245019969882,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 89,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.8554967505532938
+   ],
+   "coefficients": [
+    1.3263818488892665,
+    0.43211132750877956
+   ],
+   "time_step": 0.02,
+   "spacing": 197,
+   "decay_rate": 0.25383423867338173,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 90,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.2332049884883247
+   ],
+   "coefficients": [
+    1.7973389808089448,
+    0.6436858237582433
+   ],
+   "time_step": 0.02,
+   "spacing": 191,
+   "decay_rate": 0.2623526463968937,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 91,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.027164860916287
+   ],
+   "coefficients": [
+    1.1267557660386622,
+    0.5163428152857301
+   ],
+   "time_step": 0.02,
+   "spacing": 198,
+   "decay_rate": 0.25261569704930525,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 92,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.5475762609795636
+   ],
+   "coefficients": [
+    1.3404811069992602,
+    0.3726867673246047
+   ],
+   "time_step": 0.02,
+   "spacing": 415,
+   "decay_rate": 0.12070072795962654,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 93,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.6662137093773435
+   ],
+   "coefficients": [
+    0.5726064955181495,
+    0.318230864746297
+   ],
+   "time_step": 0.02,
+   "spacing": 209,
+   "decay_rate": 0.23998358755784663,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 94,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.8423828140781989
+   ],
+   "coefficients": [
+    1.8807046346839131,
+    0.7905207682519216
+   ],
+   "time_step": 0.02,
+   "spacing": 106,
+   "decay_rate": 0.4736762324019354,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 95,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.7878892937985589
+   ],
+   "coefficients": [
+    0.5755406827396717,
+    0.9136343117093265
+   ],
+   "time_step": 0.02,
+   "spacing": 195,
+   "decay_rate": 0.2568210346732593,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 96,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.9726637207626039
+   ],
+   "coefficients": [
+    1.5840371945232168,
+    0.47409503361613886
+   ],
+   "time_step": 0.02,
+   "spacing": 205,
+   "decay_rate": 0.24490529590959556,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 97,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.5288876802852016
+   ],
+   "coefficients": [
+    0.5415893949364747,
+    0.4067284699508729
+   ],
+   "time_step": 0.02,
+   "spacing": 375,
+   "decay_rate": 0.13336962036638197,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 98,
+   "bodies": 1,
+   "reading": "mechanical",
+   "layout": "1 body, drive on body 1; wall: k1 c1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.109019154192087
+   ],
+   "coefficients": [
+    0.7209027029803163,
+    0.7872075235207263
+   ],
+   "time_step": 0.02,
+   "spacing": 140,
+   "decay_rate": 0.35745494394439714,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 99,
+   "bodies": 1,
+   "reading": "electrical",
+   "layout": "1 loop, e.m.f. in loop 1; own: C1 R1",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.8790383910922515
+   ],
+   "coefficients": [
+    0.8440990206069429,
+    0.5496637426366362
+   ],
+   "time_step": 0.02,
+   "spacing": 159,
+   "decay_rate": 0.31462205150584094,
+   "nodes": 7,
+   "true_edges": 6,
+   "candidates": {
+    "layered": 17,
+    "all": 24
+   }
+  },
+  {
+   "index": 1000,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 1; wall: k2 c1; coupling: k12 c12",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.2855166377779668,
+    1.4206664631212316
+   ],
+   "coefficients": [
+    1.1175499376103095,
+    1.0524628969636558,
+    0.5661930947482363,
+    0.6580736863150247
+   ],
+   "time_step": 0.02,
+   "spacing": 270,
+   "decay_rate": 0.18536723764188828,
+   "nodes": 13,
+   "true_edges": 15,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1001,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 2; own: C1 C2 R1 R2; shared: R12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.1969632200937819,
+    0.5993362632371708
+   ],
+   "coefficients": [
+    0.7844760526753091,
+    0.6199311447582627,
+    0.970464345565964,
+    0.7539976481953514,
+    0.9140301175467874
+   ],
+   "time_step": 0.02,
+   "spacing": 160,
+   "decay_rate": 0.3127647337174576,
+   "nodes": 14,
+   "true_edges": 15,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1002,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 2; wall: k1 c1 c2; coupling: k12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    0.5462650250554817,
+    0.5582056363557553
+   ],
+   "coefficients": [
+    0.8264332666644348,
+    0.9706951614226469,
+    0.5751282709773146,
+    0.35957054892841245
+   ],
+   "time_step": 0.02,
+   "spacing": 129,
+   "decay_rate": 0.3895458050648177,
+   "nodes": 13,
+   "true_edges": 13,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1003,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 2; own: C1 R1; shared: C12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.4632106989890703,
+    0.8654550774108162
+   ],
+   "coefficients": [
+    1.4652822305950106,
+    1.258539965512624,
+    0.3399971020291713
+   ],
+   "time_step": 0.02,
+   "spacing": 1043,
+   "decay_rate": 0.04794782500883843,
+   "nodes": 12,
+   "true_edges": 11,
+   "candidates": {
+    "layered": 51,
+    "all": 77
+   }
+  },
+  {
+   "index": 1004,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 1; wall: k1 k2 c2; coupling: c12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.9670436751509186,
+    1.7526409185958958
+   ],
+   "coefficients": [
+    1.7656411310103222,
+    1.3498117471592312,
+    0.5667054284443536,
+    0.2211062395694973
+   ],
+   "time_step": 0.02,
+   "spacing": 217,
+   "decay_rate": 0.2312873919297564,
+   "nodes": 13,
+   "true_edges": 13,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1005,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 2; own: C1 R1; shared: C12 R12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.8836089257356932,
+    1.0112860041545197
+   ],
+   "coefficients": [
+    1.5427853317891729,
+    0.5795703580526013,
+    0.27029893697463764,
+    0.5138459060867239
+   ],
+   "time_step": 0.02,
+   "spacing": 575,
+   "decay_rate": 0.08704284048674947,
+   "nodes": 13,
+   "true_edges": 15,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1006,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 1; wall: k1 k2 c2; coupling: k12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.3884270273114065,
+    1.6808995650689
+   ],
+   "coefficients": [
+    0.74709716838406,
+    1.8347131968447568,
+    1.765941982028218,
+    0.5419865258636279
+   ],
+   "time_step": 0.02,
+   "spacing": 696,
+   "decay_rate": 0.07191184437900541,
+   "nodes": 13,
+   "true_edges": 13,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1007,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 2; own: C1 R1; shared: C12 R12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.0029478990034095,
+    1.6704029234617899
+   ],
+   "coefficients": [
+    0.6987377832687237,
+    0.6591263183249171,
+    0.3108609006617158,
+    0.3363964348386205
+   ],
+   "time_step": 0.02,
+   "spacing": 1219,
+   "decay_rate": 0.04102274978386869,
+   "nodes": 13,
+   "true_edges": 15,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1008,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 1; wall: k2 c1 c2; coupling: k12",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.6000199569411002,
+    1.4956926251397056
+   ],
+   "coefficients": [
+    0.7525383291870155,
+    1.1437689130175763,
+    0.754952463689952,
+    0.2260746864616249
+   ],
+   "time_step": 0.02,
+   "spacing": 487,
+   "decay_rate": 0.10267167586958072,
+   "nodes": 13,
+   "true_edges": 13,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1009,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 1; own: C2 R1 R2; shared: C12 R12",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.7176117586733575,
+    0.6105653751599444
+   ],
+   "coefficients": [
+    1.1820514524036623,
+    1.643564904807567,
+    0.6730856830784077,
+    0.7612425244137407,
+    0.3652116778450563
+   ],
+   "time_step": 0.02,
+   "spacing": 183,
+   "decay_rate": 0.27344873223937244,
+   "nodes": 14,
+   "true_edges": 17,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1010,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 2; wall: k1 c1 c2; coupling: k12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.7558123764780424,
+    1.5745150853654941
+   ],
+   "coefficients": [
+    1.4452786708293732,
+    1.2342289567825393,
+    0.9412594397381183,
+    0.292535854535346
+   ],
+   "time_step": 0.02,
+   "spacing": 349,
+   "decay_rate": 0.14362568557610855,
+   "nodes": 13,
+   "true_edges": 13,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1011,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 1; own: C1 C2; shared: C12 R12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0,
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.8659777376745156,
+    1.6897196889000612
+   ],
+   "coefficients": [
+    1.6423623311538775,
+    0.5937128526712726,
+    0.5819350283251102,
+    0.878365565422
+   ],
+   "time_step": 0.02,
+   "spacing": 529,
+   "decay_rate": 0.09468598251767092,
+   "nodes": 13,
+   "true_edges": 15,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1012,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 1; wall: k1 k2 c1 c2; coupling: c12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.5823692942999539,
+    0.7364149307183693
+   ],
+   "coefficients": [
+    0.7914098225913324,
+    1.4255269379693203,
+    0.459847960029363,
+    0.5843873129874178,
+    0.9144103104750531
+   ],
+   "time_step": 0.02,
+   "spacing": 95,
+   "decay_rate": 0.5263323992268253,
+   "nodes": 14,
+   "true_edges": 15,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1013,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 2; own: C1 R2; shared: C12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.5425567307949763,
+    0.6965161261596908
+   ],
+   "coefficients": [
+    0.5407683803567298,
+    0.693609693884396,
+    0.27692689774800855
+   ],
+   "time_step": 0.02,
+   "spacing": 572,
+   "decay_rate": 0.08751477265090744,
+   "nodes": 12,
+   "true_edges": 11,
+   "candidates": {
+    "layered": 51,
+    "all": 77
+   }
+  },
+  {
+   "index": 1014,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 1; wall: k2 c2; coupling: k12 c12",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.3177235881081928,
+    0.7236883232889709
+   ],
+   "coefficients": [
+    1.22212368193976,
+    0.7893968192179694,
+    0.39674824285543464,
+    0.5619910737503904
+   ],
+   "time_step": 0.02,
+   "spacing": 548,
+   "decay_rate": 0.09137155546695021,
+   "nodes": 13,
+   "true_edges": 15,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1015,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 2; own: C2 R1 R2; shared: C12 R12",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.034002639550517,
+    1.5065589436294595
+   ],
+   "coefficients": [
+    0.7154191257385556,
+    0.8868142434722416,
+    0.25096301250263736,
+    0.37891122357451956,
+    0.3558717538929641
+   ],
+   "time_step": 0.02,
+   "spacing": 355,
+   "decay_rate": 0.14112950192012608,
+   "nodes": 14,
+   "true_edges": 17,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1016,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 1; wall: k2; coupling: k12 c12",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0,
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.9660722796137624,
+    1.0808048629949152
+   ],
+   "coefficients": [
+    0.8007332813010323,
+    0.9911389765006382,
+    0.778907523574424
+   ],
+   "time_step": 0.02,
+   "spacing": 1225,
+   "decay_rate": 0.04084869232232902,
+   "nodes": 12,
+   "true_edges": 13,
+   "candidates": {
+    "layered": 51,
+    "all": 77
+   }
+  },
+  {
+   "index": 1017,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 1; own: C1 R2; shared: C12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.0946795266804052,
+    1.3686328408651478
+   ],
+   "coefficients": [
+    0.5520193212841431,
+    0.8156441281777224,
+    0.28117487749734976
+   ],
+   "time_step": 0.02,
+   "spacing": 1761,
+   "decay_rate": 0.028405741097090313,
+   "nodes": 12,
+   "true_edges": 11,
+   "candidates": {
+    "layered": 51,
+    "all": 77
+   }
+  },
+  {
+   "index": 1018,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 2; wall: k1 k2; coupling: c12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0,
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.922716720934355,
+    1.492149910798767
+   ],
+   "coefficients": [
+    0.8439015989127587,
+    1.0991542233909855,
+    0.4550459280881398
+   ],
+   "time_step": 0.02,
+   "spacing": 1197,
+   "decay_rate": 0.04179224251410528,
+   "nodes": 12,
+   "true_edges": 11,
+   "candidates": {
+    "layered": 51,
+    "all": 77
+   }
+  },
+  {
+   "index": 1019,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 2; own: C1 C2 R1 R2; shared: C12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.3379718830452652,
+    1.3009679844130366
+   ],
+   "coefficients": [
+    0.5681124380287584,
+    0.8370264174979269,
+    0.7070312992990975,
+    0.528102124708949,
+    0.5166641143816116
+   ],
+   "time_step": 0.02,
+   "spacing": 252,
+   "decay_rate": 0.19868287579345115,
+   "nodes": 14,
+   "true_edges": 15,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1020,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 2; wall: k1 c1 c2; coupling: k12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.622195410721032,
+    1.7787223173047417
+   ],
+   "coefficients": [
+    0.8972343025315445,
+    1.1766042400795707,
+    0.839337311522721,
+    0.39966881123581954
+   ],
+   "time_step": 0.02,
+   "spacing": 317,
+   "decay_rate": 0.15804421955970668,
+   "nodes": 13,
+   "true_edges": 13,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1021,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 2; own: C1 C2 R1; shared: C12 R12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.8866802044406044,
+    1.5493959352181483
+   ],
+   "coefficients": [
+    0.5074060971097953,
+    0.8495403946375392,
+    1.0665159756622382,
+    0.46423670335399764,
+    0.22440283461768828
+   ],
+   "time_step": 0.02,
+   "spacing": 519,
+   "decay_rate": 0.09640344176248278,
+   "nodes": 14,
+   "true_edges": 17,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1022,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 2; wall: k1 k2 c1; coupling: c12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.6106723270550445,
+    0.7237009245587074
+   ],
+   "coefficients": [
+    1.153910682769093,
+    1.047677095586594,
+    0.47106521567130993,
+    0.6366415168331333
+   ],
+   "time_step": 0.02,
+   "spacing": 330,
+   "decay_rate": 0.15193219246777626,
+   "nodes": 13,
+   "true_edges": 13,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1023,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 2; own: C1 R1 R2; shared: C12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.7139552837802172,
+    1.8769287129406873
+   ],
+   "coefficients": [
+    0.7132493031681318,
+    1.6717694706973258,
+    0.9908452182398382,
+    0.8831941197193056
+   ],
+   "time_step": 0.02,
+   "spacing": 195,
+   "decay_rate": 0.2568620756431034,
+   "nodes": 13,
+   "true_edges": 13,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1024,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 2; wall: k1 c2; coupling: k12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    0.6006707712964472,
+    0.7208415333965197
+   ],
+   "coefficients": [
+    1.1929820568463825,
+    0.7286179233754703,
+    0.7404490104188834
+   ],
+   "time_step": 0.02,
+   "spacing": 843,
+   "decay_rate": 0.059328682909405364,
+   "nodes": 12,
+   "true_edges": 11,
+   "candidates": {
+    "layered": 51,
+    "all": 77
+   }
+  },
+  {
+   "index": 1025,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 2; own: C1 C2 R1 R2; shared: C12 R12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.9073621277736401,
+    1.4385985045320968
+   ],
+   "coefficients": [
+    0.7828331004594749,
+    0.71719875556432,
+    0.7275602858911501,
+    0.5372292786531859,
+    0.8069006063014726,
+    0.5337375537201092
+   ],
+   "time_step": 0.02,
+   "spacing": 314,
+   "decay_rate": 0.15959805031451052,
+   "nodes": 15,
+   "true_edges": 19,
+   "candidates": {
+    "layered": 78,
+    "all": 140
+   }
+  },
+  {
+   "index": 1026,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 2; wall: k1 c2; coupling: k12 c12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    0.9649153146962197,
+    1.7371135485599143
+   ],
+   "coefficients": [
+    1.126103350408668,
+    1.473681132290791,
+    0.83989221490173,
+    0.803132637255869
+   ],
+   "time_step": 0.02,
+   "spacing": 220,
+   "decay_rate": 0.22777206688663307,
+   "nodes": 13,
+   "true_edges": 15,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1027,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 1; own: C1 C2 R2; shared: R12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.526212623717857,
+    1.499092174796707
+   ],
+   "coefficients": [
+    1.4559174134175366,
+    0.5705521771040891,
+    0.6809367997318262,
+    0.731425458616863
+   ],
+   "time_step": 0.02,
+   "spacing": 103,
+   "decay_rate": 0.48585694785390615,
+   "nodes": 13,
+   "true_edges": 13,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1028,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 2; wall: k1; coupling: k12 c12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     0,
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    0.8202940028576207,
+    0.7088760090493705
+   ],
+   "coefficients": [
+    1.234832630613289,
+    0.7464786402558644,
+    0.32162741606630063
+   ],
+   "time_step": 0.02,
+   "spacing": 1085,
+   "decay_rate": 0.04609557219040386,
+   "nodes": 12,
+   "true_edges": 13,
+   "candidates": {
+    "layered": 51,
+    "all": 77
+   }
+  },
+  {
+   "index": 1029,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 2; own: C1 R1 R2; shared: C12 R12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.2756393348449702,
+    1.823580566871746
+   ],
+   "coefficients": [
+    0.6200766871708802,
+    0.8391692791026749,
+    0.7603192824721284,
+    0.7972079799846816,
+    0.9375509230771274
+   ],
+   "time_step": 0.02,
+   "spacing": 170,
+   "decay_rate": 0.29456288390975943,
+   "nodes": 14,
+   "true_edges": 17,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1030,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 2; wall: k1 k2 c1; coupling: k12 c12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.4501631120934575,
+    1.8279092824290326
+   ],
+   "coefficients": [
+    1.6858281779067792,
+    1.3851203660707092,
+    1.2812664169999388,
+    0.8894980709425642,
+    0.3798152066932966
+   ],
+   "time_step": 0.02,
+   "spacing": 502,
+   "decay_rate": 0.09977628622814802,
+   "nodes": 14,
+   "true_edges": 17,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1031,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 1; own: C2 R1; shared: C12 R12",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.879273088788185,
+    1.1220004331145628
+   ],
+   "coefficients": [
+    1.2628261596785988,
+    0.6438719320101016,
+    0.7735120217139462,
+    0.41452471259708246
+   ],
+   "time_step": 0.02,
+   "spacing": 180,
+   "decay_rate": 0.2792178038352295,
+   "nodes": 13,
+   "true_edges": 15,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1032,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 1; wall: k1 k2 c1 c2; coupling: k12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.617206491959719,
+    1.9272160635783773
+   ],
+   "coefficients": [
+    1.3186615179413803,
+    0.8600333429453495,
+    0.8204743587373111,
+    0.5502337151205903,
+    0.4596024181905189
+   ],
+   "time_step": 0.02,
+   "spacing": 373,
+   "decay_rate": 0.13411470813029402,
+   "nodes": 14,
+   "true_edges": 15,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1033,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 1; own: C1 R2; shared: C12 R12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.000911135194625,
+    1.6440224473119545
+   ],
+   "coefficients": [
+    0.7989170278191309,
+    0.7444203867941709,
+    0.6436775074454938,
+    0.23965352979055554
+   ],
+   "time_step": 0.02,
+   "spacing": 518,
+   "decay_rate": 0.0966943587230661,
+   "nodes": 13,
+   "true_edges": 15,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1034,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 2; wall: k2 c2; coupling: k12",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.7093626195150267,
+    1.841166606147019
+   ],
+   "coefficients": [
+    0.8361662010297399,
+    1.0064556896253842,
+    0.9638439893611458
+   ],
+   "time_step": 0.02,
+   "spacing": 707,
+   "decay_rate": 0.07074097337887036,
+   "nodes": 12,
+   "true_edges": 11,
+   "candidates": {
+    "layered": 51,
+    "all": 77
+   }
+  },
+  {
+   "index": 1035,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 2; own: C1 C2 R1 R2; shared: R12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    0.7646946499041328,
+    1.700640920438552
+   ],
+   "coefficients": [
+    1.16943832470792,
+    1.207295175181325,
+    0.9085211210680556,
+    0.4004173207098449,
+    0.7957848073976012
+   ],
+   "time_step": 0.02,
+   "spacing": 152,
+   "decay_rate": 0.3298605940899115,
+   "nodes": 14,
+   "true_edges": 15,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1036,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 1; wall: k1 k2 c2; coupling: c12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.6080605325372463,
+    1.2049282899025313
+   ],
+   "coefficients": [
+    1.311432474933356,
+    1.8866574418993474,
+    0.9691843193773985,
+    0.8775864639132893
+   ],
+   "time_step": 0.02,
+   "spacing": 221,
+   "decay_rate": 0.22667468481021294,
+   "nodes": 13,
+   "true_edges": 13,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1037,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 1; own: C2 R1; shared: C12",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.3475941871648107,
+    1.7311100698528932
+   ],
+   "coefficients": [
+    0.7792611954454144,
+    0.6814958266723083,
+    0.5492675365309386
+   ],
+   "time_step": 0.02,
+   "spacing": 699,
+   "decay_rate": 0.07160575340573304,
+   "nodes": 12,
+   "true_edges": 11,
+   "candidates": {
+    "layered": 51,
+    "all": 77
+   }
+  },
+  {
+   "index": 1038,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 2; wall: k2 c1; coupling: k12",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    0.622014766789861,
+    1.3204601563357015
+   ],
+   "coefficients": [
+    1.799013335625645,
+    1.2106122943742554,
+    0.6854649815601319
+   ],
+   "time_step": 0.02,
+   "spacing": 198,
+   "decay_rate": 0.25273883623359034,
+   "nodes": 12,
+   "true_edges": 11,
+   "candidates": {
+    "layered": 51,
+    "all": 77
+   }
+  },
+  {
+   "index": 1039,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 1; own: C2 R1; shared: C12",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.5626475437350916,
+    0.8739909427395387
+   ],
+   "coefficients": [
+    0.532430662150889,
+    1.357537287697296,
+    0.41123361944452697
+   ],
+   "time_step": 0.02,
+   "spacing": 900,
+   "decay_rate": 0.05560483045377207,
+   "nodes": 12,
+   "true_edges": 11,
+   "candidates": {
+    "layered": 51,
+    "all": 77
+   }
+  },
+  {
+   "index": 1040,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 2; wall: k1 c1 c2; coupling: k12 c12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    0.811212052520748,
+    0.9104507043197276
+   ],
+   "coefficients": [
+    1.3558810667634196,
+    0.5494549743749382,
+    0.756073087256615,
+    0.8537880324055886,
+    0.4909645207823462
+   ],
+   "time_step": 0.02,
+   "spacing": 75,
+   "decay_rate": 0.6688141202597148,
+   "nodes": 14,
+   "true_edges": 17,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1041,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 2; own: C2 R1; shared: C12",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    0.9015069991523816,
+    0.6958639239159661
+   ],
+   "coefficients": [
+    1.0130783877422018,
+    0.6512668495879247,
+    0.40335059699198483
+   ],
+   "time_step": 0.02,
+   "spacing": 830,
+   "decay_rate": 0.06025773509255294,
+   "nodes": 12,
+   "true_edges": 11,
+   "candidates": {
+    "layered": 51,
+    "all": 77
+   }
+  },
+  {
+   "index": 1042,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 1; wall: k1 k2 c2; coupling: k12 c12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.1587873034785396,
+    1.7148109759299206
+   ],
+   "coefficients": [
+    0.6937682656761668,
+    1.1933306696931685,
+    0.9144522185177905,
+    0.5003956458442124,
+    0.3302271189147895
+   ],
+   "time_step": 0.02,
+   "spacing": 848,
+   "decay_rate": 0.059028558535259165,
+   "nodes": 14,
+   "true_edges": 17,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1043,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 2; own: C1 C2 R1; shared: C12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.0433093330695469,
+    1.880595736811639
+   ],
+   "coefficients": [
+    1.3694652565404308,
+    1.2324722766146932,
+    0.7425439738925417,
+    0.996629942283402
+   ],
+   "time_step": 0.02,
+   "spacing": 577,
+   "decay_rate": 0.0867725257524703,
+   "nodes": 13,
+   "true_edges": 13,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1044,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 2; wall: k1 c1 c2; coupling: k12 c12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.88593697931542,
+    0.6291993675567049
+   ],
+   "coefficients": [
+    1.7536716289946528,
+    1.973271186929507,
+    0.361722689086291,
+    0.2041921279344071,
+    0.41918968395579176
+   ],
+   "time_step": 0.02,
+   "spacing": 272,
+   "decay_rate": 0.184063263838519,
+   "nodes": 14,
+   "true_edges": 17,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1045,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 1; own: C1 R1 R2; shared: C12 R12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.3570209814234482,
+    0.8777614361608717
+   ],
+   "coefficients": [
+    0.5073633504771617,
+    0.8264935203167392,
+    0.9217447713262567,
+    0.559831297386766,
+    0.670225609550443
+   ],
+   "time_step": 0.02,
+   "spacing": 131,
+   "decay_rate": 0.38192697048262597,
+   "nodes": 14,
+   "true_edges": 17,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1046,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 1; wall: k1 k2 c2; coupling: k12 c12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.862504929298995,
+    1.6196650667893524
+   ],
+   "coefficients": [
+    1.8733252783977434,
+    1.0468439716374847,
+    0.7164697014583816,
+    0.5479951472022081,
+    0.388969000598298
+   ],
+   "time_step": 0.02,
+   "spacing": 523,
+   "decay_rate": 0.09570474167036595,
+   "nodes": 14,
+   "true_edges": 17,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1047,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 1; own: C1 R1; shared: C12 R12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.9145237574462024,
+    1.5634702912583742
+   ],
+   "coefficients": [
+    0.8592962002493246,
+    1.6095674287689747,
+    0.4190969524608035,
+    0.6040313751355185
+   ],
+   "time_step": 0.02,
+   "spacing": 958,
+   "decay_rate": 0.05223602663449385,
+   "nodes": 13,
+   "true_edges": 15,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1048,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 2; wall: k1 k2 c1 c2; coupling: c12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    0.5726756179742233,
+    1.0832645275554824
+   ],
+   "coefficients": [
+    1.8109721813500057,
+    0.9418985751607907,
+    0.612357232946409,
+    0.9597531565325337,
+    0.48196145417559094
+   ],
+   "time_step": 0.02,
+   "spacing": 110,
+   "decay_rate": 0.45597695564010526,
+   "nodes": 14,
+   "true_edges": 15,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1049,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 2; own: C2 R1 R2; shared: C12 R12",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.1972247090997175,
+    1.091356950703725
+   ],
+   "coefficients": [
+    0.5599936077686872,
+    0.5941653818805348,
+    0.6023793650912048,
+    0.9240100137513583,
+    0.5905234091593402
+   ],
+   "time_step": 0.02,
+   "spacing": 141,
+   "decay_rate": 0.35472774898646864,
+   "nodes": 14,
+   "true_edges": 17,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1050,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 2; wall: k1 c2; coupling: k12 c12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.9523408587519913,
+    1.9261658541406588
+   ],
+   "coefficients": [
+    1.8831229031697865,
+    1.2883086702073816,
+    0.6965018901883577,
+    0.7016003875770905
+   ],
+   "time_step": 0.02,
+   "spacing": 260,
+   "decay_rate": 0.19246594965980404,
+   "nodes": 13,
+   "true_edges": 15,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1051,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 2; own: C1 C2 R1 R2; shared: R12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    0.6128544845897677,
+    0.6450686244544002
+   ],
+   "coefficients": [
+    1.3598703174185884,
+    0.6755686851056194,
+    0.3234653333472357,
+    0.9199989917399399,
+    0.9459265951758387
+   ],
+   "time_step": 0.02,
+   "spacing": 144,
+   "decay_rate": 0.3474544618397756,
+   "nodes": 14,
+   "true_edges": 15,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1052,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 1; wall: k1 k2 c1 c2; coupling: k12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.088508056441255,
+    1.3682698840205085
+   ],
+   "coefficients": [
+    1.8938275759533951,
+    1.0767545420024502,
+    1.828170585821336,
+    0.6149095692228704,
+    0.7170899349186777
+   ],
+   "time_step": 0.02,
+   "spacing": 185,
+   "decay_rate": 0.27044192860766947,
+   "nodes": 14,
+   "true_edges": 15,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1053,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 2; own: C1 C2 R1; shared: R12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.6659930325928376,
+    1.1108753361332728
+   ],
+   "coefficients": [
+    0.7598258239878335,
+    0.6699941178968049,
+    0.8831991380489708,
+    0.6612120738555431
+   ],
+   "time_step": 0.02,
+   "spacing": 390,
+   "decay_rate": 0.12824674145040002,
+   "nodes": 13,
+   "true_edges": 13,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1054,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 2; wall: k1 k2 c1 c2; coupling: k12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.2647993886088131,
+    1.1905493195300385
+   ],
+   "coefficients": [
+    0.6787101575595753,
+    1.9539256203856321,
+    1.3553172937201987,
+    0.39197985743557856,
+    0.7539732545734139
+   ],
+   "time_step": 0.02,
+   "spacing": 227,
+   "decay_rate": 0.22105546694931288,
+   "nodes": 14,
+   "true_edges": 15,
+   "candidates": {
+    "layered": 69,
+    "all": 117
+   }
+  },
+  {
+   "index": 1055,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 2; own: C1 C2 R2; shared: C12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.2836661102245568,
+    0.8219595358582865
+   ],
+   "coefficients": [
+    0.575891161978611,
+    0.6308006499354071,
+    1.3829778157787687,
+    0.3944628975079499
+   ],
+   "time_step": 0.02,
+   "spacing": 1900,
+   "decay_rate": 0.026319994762537605,
+   "nodes": 13,
+   "true_edges": 13,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1056,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 2; wall: k1 c2; coupling: k12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.7553579182079615,
+    0.5175618410778313
+   ],
+   "coefficients": [
+    1.7154103491173494,
+    1.6862923540745745,
+    0.3698718524569151
+   ],
+   "time_step": 0.02,
+   "spacing": 420,
+   "decay_rate": 0.11914852983077923,
+   "nodes": 12,
+   "true_edges": 11,
+   "candidates": {
+    "layered": 51,
+    "all": 77
+   }
+  },
+  {
+   "index": 1057,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 1; own: C1 C2 R2; shared: C12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.9828315204364007,
+    1.3732868571553123
+   ],
+   "coefficients": [
+    1.8203153907511185,
+    0.6970941538695308,
+    0.5124199605891896,
+    0.3886085582123962
+   ],
+   "time_step": 0.02,
+   "spacing": 1284,
+   "decay_rate": 0.03895416832398,
+   "nodes": 13,
+   "true_edges": 13,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1058,
+   "bodies": 2,
+   "reading": "mechanical",
+   "layout": "2 bodies, drive on body 1; wall: k1 k2 c2; coupling: c12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.7834339317723278,
+    0.6764765638225455
+   ],
+   "coefficients": [
+    1.021245900635991,
+    0.8952162320394947,
+    0.7035499549024422,
+    0.8192397054801737
+   ],
+   "time_step": 0.02,
+   "spacing": 442,
+   "decay_rate": 0.11325729028417565,
+   "nodes": 13,
+   "true_edges": 13,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 1059,
+   "bodies": 2,
+   "reading": "electrical",
+   "layout": "2 loops, e.m.f. in loop 2; own: C1 R1 R2; shared: C12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.694528831531192,
+    0.6843308095500886
+   ],
+   "coefficients": [
+    1.0080051517902622,
+    0.645468828477849,
+    0.3779422884091297,
+    0.9386635764073423
+   ],
+   "time_step": 0.02,
+   "spacing": 196,
+   "decay_rate": 0.25619254386332263,
+   "nodes": 13,
+   "true_edges": 13,
+   "candidates": {
+    "layered": 60,
+    "all": 96
+   }
+  },
+  {
+   "index": 2000,
+   "bodies": 3,
+   "reading": "mechanical",
+   "layout": "3 bodies, drive on body 1; wall: k3 c3; coupling: k12 k23 c12 c23",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1,
+     2
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.4868371119399346,
+    1.597419297251748,
+    1.8007965451025452
+   ],
+   "coefficients": [
+    1.0714552334384895,
+    1.748373015973459,
+    1.3226558716407346,
+    0.6704503072781183,
+    0.4863043182926827,
+    0.43275052180790097
+   ],
+   "time_step": 0.02,
+   "spacing": 1590,
+   "decay_rate": 0.03146282763219769,
+   "nodes": 19,
+   "true_edges": 24,
+   "candidates": {
+    "layered": 129,
+    "all": 216
+   }
+  },
+  {
+   "index": 2001,
+   "bodies": 3,
+   "reading": "electrical",
+   "layout": "3 loops, e.m.f. in loop 3; own: C1 C2 C3 R3; shared: C12 C23 R12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 2,
+   "masses": [
+    0.6377291361807342,
+    1.7731250760751145,
+    1.2716492345006114
+   ],
+   "coefficients": [
+    1.9888152040805582,
+    1.340283459478593,
+    0.8758674735435653,
+    0.6988407563480348,
+    0.9562156922358898,
+    0.7495027408321749,
+    0.6869740196035923
+   ],
+   "time_step": 0.02,
+   "spacing": 362,
+   "decay_rate": 0.13812766764692988,
+   "nodes": 20,
+   "true_edges": 24,
+   "candidates": {
+    "layered": 142,
+    "all": 247
+   }
+  },
+  {
+   "index": 2002,
+   "bodies": 3,
+   "reading": "mechanical",
+   "layout": "3 bodies, drive on body 3; wall: k1 k2 c1 c2; coupling: k12 k23 c12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 2,
+   "masses": [
+    0.8346658534663423,
+    1.5416848194911352,
+    0.6658662043212065
+   ],
+   "coefficients": [
+    1.550850039641321,
+    0.9511708934950791,
+    0.7511706137686425,
+    1.7763331752686715,
+    0.8978583581966697,
+    0.9832850349132536,
+    0.3909594187902945
+   ],
+   "time_step": 0.02,
+   "spacing": 446,
+   "decay_rate": 0.11227680541080194,
+   "nodes": 20,
+   "true_edges": 24,
+   "candidates": {
+    "layered": 142,
+    "all": 247
+   }
+  },
+  {
+   "index": 2003,
+   "bodies": 3,
+   "reading": "electrical",
+   "layout": "3 loops, e.m.f. in loop 3; own: C2 C3 R3; shared: C12 C23 R12 R23",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1,
+     2
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 2,
+   "masses": [
+    1.9786231737291298,
+    1.9662033797112601,
+    1.568636944871022
+   ],
+   "coefficients": [
+    0.8102449680639962,
+    0.9153710706327716,
+    0.6058234888581061,
+    0.6487493888274002,
+    0.769852359986432,
+    0.7477840206126815,
+    0.7301626100484218
+   ],
+   "time_step": 0.02,
+   "spacing": 954,
+   "decay_rate": 0.052429465726567925,
+   "nodes": 20,
+   "true_edges": 26,
+   "candidates": {
+    "layered": 142,
+    "all": 247
+   }
+  },
+  {
+   "index": 2004,
+   "bodies": 3,
+   "reading": "mechanical",
+   "layout": "3 bodies, drive on body 3; wall: k3 c2 c3; coupling: k12 k23",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     1
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 2,
+   "masses": [
+    1.071239060922488,
+    0.8863145236135969,
+    1.3167108136544
+   ],
+   "coefficients": [
+    0.6822879865308061,
+    1.010747088168895,
+    1.9334135252058693,
+    0.8118104575825147,
+    0.8008217134765971
+   ],
+   "time_step": 0.02,
+   "spacing": 376,
+   "decay_rate": 0.13315566654187458,
+   "nodes": 18,
+   "true_edges": 18,
+   "candidates": {
+    "layered": 116,
+    "all": 187
+   }
+  },
+  {
+   "index": 2005,
+   "bodies": 3,
+   "reading": "electrical",
+   "layout": "3 loops, e.m.f. in loop 3; own: C1 C2 C3 R3; shared: C23 R12 R23",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1,
+     2
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 2,
+   "masses": [
+    1.732827259373037,
+    1.4949569071422917,
+    0.7840322698801754
+   ],
+   "coefficients": [
+    1.0592434210459085,
+    0.7290444216943964,
+    0.7284160084627397,
+    0.9921712315692632,
+    0.5030911436625315,
+    0.6495431788051356,
+    0.40822701748653334
+   ],
+   "time_step": 0.02,
+   "spacing": 1524,
+   "decay_rate": 0.032814141799868794,
+   "nodes": 20,
+   "true_edges": 24,
+   "candidates": {
+    "layered": 142,
+    "all": 247
+   }
+  },
+  {
+   "index": 2006,
+   "bodies": 3,
+   "reading": "mechanical",
+   "layout": "3 bodies, drive on body 2; wall: k2 c1 c3; coupling: k12 k23 c12 c23",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1,
+     2
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    0.852150598766736,
+    1.618315528399764,
+    0.9195152665926208
+   ],
+   "coefficients": [
+    1.9628307120652486,
+    1.3253025402145777,
+    1.8034883716425183,
+    0.5901309902732853,
+    0.453014056311989,
+    0.9356669011325038,
+    0.8602097909092039
+   ],
+   "time_step": 0.02,
+   "spacing": 180,
+   "decay_rate": 0.2778115682449111,
+   "nodes": 20,
+   "true_edges": 26,
+   "candidates": {
+    "layered": 142,
+    "all": 247
+   }
+  },
+  {
+   "index": 2007,
+   "bodies": 3,
+   "reading": "electrical",
+   "layout": "3 loops, e.m.f. in loop 1; own: C1 C2 R2 R3; shared: C12 C23 R12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.6222668083510903,
+    0.9867009623838766,
+    1.590619309914099
+   ],
+   "coefficients": [
+    0.9495604730033562,
+    1.6359866732035018,
+    0.5483564844160029,
+    1.22546469492763,
+    0.3986034935325579,
+    0.7317233640805418,
+    0.6810740142770692
+   ],
+   "time_step": 0.02,
+   "spacing": 255,
+   "decay_rate": 0.19608627066984588,
+   "nodes": 20,
+   "true_edges": 24,
+   "candidates": {
+    "layered": 142,
+    "all": 247
+   }
+  },
+  {
+   "index": 2008,
+   "bodies": 3,
+   "reading": "mechanical",
+   "layout": "3 bodies, drive on body 1; wall: k1 k2 k3 c1; coupling: k23 c12 c23",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1,
+     2
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.3081855206030606,
+    0.6639644324010029,
+    1.0338548300011434
+   ],
+   "coefficients": [
+    1.6733024716140057,
+    1.8419901176585647,
+    0.6761854012118339,
+    1.831804533078877,
+    0.3168690833900761,
+    0.44797990344610233,
+    0.7203544875310207
+   ],
+   "time_step": 0.02,
+   "spacing": 676,
+   "decay_rate": 0.07397492565327728,
+   "nodes": 20,
+   "true_edges": 24,
+   "candidates": {
+    "layered": 142,
+    "all": 247
+   }
+  },
+  {
+   "index": 2009,
+   "bodies": 3,
+   "reading": "electrical",
+   "layout": "3 loops, e.m.f. in loop 2; own: C3 R1 R3; shared: C12 C23 R12 R23",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1,
+     2
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    0.9948362800316195,
+    0.8933820521773763,
+    0.7514808794938648
+   ],
+   "coefficients": [
+    0.7280566617669009,
+    0.5905361836262509,
+    0.6606716383138578,
+    0.790059156887188,
+    0.9801741690446044,
+    0.3787187138523816,
+    0.7040855425847323
+   ],
+   "time_step": 0.02,
+   "spacing": 121,
+   "decay_rate": 0.41556168397571136,
+   "nodes": 20,
+   "true_edges": 26,
+   "candidates": {
+    "layered": 142,
+    "all": 247
+   }
+  },
+  {
+   "index": 2010,
+   "bodies": 3,
+   "reading": "mechanical",
+   "layout": "3 bodies, drive on body 2; wall: k1 k3 c2; coupling: k12 k23 c12 c23",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ],
+    [
+     "damper",
+     1,
+     2
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.7347105565414849,
+    1.740149956778971,
+    0.9452934095231497
+   ],
+   "coefficients": [
+    1.7402964473545797,
+    1.621982419408862,
+    1.956618946798794,
+    0.5060543257826939,
+    0.8890824465886332,
+    0.890433490257631,
+    0.6183789493676513
+   ],
+   "time_step": 0.02,
+   "spacing": 306,
+   "decay_rate": 0.1635545168211489,
+   "nodes": 20,
+   "true_edges": 26,
+   "candidates": {
+    "layered": 142,
+    "all": 247
+   }
+  },
+  {
+   "index": 2011,
+   "bodies": 3,
+   "reading": "electrical",
+   "layout": "3 loops, e.m.f. in loop 3; own: C1 R2 R3; shared: C12 C23 R12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 2,
+   "masses": [
+    0.9588281364833084,
+    0.6189236998104366,
+    1.3018036189831803
+   ],
+   "coefficients": [
+    0.69014922322269,
+    0.749970010130436,
+    0.7084757316171101,
+    0.41346447403623526,
+    0.32806067611440404,
+    0.4544264501587705
+   ],
+   "time_step": 0.02,
+   "spacing": 492,
+   "decay_rate": 0.10176845263869848,
+   "nodes": 19,
+   "true_edges": 22,
+   "candidates": {
+    "layered": 129,
+    "all": 216
+   }
+  },
+  {
+   "index": 2012,
+   "bodies": 3,
+   "reading": "mechanical",
+   "layout": "3 bodies, drive on body 2; wall: k1 c1; coupling: k12 k23 c12 c23",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1,
+     2
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.6511215839734688,
+    1.5727278731244736,
+    0.7778918658286069
+   ],
+   "coefficients": [
+    0.6103684436274259,
+    1.4078677983423746,
+    1.8526845332936768,
+    0.37515351358603727,
+    0.9905928368104076,
+    0.6489815932691636
+   ],
+   "time_step": 0.02,
+   "spacing": 1238,
+   "decay_rate": 0.04040549290165724,
+   "nodes": 19,
+   "true_edges": 24,
+   "candidates": {
+    "layered": 129,
+    "all": 216
+   }
+  },
+  {
+   "index": 2013,
+   "bodies": 3,
+   "reading": "electrical",
+   "layout": "3 loops, e.m.f. in loop 2; own: C1 C3 R1 R2; shared: C12 C23 R12 R23",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ],
+    [
+     "damper",
+     1,
+     2
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    0.6829606022032628,
+    1.3274839371913465,
+    1.4782155662782142
+   ],
+   "coefficients": [
+    1.2794913956586387,
+    0.526122662204396,
+    0.7188071485398121,
+    1.4959536413526877,
+    0.700332365210738,
+    0.4155368947273894,
+    0.41770124697332583,
+    0.8539730645922368
+   ],
+   "time_step": 0.02,
+   "spacing": 205,
+   "decay_rate": 0.2442131485708536,
+   "nodes": 21,
+   "true_edges": 28,
+   "candidates": {
+    "layered": 155,
+    "all": 280
+   }
+  },
+  {
+   "index": 2014,
+   "bodies": 3,
+   "reading": "mechanical",
+   "layout": "3 bodies, drive on body 1; wall: k2 k3 c2 c3; coupling: k12 k23 c23",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     1
+    ],
+    [
+     "damper",
+     1,
+     2
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.4395877581952887,
+    1.715506341402195,
+    1.2905160705589156
+   ],
+   "coefficients": [
+    1.5152466956029542,
+    1.8564601422242308,
+    1.220696129546209,
+    1.9619232316995374,
+    0.5838371580060887,
+    0.7118316877040409,
+    0.44733770646455656
+   ],
+   "time_step": 0.02,
+   "spacing": 909,
+   "decay_rate": 0.05505958707426934,
+   "nodes": 20,
+   "true_edges": 24,
+   "candidates": {
+    "layered": 142,
+    "all": 247
+   }
+  },
+  {
+   "index": 2015,
+   "bodies": 3,
+   "reading": "electrical",
+   "layout": "3 loops, e.m.f. in loop 1; own: C1 C3 R2 R3; shared: C12 R23",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     1
+    ],
+    [
+     "damper",
+     1,
+     2
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    1.7965533184508953,
+    1.526448537780803,
+    1.0364275537255523
+   ],
+   "coefficients": [
+    0.6768665984007043,
+    0.5236382137669334,
+    1.28975329204317,
+    0.7010827050775413,
+    0.7098256507152976,
+    0.9830590052916012
+   ],
+   "time_step": 0.02,
+   "spacing": 726,
+   "decay_rate": 0.06896270789895421,
+   "nodes": 19,
+   "true_edges": 20,
+   "candidates": {
+    "layered": 129,
+    "all": 216
+   }
+  },
+  {
+   "index": 2016,
+   "bodies": 3,
+   "reading": "mechanical",
+   "layout": "3 bodies, drive on body 3; wall: k1 k2 c2; coupling: k12 k23 c12",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ]
+   ],
+   "driven": 2,
+   "masses": [
+    0.5490498181946115,
+    0.8046730680965768,
+    0.8312510096525217
+   ],
+   "coefficients": [
+    0.888792959876356,
+    1.1729758472092888,
+    1.0821563644203387,
+    1.8400700627281397,
+    0.5788405445988178,
+    0.5295972910579317
+   ],
+   "time_step": 0.02,
+   "spacing": 493,
+   "decay_rate": 0.1015629411996182,
+   "nodes": 19,
+   "true_edges": 22,
+   "candidates": {
+    "layered": 129,
+    "all": 216
+   }
+  },
+  {
+   "index": 2017,
+   "bodies": 3,
+   "reading": "electrical",
+   "layout": "3 loops, e.m.f. in loop 1; own: C3 R3; shared: C12 C23 R12",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.8395128919713657,
+    0.8836888303900258,
+    0.8066302757415458
+   ],
+   "coefficients": [
+    0.5555342565231218,
+    1.4137122417053887,
+    1.294538974797931,
+    0.30808469265058475,
+    0.3195282304057361
+   ],
+   "time_step": 0.02,
+   "spacing": 1444,
+   "decay_rate": 0.03464627347065026,
+   "nodes": 18,
+   "true_edges": 20,
+   "candidates": {
+    "layered": 116,
+    "all": 187
+   }
+  },
+  {
+   "index": 2018,
+   "bodies": 3,
+   "reading": "mechanical",
+   "layout": "3 bodies, drive on body 3; wall: k1 k3 c2 c3; coupling: k12 k23",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     1
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 2,
+   "masses": [
+    1.8273527100663989,
+    1.9397470964848291,
+    1.9654590879021459
+   ],
+   "coefficients": [
+    1.9566144052220542,
+    1.5031754658597611,
+    1.5248049735237421,
+    1.5060239691968758,
+    0.755250533855858,
+    0.5785205836105757
+   ],
+   "time_step": 0.02,
+   "spacing": 633,
+   "decay_rate": 0.07909198120099967,
+   "nodes": 19,
+   "true_edges": 20,
+   "candidates": {
+    "layered": 129,
+    "all": 216
+   }
+  },
+  {
+   "index": 2019,
+   "bodies": 3,
+   "reading": "electrical",
+   "layout": "3 loops, e.m.f. in loop 2; own: C1 C3 R1 R3; shared: C12 C23 R23",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     1,
+     2
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.2660219886432158,
+    0.812612758597971,
+    1.225259877725092
+   ],
+   "coefficients": [
+    0.7173947861117651,
+    0.6067184930533799,
+    1.5051434403447415,
+    0.5651488481902203,
+    0.9861223148579341,
+    0.5297324482469583,
+    0.4835737374137897
+   ],
+   "time_step": 0.02,
+   "spacing": 262,
+   "decay_rate": 0.19124915147854998,
+   "nodes": 20,
+   "true_edges": 24,
+   "candidates": {
+    "layered": 142,
+    "all": 247
+   }
+  },
+  {
+   "index": 2020,
+   "bodies": 3,
+   "reading": "mechanical",
+   "layout": "3 bodies, drive on body 2; wall: k1 k2 k3 c1; coupling: k12 c12 c23",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1,
+     2
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.990734038639071,
+    1.0242323699110008,
+    0.7206908637360113
+   ],
+   "coefficients": [
+    0.8685734000115878,
+    1.2669312956857663,
+    1.0014824821883712,
+    0.7373119982808038,
+    0.34721103500801603,
+    0.2035767517141041,
+    0.7560622673240127
+   ],
+   "time_step": 0.02,
+   "spacing": 611,
+   "decay_rate": 0.0818984509623473,
+   "nodes": 20,
+   "true_edges": 24,
+   "candidates": {
+    "layered": 142,
+    "all": 247
+   }
+  },
+  {
+   "index": 2021,
+   "bodies": 3,
+   "reading": "electrical",
+   "layout": "3 loops, e.m.f. in loop 2; own: C1 C2 C3 R2 R3; shared: C12 C23 R12 R23",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ],
+    [
+     "damper",
+     1,
+     2
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    0.5664309773333305,
+    1.603219953027708,
+    1.06533303158654
+   ],
+   "coefficients": [
+    0.7235209922983133,
+    1.2166714339021218,
+    0.5226747038776921,
+    0.8514116516779043,
+    0.5290205595211563,
+    0.9368767115914103,
+    0.7279544923299686,
+    0.36964848987074944,
+    0.8621920645349297
+   ],
+   "time_step": 0.02,
+   "spacing": 167,
+   "decay_rate": 0.29953287827949227,
+   "nodes": 22,
+   "true_edges": 30,
+   "candidates": {
+    "layered": 168,
+    "all": 315
+   }
+  },
+  {
+   "index": 2022,
+   "bodies": 3,
+   "reading": "mechanical",
+   "layout": "3 bodies, drive on body 1; wall: k2 k3 c1 c3; coupling: k12 k23",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 0,
+   "masses": [
+    0.8537248977247534,
+    0.5515797394653479,
+    1.097519151998347
+   ],
+   "coefficients": [
+    1.042883963628495,
+    1.6722932327254212,
+    1.796732909356854,
+    1.4010632675648254,
+    0.5298632014148928,
+    0.8910821426899171
+   ],
+   "time_step": 0.02,
+   "spacing": 962,
+   "decay_rate": 0.05201363561266002,
+   "nodes": 19,
+   "true_edges": 20,
+   "candidates": {
+    "layered": 129,
+    "all": 216
+   }
+  },
+  {
+   "index": 2023,
+   "bodies": 3,
+   "reading": "electrical",
+   "layout": "3 loops, e.m.f. in loop 3; own: C2 R2 R3; shared: C12 C23",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "damper",
+     1
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 2,
+   "masses": [
+    0.9783319446112126,
+    1.0470797801708085,
+    1.2023331185838249
+   ],
+   "coefficients": [
+    0.5911473213878402,
+    1.0438534018204402,
+    1.0247226411094303,
+    0.3935870568368547,
+    0.9719471776743721
+   ],
+   "time_step": 0.02,
+   "spacing": 486,
+   "decay_rate": 0.10295905620873497,
+   "nodes": 18,
+   "true_edges": 18,
+   "candidates": {
+    "layered": 116,
+    "all": 187
+   }
+  },
+  {
+   "index": 2024,
+   "bodies": 3,
+   "reading": "mechanical",
+   "layout": "3 bodies, drive on body 3; wall: k1 k3 c1 c2 c3; coupling: k12 k23 c23",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     1
+    ],
+    [
+     "damper",
+     1,
+     2
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 2,
+   "masses": [
+    1.3372609849374728,
+    1.1362809084999994,
+    1.1949192092959489
+   ],
+   "coefficients": [
+    1.5185272887920493,
+    0.74003914048307,
+    1.520459580439819,
+    1.3118382996945013,
+    0.6632645918285269,
+    0.9858570168182386,
+    0.34033166977796053,
+    0.3092266423700301
+   ],
+   "time_step": 0.02,
+   "spacing": 208,
+   "decay_rate": 0.24148383750770555,
+   "nodes": 21,
+   "true_edges": 26,
+   "candidates": {
+    "layered": 155,
+    "all": 280
+   }
+  },
+  {
+   "index": 2025,
+   "bodies": 3,
+   "reading": "electrical",
+   "layout": "3 loops, e.m.f. in loop 3; own: C1 C2 C3 R1 R2; shared: C23 R12 R23",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ],
+    [
+     "damper",
+     1,
+     2
+    ]
+   ],
+   "driven": 2,
+   "masses": [
+    1.5206582428362925,
+    1.6988559769941816,
+    0.587845323742958
+   ],
+   "coefficients": [
+    1.4096076454742772,
+    1.422529770356689,
+    1.0220516865054767,
+    0.8252378388165873,
+    0.4389374717520575,
+    0.6767218679574697,
+    0.5680985474185329,
+    0.7279287437131748
+   ],
+   "time_step": 0.02,
+   "spacing": 348,
+   "decay_rate": 0.14404626448399224,
+   "nodes": 21,
+   "true_edges": 26,
+   "candidates": {
+    "layered": 155,
+    "all": 280
+   }
+  },
+  {
+   "index": 2026,
+   "bodies": 3,
+   "reading": "mechanical",
+   "layout": "3 bodies, drive on body 2; wall: k1 k2 c2 c3; coupling: k12 k23",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "damper",
+     1
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.5211528972997255,
+    1.8611300470724086,
+    1.623010122944927
+   ],
+   "coefficients": [
+    1.8322431113129491,
+    1.6251597022810311,
+    1.92318321942972,
+    0.9126123874082439,
+    0.9492041291189224,
+    0.7801929408417994
+   ],
+   "time_step": 0.02,
+   "spacing": 425,
+   "decay_rate": 0.1179072838288152,
+   "nodes": 19,
+   "true_edges": 20,
+   "candidates": {
+    "layered": 129,
+    "all": 216
+   }
+  },
+  {
+   "index": 2027,
+   "bodies": 3,
+   "reading": "electrical",
+   "layout": "3 loops, e.m.f. in loop 2; own: C1 C2 C3 R1 R2; shared: C23 R12 R23",
+   "elements": [
+    [
+     "spring",
+     0
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ],
+    [
+     "damper",
+     1
+    ],
+    [
+     "damper",
+     1,
+     2
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.7841856863383283,
+    0.8693498349627021,
+    0.9126664285101458
+   ],
+   "coefficients": [
+    0.6305696806110384,
+    0.6208155411093252,
+    0.6113446103184282,
+    1.3143647656123083,
+    0.6334533131949823,
+    0.7665872199965376,
+    0.6636981408989857,
+    0.8047654433964735
+   ],
+   "time_step": 0.02,
+   "spacing": 141,
+   "decay_rate": 0.35539821534340743,
+   "nodes": 21,
+   "true_edges": 26,
+   "candidates": {
+    "layered": 155,
+    "all": 280
+   }
+  },
+  {
+   "index": 2028,
+   "bodies": 3,
+   "reading": "mechanical",
+   "layout": "3 bodies, drive on body 2; wall: k3 c3; coupling: k12 k23",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     2
+    ]
+   ],
+   "driven": 1,
+   "masses": [
+    1.5491756032139965,
+    1.2260120806598136,
+    1.4733968164796716
+   ],
+   "coefficients": [
+    1.060141757220829,
+    1.677778827163444,
+    0.5767767544195966,
+    0.6386879774054933
+   ],
+   "time_step": 0.02,
+   "spacing": 1042,
+   "decay_rate": 0.047988985349033945,
+   "nodes": 17,
+   "true_edges": 16,
+   "candidates": {
+    "layered": 103,
+    "all": 160
+   }
+  },
+  {
+   "index": 2029,
+   "bodies": 3,
+   "reading": "electrical",
+   "layout": "3 loops, e.m.f. in loop 3; own: C2 C3 R1; shared: C12 C23 R12",
+   "elements": [
+    [
+     "spring",
+     0,
+     1
+    ],
+    [
+     "spring",
+     1
+    ],
+    [
+     "spring",
+     1,
+     2
+    ],
+    [
+     "spring",
+     2
+    ],
+    [
+     "damper",
+     0
+    ],
+    [
+     "damper",
+     0,
+     1
+    ]
+   ],
+   "driven": 2,
+   "masses": [
+    1.3549453779231038,
+    1.480108738268135,
+    0.8512878871541956
+   ],
+   "coefficients": [
+    0.7099863691541444,
+    0.5720861261940925,
+    1.7724515545218564,
+    1.3590906992584275,
+    0.4667223819138324,
+    0.6217080567036974
+   ],
+   "time_step": 0.02,
+   "spacing": 843,
+   "decay_rate": 0.05936484891925303,
+   "nodes": 19,
+   "true_edges": 22,
+   "candidates": {
+    "layered": 129,
+    "all": 216
+   }
+  }
+ ],
+ "masks": [
+  "layered",
+  "all"
+ ],
+ "workers": 6,
+ "wall_seconds": 0.02706379198934883,
+ "finished": "2026-12-12 16:02:43"
+}

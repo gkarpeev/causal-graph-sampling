@@ -1,0 +1,28 @@
+The Genetic algorithm as a simple heuristical replacement of the MCMC sampling.
+Introduce the indicator vector $\ba \mapsto G$ that restores an admissible graph structure.
+This vector is a vertex in the binary cube $\ba \in \{0, 1\}^d$,
+where $d$ is the number of possible edges in the graph.
+For a graph with $n$ nodes $d \leq \frac{1}{2}n(n-1)$.
+The genetic algorithm includes the following steps:
+\begin{enumerate}
+    \item There is a are set of binary vectors
+    \[
+      \{\ba_1, \dots, \ba_P \}, \ba\in\{0,1\}^d.
+    \]
+    \item Get two uniformly random vectors $\ba_p, \ba_q$, their indexes $p, q \in \{1,\dots,P\}$.
+    \item Choose a random number $v \in \{1, \dots, n-1\}$.
+    \item Split both vectors and change their parts:
+    \[
+        [a_{p,1}, \dots, a_{p,v} \mid a_{q,v+1}, \dots, a_{q,n}] \to \ba^\prime_p,
+    \]
+    \[
+        [a_{q,1}, \dots, a_{q,v} \mid a_{p,v+1}, \dots, a_{p,n}] \to \ba^\prime_q.
+    \]
+    \item Choose random numbers $r_1, \dots, r_Q \in \{1, \dots, n\}$.
+    \item Invert positions $r_1, \dots, r_Q$ of the vectors $\ba^\prime_p,\ba^\prime_q$.
+    \item Repeat $P/2$ times the items 2--6.
+    \item Evaluate the obtained models, compute the loss $\loss$.
+    \item Keep the best $P$ vectors $\ba$ with the lowest loss $\loss$ and discard the rest.
+\end{enumerate}
+Repeat the algorithm until convergence of the loss $\loss$ or a fixed number of iterations.
+Here $P, Q$ are the heuristic parameters of the algorithm.

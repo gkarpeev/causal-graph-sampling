@@ -1,0 +1,30 @@
+There given~$m$ observations $\mathbf{x}\in\mathbb{R}^n$ %$\bD = \{\mathbf{x}_i\in\mathbb{R}^n\}$
+of a random variable~$X$.
+The structural causal model is
+\begin{equation}
+    \hat{\bx} = \bW\mathbf{x} + \boldsymbol{\varepsilon}, \qquad \boldsymbol{\varepsilon} \sim \mathcal{N}(\mathbf{b}, \bSig),
+    \label{eq:lin_scm}
+\end{equation}
+$\bSig = \mathrm{diag}(\sigma_1^2, \dots, \sigma_n^2)$ is the diagonal noise covariance.
+Denote by~$f$ the model~\eqref{eq:lin_scm} and its parameters $\bw = (\bW, \mathbf{b})$. %text(vec)
+The directed acyclic graph~$G$ defines the structure of the model~$f$, so that for
+\[
+    \fG \defeq f(\mathbf{x}; \bw, G): \bx \mapsto \hat{\bx}
+\]
+a model parameter $w_{j} = 0$ if the corresponded element of adjacency matrix~$\bG$ is zero.
+
+The problem is to estimate the most probable DAG structure $p(G\mid X)$ given
+%the data $\bD$
+the observed variable $X$ and the model $f$:
+\begin{equation}
+    p(G \mid X, \fG) = p(X \mid \fG) p(G) \to \max_{G},
+    \label{eq:bayes_score}
+\end{equation}
+where $p(G)$ is a prior over DAGs and $p(X \mid \fG)$ is the likelihood of the data given the DAG structure.
+
+The term $p(X \mid \fG)$ is the marginal likelihood of the data given the DAG structure, obtained by integrating out the parameters $\bw$:
+\begin{equation}
+    p(X \mid \fG) = \int p(X \mid \bw, \fG) p(\bw \mid \fG) d\bw
+    \label{eq:marginal_likelihood}
+\end{equation}
+where $p(\bw \mid \fG)$ is the prior over the parameters given the DAG structure.
